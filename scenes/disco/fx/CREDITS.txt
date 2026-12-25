@@ -1,0 +1,7 @@
+chord_c_major.wav
+  Mixed from the Salamander Grand Piano samples (Yamaha C5) by Alexander Holm.
+  Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Source: https://archive.org/details/SalamanderGrandPianoV3
+  Changes: seven notes pitched, layered into a C major chord, trimmed and faded.
+
+This credit has to appear somewhere in the released game (a credits screen is fine).

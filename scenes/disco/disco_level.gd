@@ -1,0 +1,72 @@
+# Shared logic for the greyscale levels. To add one: Scene > New Inherited Scene from
+# disco_level.tscn, drop in blocks/notes/enemies, move Daisy, set level_width, and add
+# the path to autoloads/LevelManager.gd.
+extends Node2D
+class_name DiscoLevel
+
+const KILL_Y := 1700.0 # below this he has fallen into a pit
+
+@export var level_number := 1
+@export var level_width := 5000.0
+
+var _collected := 0
+var _start_x := 0.0
+
+@onready var player: DiscoPlayer = $Player
+@onready var daisy: DiscoDaisy = $Daisy
+@onready var hud: DiscoHUD = $HUD
+@onready var chime: NoteChime = $NoteChime
+@onready var bloom: ColorBloom = $ColorBloom
+@onready var camera: Camera2D = $Player/Camera
+
+
+func _ready() -> void:
+	# Keeps "next level" correct even when this scene is run on its own (F6).
+	var index := LevelManager.levels.find(scene_file_path)
+	if index >= 0:
+		LevelManager.current_index = index
+
+	_start_x = player.position.x
+	camera.limit_left = 0
+	camera.limit_right = int(level_width)
+	player.died.connect(_on_player_died)
+	daisy.met.connect(_on_daisy_met)
+	for note: DiscoNote in $Notes.get_children():
+		note.collected.connect(_on_note_collected)
+	hud.setup(level_number, $Notes.get_child_count())
+
+
+func _physics_process(_delta: float) -> void:
+	player.position.x = clampf(player.position.x, 40.0, level_width - 40.0)
+	if player.position.y > KILL_Y:
+		player.die()
+	hud.set_progress(inverse_lerp(_start_x, daisy.position.x, player.position.x))
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
+		LevelManager.restart_level()
+
+
+func _on_note_collected(_note: Collectible) -> void:
+	_collected += 1
+	chime.play_next()
+	hud.set_notes(_collected)
+
+
+func _on_player_died() -> void:
+	await get_tree().create_timer(0.6).timeout
+	LevelManager.restart_level()
+
+
+func _on_daisy_met(who: DiscoPlayer) -> void:
+	chime.play_chord()
+	daisy.turn_towards(who.position.x)
+	var side := 1.0 if who.position.x > daisy.position.x else -1.0
+	who.celebrate(side > 0.0)
+	# Stand next to her rather than on top of her.
+	create_tween().tween_property(who, "position:x", daisy.position.x + side * 125.0, 0.25)
+	hud.fade_out()
+	bloom.start(daisy.position + Vector2(side * 62.0, -65.0))
+	await get_tree().create_timer(4.2).timeout
+	LevelManager.level_completed()

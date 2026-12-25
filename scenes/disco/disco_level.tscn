@@ -1,0 +1,196 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://background_clouds/3x/skyline.png" id="1"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/silhouette.gdshader" id="2"]
+[ext_resource type="Script" path="res://scenes/disco/disco_level.gd" id="3"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 29@3x.png" id="4"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 38@3x.png" id="5"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 30@3x.png" id="6"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 36@3x.png" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_daisy.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_player.tscn" id="9"]
+[ext_resource type="Script" path="res://scenes/disco/note_chime.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_hud.tscn" id="12"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 28@3x.png" id="cloud28"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 32@3x.png" id="cloud32"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 37@3x.png" id="cloud37"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 40@3x.png" id="cloud40"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 41@3x.png" id="cloud41"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/sky.gdshader" id="sky"]
+[ext_resource type="Script" path="res://scenes/disco/color_bloom.gd" id="bloom"]
+
+[sub_resource type="ShaderMaterial" id="Sky"]
+shader = ExtResource("sky")
+
+[sub_resource type="ShaderMaterial" id="CloudFar"]
+shader = ExtResource("2")
+shader_parameter/tint = Color(0.112, 0.112, 0.127, 1)
+shader_parameter/day = Color(0.62, 0.81, 0.79, 1)
+
+[sub_resource type="ShaderMaterial" id="Far"]
+shader = ExtResource("2")
+shader_parameter/tint = Color(0.135, 0.135, 0.145, 1)
+shader_parameter/day = Color(1, 0.608, 0.522, 1)
+
+[sub_resource type="ShaderMaterial" id="Near"]
+shader = ExtResource("2")
+shader_parameter/tint = Color(0.19, 0.19, 0.205, 1)
+shader_parameter/day = Color(0.933, 0.376, 0.333, 1)
+
+[sub_resource type="ShaderMaterial" id="Cloud"]
+shader = ExtResource("2")
+shader_parameter/tint = Color(0.121, 0.121, 0.137, 1)
+shader_parameter/day = Color(1, 0.965, 0.88, 1)
+
+[node name="DiscoLevel" type="Node2D"]
+script = ExtResource("3")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Fill" type="ColorRect" parent="Backdrop"]
+material = SubResource("Sky")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.063, 0.063, 0.071, 1)
+mouse_filter = 2
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.66, 0.66, 0.67, 1)
+
+[node name="CloudsFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 0.6)
+repeat_size = Vector2(3300, 0)
+autoscroll = Vector2(-3, 0)
+repeat_times = 3
+
+[node name="Cloud1" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(180, 470)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("7")
+
+[node name="Cloud2" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(640, 250)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("cloud37")
+
+[node name="Cloud3" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(1130, 520)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6")
+
+[node name="Cloud4" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(1500, 160)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("cloud41")
+
+[node name="Cloud5" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(1960, 400)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4")
+
+[node name="Cloud6" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(2430, 210)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("cloud28")
+
+[node name="Cloud7" type="Sprite2D" parent="CloudsFar"]
+material = SubResource("CloudFar")
+position = Vector2(2900, 330)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("7")
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.12, 0.6)
+repeat_size = Vector2(3900, 0)
+autoscroll = Vector2(-8, 0)
+repeat_times = 3
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(420, 200)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("4")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(1080, 430)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("cloud41")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(1700, 250)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5")
+
+[node name="Cloud4" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(2380, 400)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("cloud40")
+
+[node name="Cloud5" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(2920, 170)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("7")
+
+[node name="Cloud6" type="Sprite2D" parent="Clouds"]
+material = SubResource("Cloud")
+position = Vector2(3560, 440)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6")
+
+[node name="SkylineFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.25, 0.9)
+repeat_size = Vector2(2881, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="SkylineFar"]
+material = SubResource("Far")
+position = Vector2(0, 720)
+texture = ExtResource("1")
+centered = false
+scale = Vector2(1, 1.1)
+
+[node name="SkylineNear" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.45, 0.9)
+scroll_offset = Vector2(700, 0)
+repeat_size = Vector2(2305, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="SkylineNear"]
+material = SubResource("Near")
+position = Vector2(0, 890)
+texture = ExtResource("1")
+centered = false
+flip_h = true
+scale = Vector2(0.8, 1.1)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Notes" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Daisy" parent="." instance=ExtResource("8")]
+position = Vector2(4600, 1040)
+
+[node name="Player" parent="." instance=ExtResource("9")]
+position = Vector2(200, 1040)
+
+[node name="ColorBloom" type="Node" parent="."]
+script = ExtResource("bloom")
+
+[node name="NoteChime" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="HUD" parent="." instance=ExtResource("12")]

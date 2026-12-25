@@ -1,0 +1,192 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-1 15.png" id="1"]
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-2 11.png" id="2"]
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-6 5.png" id="3"]
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-3 10.png" id="4"]
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-4 9.png" id="5"]
+[ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-5 6.png" id="6"]
+[ext_resource type="Texture2D" path="res://a 2d, rubber hose style disco-ball-man character, need a sprite of him running-run-trimmed.png" id="7"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/disco_ball.gdshader" id="8"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/reflection.gdshader" id="9"]
+[ext_resource type="Texture2D" path="res://scenes/disco/fx/soft_glow.png" id="10"]
+[ext_resource type="Script" path="res://scenes/disco/disco_player.gd" id="12"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/halo.gdshader" id="halo"]
+
+[sub_resource type="ShaderMaterial" id="HaloMat"]
+shader = ExtResource("halo")
+shader_parameter/color = Color(0.35, 0.68, 1, 1)
+
+[sub_resource type="AtlasTexture" id="Run00"]
+atlas = ExtResource("7")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run01"]
+atlas = ExtResource("7")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run02"]
+atlas = ExtResource("7")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run03"]
+atlas = ExtResource("7")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run04"]
+atlas = ExtResource("7")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run05"]
+atlas = ExtResource("7")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run07"]
+atlas = ExtResource("7")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run08"]
+atlas = ExtResource("7")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run14"]
+atlas = ExtResource("7")
+region = Rect2(1024, 512, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run15"]
+atlas = ExtResource("7")
+region = Rect2(0, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run16"]
+atlas = ExtResource("7")
+region = Rect2(256, 768, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Run21"]
+atlas = ExtResource("7")
+region = Rect2(256, 1024, 256, 256)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Run21")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run16")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run00")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run01")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run07")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run02")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run08")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run03")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run04")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run05")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="ShaderMaterial" id="Ball"]
+shader = ExtResource("8")
+shader_parameter/tile_tint = Color(0.62, 0.9, 1.35, 1)
+
+[sub_resource type="ShaderMaterial" id="Reflect"]
+shader = ExtResource("9")
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(56, 100)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+z_index = 2
+script = ExtResource("12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("Shape")
+
+[node name="Halo" type="Sprite2D" parent="."]
+position = Vector2(0, -72)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+material = SubResource("HaloMat")
+texture = ExtResource("10")
+
+[node name="Reflection" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+material = SubResource("Reflect")
+sprite_frames = SubResource("Frames")
+animation = &"idle"
+flip_v = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+material = SubResource("Ball")
+sprite_frames = SubResource("Frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(1, -96)
+
+[node name="Glow" type="PointLight2D" parent="."]
+position = Vector2(0, -72)
+texture = ExtResource("10")
+texture_scale = 1.0
+color = Color(0.3, 0.62, 1, 1)
+energy = 0.6
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(120, -160)
+limit_top = -600
+limit_bottom = 1400
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

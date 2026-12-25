@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://scenes/disco/fx/note.gdshader" id="1"]
+[ext_resource type="Script" path="res://scenes/disco/disco_note.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Notes/Notes-8.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="White"]
+shader = ExtResource("1")
+
+[sub_resource type="CircleShape2D" id="Shape"]
+radius = 38.0
+
+[node name="Note" type="Area2D" groups=["notes"]]
+script = ExtResource("2")
+icon = ExtResource("3")
+icon_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("White")
+texture = ExtResource("3")
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://scenes/disco/fx/instrument.gdshader" id="1"]
+[ext_resource type="Script" path="res://scenes/disco/music_platform.gd" id="2"]
+[ext_resource type="Texture2D" path="res://platforms/3x/Asset 19@3x.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Grey"]
+shader = ExtResource("1")
+shader_parameter/black_level = 0.3
+shader_parameter/white_level = 1.0
+
+[node name="MusicPlatform" type="StaticBody2D"]
+script = ExtResource("2")
+icon = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("Grey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

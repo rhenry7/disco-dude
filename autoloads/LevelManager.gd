@@ -5,6 +5,9 @@ extends Node
 ## Level scenes in play order. Add a path here to add a level — no script changes needed.
 @export var levels: Array[String] = [
 	"res://scenes/levels/start_screen.tscn",
+	"res://scenes/disco/disco_01.tscn",
+	"res://scenes/disco/disco_02.tscn",
+	"res://scenes/disco/disco_03.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",

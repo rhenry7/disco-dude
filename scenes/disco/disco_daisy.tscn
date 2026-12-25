@@ -1,0 +1,77 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://DiscoDaisy/Untitled_Artwork-1 13.png" id="1"]
+[ext_resource type="Texture2D" path="res://DiscoDaisy/Untitled_Artwork-2 9.png" id="2"]
+[ext_resource type="Texture2D" path="res://DiscoDaisy/Untitled_Artwork-3 8.png" id="3"]
+[ext_resource type="Texture2D" path="res://DiscoDaisy/Untitled_Artwork-4 8.png" id="4"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/disco_ball.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://scenes/disco/fx/soft_glow.png" id="6"]
+[ext_resource type="Script" path="res://scenes/disco/disco_daisy.gd" id="7"]
+
+[ext_resource type="Shader" path="res://scenes/disco/fx/halo.gdshader" id="halo"]
+
+[sub_resource type="ShaderMaterial" id="HaloMat"]
+shader = ExtResource("halo")
+shader_parameter/color = Color(1, 0.45, 0.6, 1)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="ShaderMaterial" id="Ball"]
+shader = ExtResource("5")
+shader_parameter/glint_color = Color(1, 0.8, 0.86, 1)
+shader_parameter/rim_color = Color(1, 0.5, 0.65, 0.45)
+shader_parameter/ball_center = Vector2(2, -90)
+shader_parameter/max_saturation = 0.5
+shader_parameter/tile_tint = Color(1.08, 0.68, 0.78, 1)
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(110, 140)
+
+[node name="Daisy" type="Area2D" groups=["goal"]]
+z_index = 1
+script = ExtResource("7")
+
+[node name="Halo" type="Sprite2D" parent="."]
+position = Vector2(0, -68)
+z_index = -1
+scale = Vector2(0.52, 0.52)
+material = SubResource("HaloMat")
+texture = ExtResource("6")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+material = SubResource("Ball")
+sprite_frames = SubResource("Frames")
+autoplay = "default"
+offset = Vector2(0, -96)
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -70)
+shape = SubResource("Shape")
+
+[node name="Glow" type="PointLight2D" parent="."]
+position = Vector2(0, -68)
+texture = ExtResource("6")
+texture_scale = 0.9
+color = Color(1, 0.45, 0.6, 1)
+energy = 0.6
+
