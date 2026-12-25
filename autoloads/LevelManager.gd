@@ -8,6 +8,9 @@ extends Node
 	"res://scenes/disco/disco_01.tscn",
 	"res://scenes/disco/disco_02.tscn",
 	"res://scenes/disco/disco_03.tscn",
+	"res://scenes/disco/disco_04.tscn",
+	"res://scenes/disco/disco_05.tscn",
+	"res://scenes/disco/disco_06.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",

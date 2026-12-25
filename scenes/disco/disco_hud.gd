@@ -14,13 +14,15 @@ func _ready() -> void:
 	restart_button.pressed.connect(LevelManager.restart_level)
 
 
-func setup(level_number: int, total_notes: int) -> void:
+func setup(level_number: int, total_notes: int, hint_text := "") -> void:
 	_total = total_notes
 	level_label.text = "LEVEL %d" % level_number
 	set_notes(0)
-	# The controls are only a reminder at the very start; then they get out of the way.
+	# Only a reminder as the level starts; then it gets out of the way.
 	var hint: Label = $Root/Hint
-	hint.visible = level_number == 1
+	hint.visible = level_number == 1 or hint_text != ""
+	if hint_text:
+		hint.text = hint_text
 	create_tween().tween_property(hint, "modulate:a", 0.0, 0.8).set_delay(5.0)
 
 

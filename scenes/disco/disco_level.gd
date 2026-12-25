@@ -8,6 +8,8 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 
 @export var level_number := 1
 @export var level_width := 5000.0
+## Shown at the bottom of the screen for a few seconds as the level starts.
+@export var hint := ""
 
 var _collected := 0
 var _start_x := 0.0
@@ -34,7 +36,7 @@ func _ready() -> void:
 	for note: DiscoNote in $Notes.get_children():
 		note.collected.connect(_on_note_collected)
 	DiscoShatter.warm_up(self, player.position)
-	hud.setup(level_number, $Notes.get_child_count())
+	hud.setup(level_number, $Notes.get_child_count(), hint)
 
 
 func _physics_process(_delta: float) -> void:

@@ -18,6 +18,7 @@ const MUSIC_SCALE := 1.8
 const CLEAR_PAGES := 2
 const FAINT_OFFSET := 112.0 # drops the faint page into the gap between the clear staves
 const FAINT_SPACING := 400.0 # faint pages repeat downwards on tall blocks
+const WALL_SPACING := 520.0 # clear pages repeat downwards on climbing walls
 
 ## Pixel positions inside the art: left edge, top staff line, and the bar lines that are
 ## good places to start (the last one is where the page wraps round).
@@ -50,6 +51,13 @@ const PAGES := [
 		_rebuild()
 
 
+## Draws the running line down these sides too, marking walls to jump between.
+@export_flags("Left", "Right") var wall_edges := 0:
+	set(value):
+		wall_edges = value
+		queue_redraw()
+
+
 func _ready() -> void:
 	_rebuild()
 
@@ -80,7 +88,18 @@ func _draw() -> void:
 		row += 1
 
 	_draw_music(PAGES[piece % CLEAR_PAGES], piece, show_clef, 0.0, INK)
+	if wall_edges: # walls are seen from top to bottom, so the music carries on down them
+		y = WALL_SPACING
+		row = 1
+		while y < ground_depth:
+			_draw_music(PAGES[(piece + row) % CLEAR_PAGES], piece + row * 3, false, y, INK)
+			y += WALL_SPACING
+			row += 1
 	draw_rect(Rect2(0, 0, width, 9), TOP_LINE)
+	if wall_edges & 1:
+		draw_rect(Rect2(0, 0, 7, ground_depth), TOP_LINE)
+	if wall_edges & 2:
+		draw_rect(Rect2(width - 7, 0, 7, ground_depth), TOP_LINE)
 
 
 ## Fills the platform's width with one line of music whose top staff line is at height `y`.
