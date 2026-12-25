@@ -3,6 +3,7 @@
 extends Area2D
 class_name RecordEnemy
 
+const SHARDS := preload("res://scenes/disco/fx/record_shard.gdshader")
 const TURN_TIME := 0.4 # seconds standing still at each end: half facing each way
 const WALK_ANIM_SPEED := 110.0 # movement speed at which the walk cycle plays at normal rate
 
@@ -39,6 +40,17 @@ func _physics_process(delta: float) -> void:
 		_show("stand")
 
 
+## Silently bursts into purple pieces, knocked away from `hit_from`. Used at the ending.
+func smash(hit_from: Vector2) -> void:
+	var center := sprite.global_position + sprite.offset * sprite.global_scale
+	var push := Vector2(signf(center.x - hit_from.x) * 200.0, -260.0)
+	var look := ShaderMaterial.new()
+	look.shader = SHARDS
+	var level := get_parent().get_parent()
+	level.add_child(DiscoShatter.create(sprite, center, push, [], DiscoShatter.RECORD_PALETTE, look))
+	queue_free()
+
+
 func _show(action: String) -> void:
 	var left := _direction < 0.0
 	sprite.play(action + ("_left" if left else "_right"))
@@ -49,4 +61,4 @@ func _show(action: String) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is DiscoPlayer:
-		body.die()
+		body.die(sprite.global_position)

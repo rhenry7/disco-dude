@@ -5,3 +5,13 @@ chord_c_major.wav
   Changes: seven notes pitched, layered into a C major chord, trimmed and faded.
 
 This credit has to appear somewhere in the released game (a credits screen is fine).
+
+shatter.wav
+  Glass: "Glass breaking" 1-4 by Gravity Sound, Creative Commons Attribution 4.0
+  (https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
+  Piano: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (as above).
+  Changes: layered, re-pitched, trimmed and faded. Needs crediting in the game too.
+
+shatter_burst.gdshader
+  Look based on "Pixel Art Explosion Shader (2D)" by gennai (MIT licence),
+  https://godotshaders.com/shader/pixel-art-explosion-shader-2d/

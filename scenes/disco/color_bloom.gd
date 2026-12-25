@@ -28,6 +28,11 @@ func start(origin: Vector2) -> void:
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+## True once the spot is fully in colour. `at` is in level coordinates.
+func has_reached(at: Vector2) -> bool:
+	return _radius - 170.0 > at.distance_to(_origin)
+
+
 func _process(_delta: float) -> void:
 	_apply()
 

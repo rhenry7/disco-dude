@@ -81,15 +81,36 @@ func _process(delta: float) -> void:
 	_update_reflection()
 
 
-func die() -> void:
+## Smashes him to pieces. `hit_from` is where the blow came from.
+func die(hit_from: Vector2) -> void:
 	if not active:
 		return
 	active = false
 	set_physics_process(false)
+	set_process(false)
+	var center := Vector2(position.x, position.y + BALL_HEIGHT[sprite.animation])
+	# Down a pit he is already out of sight, so smash at the bottom of the screen instead.
+	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+	center.y = minf(center.y, view.end.y - 30.0)
+	var push := (center - hit_from).normalized() * 260.0 + Vector2(0, -260)
+	if hit_from.y > center.y + 200.0:
+		push = Vector2(0, -900)
+	get_parent().add_child.call_deferred(DiscoShatter.create(sprite, center, push, [get_rid()]))
+	sprite.hide()
+	reflection.hide()
+	halo.hide()
+	glow.position.y = center.y - position.y
+	glow.energy = 2.2 # a flash on the world around him
+	create_tween().tween_property(glow, "energy", 0.0, 0.6)
+	_shake()
 	died.emit()
-	var tween := create_tween().set_parallel()
-	tween.tween_property(sprite, "rotation", TAU, 0.5)
-	tween.tween_property(sprite, "scale", Vector2.ZERO, 0.5)
+
+
+func _shake() -> void:
+	var tween := create_tween()
+	for strength: float in [14.0, 11.0, 8.0, 5.0, 3.0]:
+		tween.tween_property($Camera, "offset", Vector2.from_angle(randf() * TAU) * strength, 0.04)
+	tween.tween_property($Camera, "offset", Vector2.ZERO, 0.05)
 
 
 ## Hands control over to the level once he has reached Daisy.

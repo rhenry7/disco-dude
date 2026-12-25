@@ -33,19 +33,28 @@ func _ready() -> void:
 	daisy.met.connect(_on_daisy_met)
 	for note: DiscoNote in $Notes.get_children():
 		note.collected.connect(_on_note_collected)
+	DiscoShatter.warm_up(self, player.position)
 	hud.setup(level_number, $Notes.get_child_count())
 
 
 func _physics_process(_delta: float) -> void:
 	player.position.x = clampf(player.position.x, 40.0, level_width - 40.0)
 	if player.position.y > KILL_Y:
-		player.die()
+		player.die(player.position + Vector2(0, 1000))
+	_smash_records()
 	hud.set_progress(inverse_lerp(_start_x, daisy.position.x, player.position.x))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		LevelManager.restart_level()
+
+
+# At the ending the records burst one by one as the colour washes over them.
+func _smash_records() -> void:
+	for record: RecordEnemy in $Enemies.get_children():
+		if not record.is_queued_for_deletion() and bloom.has_reached(record.position + Vector2(0, -78)):
+			record.smash(daisy.position)
 
 
 func _on_note_collected(_note: Collectible) -> void:
@@ -55,7 +64,8 @@ func _on_note_collected(_note: Collectible) -> void:
 
 
 func _on_player_died() -> void:
-	await get_tree().create_timer(0.6).timeout
+	chime.play_crash()
+	await get_tree().create_timer(1.4).timeout
 	LevelManager.restart_level()
 
 
