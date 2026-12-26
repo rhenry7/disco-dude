@@ -7,8 +7,12 @@ signal died
 const SPEED := 460.0
 const ACCEL := 3400.0
 const FRICTION := 4200.0
-const GRAVITY := 2700.0
-const JUMP_VELOCITY := 1180.0
+# The jump arc: rises at one gravity, floats for a moment at the top, then drops faster.
+const RISE_GRAVITY := 3000.0
+const FALL_GRAVITY := 4200.0 # higher = snappier landings
+const APEX_SPEED := 150.0 # moving up or down slower than this counts as the top of the jump
+const APEX_GRAVITY := 0.5 # share of normal gravity felt there: lower = longer hang
+const JUMP_VELOCITY := 1235.0
 const JUMP_CUT := 0.45 # letting go early keeps this much upward speed: tap = hop, hold = full jump
 const MAX_FALL := 1500.0
 # Ground covered by one full run cycle (two steps). Raise it for slower legs, lower for faster.
@@ -17,8 +21,8 @@ const JUMP_BUFFER_TIME := 0.12
 const WALL_REACH := 8.0 # how close to a wall counts as touching it
 const WALL_SLIDE := 230.0 # fastest he slides down a wall he is pushing against
 const WALL_PUSH := 560.0
-const WALL_JUMP := 1080.0
-const SAME_WALL_JUMP := 760.0 # again off the same wall: saves him, but gains no height
+const WALL_JUMP := 1130.0
+const SAME_WALL_JUMP := 785.0 # again off the same wall: saves him, but gains no height
 const WALL_GRACE := 0.1 # can still wall jump this long after letting go
 const WALL_LOCK := 0.16 # steering is ignored this long, so he gets clear of the wall
 # "jump" is W in the project settings; these add Space/Enter/gamepad A and Up.
@@ -26,7 +30,7 @@ const JUMP_ACTIONS: Array[StringName] = [&"jump", &"ui_accept", &"ui_up"]
 # The run sheet and the idle/jump art have different canvas sizes; these line up ball and feet.
 const SPRITE_OFFSETS := {&"idle": Vector2(1, -96), &"jump": Vector2(1, -96), &"run": Vector2(3, -78)}
 
-# Where the ball sits above his feet in each animation, so glow and shimmer stay centred on it.
+# Where the ball sits above his feet in each animation, so glow and tint stay centred on it.
 const BALL_HEIGHT := {&"idle": -73.0, &"jump": -88.0, &"run": -70.0}
 
 ## Slide down walls and spring off them. Switched on from level 4.
@@ -40,6 +44,7 @@ var active := true
 var _coyote := 0.0
 var _buffer := 0.0
 var _jumping := false
+var _hang := false # will float at the top: jumps held all the way up, and drum bounces
 var _wall := 0 # side of the last wall touched: -1 left, 1 right
 var _wall_grace := 0.0
 var _wall_lock := 0.0
@@ -49,13 +54,14 @@ var _energy := 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var sprite_scale := sprite.scale.y
-@onready var reflection: AnimatedSprite2D = $Reflection
 @onready var glow: PointLight2D = $Glow
 @onready var halo: Sprite2D = $Halo
 
 
 func _physics_process(delta: float) -> void:
-	velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
+	if is_on_floor() and velocity.y >= 0.0:
+		_hang = false
+	velocity.y = minf(velocity.y + _gravity() * delta, MAX_FALL)
 	var direction := Input.get_axis("ui_left", "ui_right") if active else 0.0
 	_wall_lock -= delta
 	if _wall_lock <= 0.0:
@@ -66,31 +72,44 @@ func _physics_process(delta: float) -> void:
 	if _buffer > 0.0 and _coyote > 0.0:
 		velocity.y = -JUMP_VELOCITY
 		_jumping = true
+		_hang = true
 		_buffer = 0.0
 		_coyote = 0.0
 	elif _running_on_air():
 		velocity.y = 0.0
 	if can_wall_jump and active:
 		_update_wall(direction, delta)
-	if _jumping and velocity.y < 0.0 and not _jump_held():
+	# Letting go on the way up cuts the jump short, with no float, so taps stay quick.
+	if _jumping and velocity.y < -APEX_SPEED and not _jump_held():
 		velocity.y *= JUMP_CUT
 		_jumping = false
-	if velocity.y >= 0.0:
+		_hang = false
+	if velocity.y >= -APEX_SPEED:
 		_jumping = false
 
 	move_and_slide()
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
+		if hit.get_collider() is PianoRun and hit.get_normal().y < -0.5:
+			hit.get_collider().step_on(global_position.x)
 		var platform := hit.get_collider() as MusicPlatform
 		if platform == null:
 			continue
 		platform.bring_to_color(hit.get_position())
 		if platform.bouncy and hit.get_normal().y < -0.5:
 			velocity.y = -platform.bounce_velocity
+			_hang = true
 			platform.bounce()
 
 	_animate(direction)
+
+
+func _gravity() -> float:
+	var pull := RISE_GRAVITY if velocity.y < 0.0 else FALL_GRAVITY
+	if _hang and absf(velocity.y) < APEX_SPEED:
+		pull = RISE_GRAVITY * APEX_GRAVITY
+	return pull
 
 
 func _running_on_air() -> bool:
@@ -119,6 +138,7 @@ func _update_wall(direction: float, delta: float) -> void:
 		_wall_grace = 0.0
 		_buffer = 0.0
 		_jumping = true
+		_hang = true
 		_sliding = false
 
 
@@ -132,15 +152,13 @@ func _touching_wall() -> int:
 
 
 func _process(delta: float) -> void:
-	# Moving makes the tiles twinkle a little quicker and the glow a touch brighter.
+	# Moving makes the glow a touch brighter.
 	_energy = move_toward(_energy, clampf(velocity.length() / SPEED, 0.0, 1.0), delta * 3.0)
-	sprite.material.set_shader_parameter("energy", _energy)
 	glow.energy = lerpf(0.5, 0.7, _energy)
 	var ball_y: float = BALL_HEIGHT[sprite.animation]
 	sprite.material.set_shader_parameter("ball_center", Vector2(0, ball_y / sprite_scale))
 	halo.position.y = lerpf(halo.position.y, ball_y, 1.0 - exp(-20.0 * delta))
 	glow.position.y = halo.position.y
-	_update_reflection()
 
 
 ## Smashes him to pieces. `hit_from` is where the blow came from.
@@ -159,7 +177,6 @@ func die(hit_from: Vector2) -> void:
 		push = Vector2(0, -900)
 	get_parent().add_child.call_deferred(DiscoShatter.create(sprite, center, push, [get_rid()]))
 	sprite.hide()
-	reflection.hide()
 	halo.hide()
 	glow.position.y = center.y - position.y
 	glow.energy = 2.2 # a flash on the world around him
@@ -200,25 +217,12 @@ func _animate(direction: float) -> void:
 	# The run animation is one cycle per second at normal rate, so this keeps his legs in
 	# step with the ground: slow as he sets off, quicker at full speed.
 	sprite.speed_scale = maxf(absf(velocity.x) / STRIDE, 0.4) if wanted == &"run" else 1.0
+	if wanted == &"jump":
+		# One pose for each part of the arc: launch, stretched out at the top, coming down.
+		sprite.speed_scale = 0.0
+		sprite.frame = 0 if velocity.y < -APEX_SPEED else 1 if velocity.y < APEX_SPEED else 2
 	sprite.offset = SPRITE_OFFSETS[wanted]
 	# Leans back off the wall while sliding down it.
 	sprite.rotation = lerp_angle(sprite.rotation, -0.16 * _wall if _sliding else 0.0, 0.3)
 	if sprite.flip_h:
 		sprite.offset.x *= -1.0
-
-
-func _update_reflection() -> void:
-	var query := PhysicsRayQueryParameters2D.create(
-		global_position + Vector2(0, -8), global_position + Vector2(0, 100), 1, [get_rid()])
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	reflection.visible = active and not hit.is_empty() and hit.collider.has_method("surface_rect")
-	if not reflection.visible:
-		return
-	var rect: Rect2 = hit.collider.surface_rect()
-	reflection.animation = sprite.animation
-	reflection.frame = sprite.frame
-	reflection.flip_h = sprite.flip_h
-	reflection.offset = sprite.offset * Vector2(1, -1)
-	reflection.position.y = 2.0 * (rect.position.y - global_position.y)
-	reflection.material.set_shader_parameter("surface_min", rect.position)
-	reflection.material.set_shader_parameter("surface_max", rect.end)

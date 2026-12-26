@@ -1,20 +1,17 @@
-// Mirror-ball shimmer for Disco Dude and Daisy. Only the coloured tiles sparkle:
+// Colour and outline for Disco Dude and Daisy. Only the coloured tiles are tinted:
 // they are found by saturation, so white gloves/shoes and black lines stay put.
 // Unshaded, so the two of them keep full colour while the world stays dark.
 shader_type canvas_item;
 render_mode unshaded;
 
-uniform vec3 glint_color : source_color = vec3(0.75, 0.93, 1.0);
 uniform vec4 rim_color : source_color = vec4(0.35, 0.7, 1.0, 0.45);
 uniform float rim_width = 2.0;
 /// Multiplied into the coloured tiles only.
 uniform vec4 tile_tint = vec4(1.0);
-/// Tiles more saturated than this are ignored (keeps Daisy's red bow from flashing).
+/// Tiles more saturated than this are ignored (keeps Daisy's red bow red).
 uniform float max_saturation = 2.0;
-/// 0 = standing still, 1 = full speed. Set from the player script.
-uniform float energy : hint_range(0.0, 1.0) = 0.0;
 
-/// The ball inside the sprite, in sprite pixels. Nothing outside it ever shimmers.
+/// The ball inside the sprite, in sprite pixels. Nothing outside it is tinted.
 uniform vec2 ball_center = vec2(0.0, -94.0);
 uniform float ball_radius = 56.0;
 
@@ -31,16 +28,7 @@ void fragment() {
 	float tile = smoothstep(0.05, 0.14, sat) * smoothstep(0.3, 0.6, hi) * (1.0 - step(max_saturation, sat)) * c.a;
 	tile *= 1.0 - smoothstep(ball_radius - 4.0, ball_radius, distance(local_pos, ball_center));
 
-	// Each tile is one flat colour, so using colour as the phase makes whole tiles blink together.
-	float phase = dot(c.rgb, vec3(4.0, 8.0, 5.0)) + local_pos.y * 0.05;
-	float twinkle = pow(0.5 + 0.5 * sin(TIME * mix(1.8, 3.5, energy) + phase + local_pos.x * 0.05), 5.0);
-	// A band of light sweeping across the ball, as if it were turning.
-	float sweep = fract((local_pos.x + local_pos.y * 0.5) / 240.0 - TIME * 0.3);
-	float band = smoothstep(0.14, 0.0, abs(sweep - 0.5));
-
-	vec3 col = c.rgb * mix(1.0, 0.9 + 0.25 * sin(phase + TIME * 1.7), tile);
-	col *= mix(vec3(1.0), tile_tint.rgb, tile);
-	col += glint_color * tile * (twinkle * 0.5 + band * 0.22);
+	vec3 col = c.rgb * mix(vec3(1.0), tile_tint.rgb, tile);
 
 	// Thin glowing rim, so black arms and outlines read against a dark background.
 	vec2 px = TEXTURE_PIXEL_SIZE * rim_width;

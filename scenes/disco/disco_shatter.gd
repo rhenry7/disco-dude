@@ -167,9 +167,9 @@ func _physics_process(delta: float) -> void:
 		var move := piece.vel * delta
 		if piece.vel.y > 0.0:
 			var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(
-				global_position + piece.pos, global_position + piece.pos + move + Vector2(0, 4), 1, _ignore))
+				to_global(piece.pos), to_global(piece.pos + move + Vector2(0, 4)), 1, _ignore))
 			if hit and hit.normal.y < -0.5:
-				piece.pos.y = hit.position.y - global_position.y - 4.0
+				piece.pos.y = to_local(hit.position).y - 4.0
 				move = Vector2(move.x, 0.0)
 				piece.vel = Vector2(piece.vel.x * 0.65, -piece.vel.y * randf_range(0.2, 0.45))
 				piece.spin *= 0.5

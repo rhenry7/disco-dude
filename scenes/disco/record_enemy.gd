@@ -47,14 +47,16 @@ func smash(hit_from: Vector2) -> void:
 	var look := ShaderMaterial.new()
 	look.shader = SHARDS
 	var level := get_parent().get_parent()
-	level.add_child(DiscoShatter.create(sprite, center, push, [], DiscoShatter.RECORD_PALETTE, look))
+	var pieces := DiscoShatter.create(sprite, center, push, [], DiscoShatter.RECORD_PALETTE, look)
+	pieces.scale = scale # a giant record bursts into giant pieces
+	level.add_child(pieces)
 	queue_free()
 
 
 func _show(action: String) -> void:
 	var left := _direction < 0.0
 	sprite.play(action + ("_left" if left else "_right"))
-	sprite.speed_scale = speed / WALK_ANIM_SPEED
+	sprite.speed_scale = speed / WALK_ANIM_SPEED / scale.x # bigger ones take bigger, slower steps
 	# The disc sits slightly off-centre in the art, on opposite sides for each direction.
 	sprite.offset.x = 3.0 if left else -2.0
 

@@ -62,11 +62,6 @@ func _ready() -> void:
 	_rebuild()
 
 
-## World-space rectangle, used by the player's reflection.
-func surface_rect() -> Rect2:
-	return Rect2(global_position, Vector2(width, ground_depth))
-
-
 func _rebuild() -> void:
 	if not is_node_ready():
 		return

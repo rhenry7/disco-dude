@@ -24,7 +24,7 @@ class_name MusicPlatform
 	set(value):
 		bouncy = value
 		_rebuild()
-@export var bounce_velocity := 1650.0
+@export var bounce_velocity := 1730.0
 ## Seconds for the colour to spread across the whole instrument.
 @export var color_time := 0.9
 
@@ -34,11 +34,6 @@ var _colored := false
 
 func _ready() -> void:
 	_rebuild()
-
-
-func surface_rect() -> Rect2:
-	# Necks and tubes are too thin to reflect in; it would show in the air below them.
-	return Rect2(global_position, size if surface_y == 0.0 else Vector2.ZERO)
 
 
 ## Called by the player on contact, with the contact point in world space.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-1 15.png" id="1"]
 [ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-2 11.png" id="2"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" path="res://DiscoDude/Untitled_Artwork-5 6.png" id="6"]
 [ext_resource type="Texture2D" path="res://a 2d, rubber hose style disco-ball-man character, need a sprite of him running-run-trimmed.png" id="7"]
 [ext_resource type="Shader" path="res://scenes/disco/fx/disco_ball.gdshader" id="8"]
-[ext_resource type="Shader" path="res://scenes/disco/fx/reflection.gdshader" id="9"]
 [ext_resource type="Texture2D" path="res://scenes/disco/fx/soft_glow.png" id="10"]
 [ext_resource type="Script" path="res://scenes/disco/disco_player.gd" id="12"]
 [ext_resource type="Shader" path="res://scenes/disco/fx/halo.gdshader" id="halo"]
@@ -141,9 +140,6 @@ animations = [{
 shader = ExtResource("8")
 shader_parameter/tile_tint = Color(0.62, 0.9, 1.35, 1)
 
-[sub_resource type="ShaderMaterial" id="Reflect"]
-shader = ExtResource("9")
-
 [sub_resource type="RectangleShape2D" id="Shape"]
 size = Vector2(56, 100)
 
@@ -161,13 +157,6 @@ z_index = -1
 scale = Vector2(0.52, 0.52)
 material = SubResource("HaloMat")
 texture = ExtResource("10")
-
-[node name="Reflection" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.75, 0.75)
-material = SubResource("Reflect")
-sprite_frames = SubResource("Frames")
-animation = &"idle"
-flip_v = true
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.75, 0.75)

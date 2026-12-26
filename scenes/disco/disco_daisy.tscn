@@ -36,7 +36,6 @@ animations = [{
 
 [sub_resource type="ShaderMaterial" id="Ball"]
 shader = ExtResource("5")
-shader_parameter/glint_color = Color(1, 0.8, 0.86, 1)
 shader_parameter/rim_color = Color(1, 0.5, 0.65, 0.45)
 shader_parameter/ball_center = Vector2(2, -90)
 shader_parameter/max_saturation = 0.5
