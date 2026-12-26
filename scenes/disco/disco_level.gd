@@ -8,6 +8,8 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 
 @export var level_number := 1
 @export var level_width := 5000.0
+## Highest point the camera shows. Lower it (more negative) for levels that start high up.
+@export var level_top := -600.0
 ## Shown at the bottom of the screen for a few seconds as the level starts.
 @export var hint := ""
 
@@ -31,6 +33,7 @@ func _ready() -> void:
 	_start_x = player.position.x
 	camera.limit_left = 0
 	camera.limit_right = int(level_width)
+	camera.limit_top = int(level_top)
 	player.died.connect(_on_player_died)
 	daisy.met.connect(_on_daisy_met)
 	for note: DiscoNote in $Notes.get_children():

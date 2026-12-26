@@ -85,7 +85,7 @@ position = Vector2(2420, 1040)
 patrol = 260.0
 
 [node name="Record2" parent="Enemies" index="1" instance=ExtResource("8")]
-position = Vector2(4780, 1040)
+position = Vector2(4596, 1023)
 patrol = 170.0
 
 [node name="Daisy" parent="." index="9"]

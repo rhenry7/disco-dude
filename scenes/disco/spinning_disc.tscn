@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/disco/spinning_disc.gd" id="1"]
+[ext_resource type="Shader" path="res://scenes/disco/fx/spinning_disc.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://scenes/disco/fx/disc.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Blade"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+
+[node name="SpinningDisc" type="Area2D" groups=["hazard"]]
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("Blade")
+texture = ExtResource("3")
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 160)
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+amount = 10
+lifetime = 0.35
+spread = 28.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 160.0
+initial_velocity_max = 340.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

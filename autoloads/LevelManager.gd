@@ -15,6 +15,9 @@ extends Node
 	"res://scenes/disco/disco_08.tscn",
 	"res://scenes/disco/disco_09.tscn",
 	"res://scenes/disco/disco_10.tscn",
+	"res://scenes/disco/disco_11.tscn",
+	"res://scenes/disco/disco_12.tscn",
+	"res://scenes/disco/disco_13.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
@@ -22,11 +25,14 @@ extends Node
 	"res://scenes/levels/level_04.tscn",
 ]
 
+## Developer shortcut keys, in level order: the number row from 1 to =, then [ and ].
+const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT]
+
 var current_index: int = 0
 
 
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
-# 0 is level 10. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
+# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13 and ] is 14. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
 # so use Ctrl for those.
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
@@ -35,10 +41,10 @@ func _input(event: InputEvent) -> void:
 	if not key.shift_pressed or not (key.meta_pressed or key.ctrl_pressed):
 		return
 	# Physical key, because Shift turns 1 into ! and so on.
-	var number := key.physical_keycode - KEY_0
-	if number < 0 or number > 9:
+	var number := JUMP_KEYS.find(key.physical_keycode) + 1
+	if number == 0:
 		return
-	var index := levels.find("res://scenes/disco/disco_%02d.tscn" % (number if number else 10))
+	var index := levels.find("res://scenes/disco/disco_%02d.tscn" % number)
 	if index < 0:
 		return
 	get_viewport().set_input_as_handled()
