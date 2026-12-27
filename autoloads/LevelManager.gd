@@ -62,6 +62,11 @@ func play_level(index: int) -> void:
 	get_tree().change_scene_to_file(levels[index])
 
 
+## Back to the title screen.
+func open_menu() -> void:
+	play_level(0)
+
+
 func level_completed() -> void:
 	get_tree().paused = false
 	current_index += 1

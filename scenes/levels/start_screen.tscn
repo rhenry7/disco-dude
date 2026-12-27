@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://7bpo8abvpwwc"]
+[gd_scene format=3 uid="uid://7bpo8abvpwwc"]
 
 [ext_resource type="Script" uid="uid://dmptwfahdq3ra" path="res://scenes/levels/start_screen.gd" id="1_50gxt"]
-[ext_resource type="Texture2D" uid="uid://dnuo2i2uljom8" path="res://title_card.png" id="1_title"]
+[ext_resource type="Script" uid="uid://btxxirc4i3vx1" path="res://scenes/levels/shifting_text.gd" id="shift"]
+[ext_resource type="FontFile" uid="uid://p7vt05xxn2pf" path="res://fonts/modak.ttf" id="modak"]
 [ext_resource type="FontFile" uid="uid://dlk2cppn8lf5o" path="res://fonts/etna.otf" id="etna"]
 
 [sub_resource type="StyleBoxEmpty" id="Row"]
@@ -29,20 +30,89 @@ corner_radius_bottom_left = 10
 [node name="start_screen" type="Node2D"]
 script = ExtResource("1_50gxt")
 
-[node name="TitleCard" type="Sprite2D" parent="."]
-position = Vector2(900, 580)
-scale = Vector2(1.05, 1.05)
-texture = ExtResource("1_title")
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -500.0
+offset_right = 2000.0
+offset_bottom = 1700.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="Story" type="Label" parent="."]
-offset_top = 1112.0
+[node name="Title" type="Node2D" parent="."]
+
+[node name="Disco" type="Control" parent="Title"]
+offset_left = 200.0
+offset_top = 196.0
+offset_right = 1600.0
+offset_bottom = 512.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "DISCO"
+font = ExtResource("modak")
+font_size = 460
+baseline = 306.0
+duration = 0.75
+stagger = 0.07
+
+[node name="Dude" type="Control" parent="Title"]
+offset_left = 205.0
+offset_top = 557.0
+offset_right = 1605.0
+offset_bottom = 873.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "DUDE"
+font = ExtResource("modak")
+font_size = 460
+baseline = 306.0
+duration = 0.75
+stagger = 0.07
+
+[node name="Stars" type="Node2D" parent="."]
+
+[node name="Top" type="Polygon2D" parent="Stars"]
+position = Vector2(900, 55)
+polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+
+[node name="Left" type="Polygon2D" parent="Stars"]
+position = Vector2(196.7, 537.6)
+polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+
+[node name="Right" type="Polygon2D" parent="Stars"]
+position = Vector2(1603.3, 537.6)
+polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+
+[node name="Bottom" type="Polygon2D" parent="Stars"]
+position = Vector2(900, 1051.8)
+polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+
+[node name="Story" type="Node2D" parent="."]
+
+[node name="Line1" type="Control" parent="Story"]
+offset_left = 0.0
+offset_top = 1106.0
 offset_right = 1800.0
-offset_bottom = 1270.0
-theme_override_fonts/font = ExtResource("etna")
-theme_override_font_sizes/font_size = 52
-text = "Disco Dude is too far from Disco Daisy.
-Help him find the love of his life!"
-horizontal_alignment = 1
+offset_bottom = 1162.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "Disco Dude is too far from Disco Daisy."
+font = ExtResource("etna")
+font_size = 52
+duration = 0.45
+stagger = 0.008
+
+[node name="Line2" type="Control" parent="Story"]
+offset_left = 0.0
+offset_top = 1162.0
+offset_right = 1800.0
+offset_bottom = 1218.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "Help him find the love of his life!"
+font = ExtResource("etna")
+font_size = 52
+duration = 0.45
+stagger = 0.008
 
 [node name="Menu" type="HBoxContainer" parent="."]
 offset_top = 1284.0
@@ -52,6 +122,7 @@ theme_override_constants/separation = 110
 alignment = 1
 
 [node name="Play" type="Button" parent="Menu"]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
@@ -59,7 +130,21 @@ theme_override_font_sizes/font_size = 60
 text = "Play"
 flat = true
 
+[node name="Word" type="Control" parent="Menu/Play"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "Play"
+font = ExtResource("etna")
+font_size = 60
+duration = 0.4
+stagger = 0.025
+
 [node name="Options" type="Button" parent="Menu"]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
@@ -67,13 +152,40 @@ theme_override_font_sizes/font_size = 60
 text = "Options"
 flat = true
 
+[node name="Word" type="Control" parent="Menu/Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "Options"
+font = ExtResource("etna")
+font_size = 60
+duration = 0.4
+stagger = 0.025
+
 [node name="TrackList" type="Button" parent="Menu"]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 60
 text = "TrackList"
 flat = true
+
+[node name="Word" type="Control" parent="Menu/TrackList"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("shift")
+text = "TrackList"
+font = ExtResource("etna")
+font_size = 60
+duration = 0.4
+stagger = 0.025
 
 [node name="OptionsPanel" type="PanelContainer" parent="."]
 theme_override_styles/panel = SubResource("Box")
@@ -128,6 +240,30 @@ theme_override_styles/pressed = SubResource("Row")
 text = "Level 1"
 flat = true
 alignment = 0
+
+[node name="Time" type="Label" parent="TrackPanel/Scroll/Rows/Track"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_right = -170.0
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Notes" type="Label" parent="TrackPanel/Scroll/Rows/Track"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_right = -24.0
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Pointer" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(-9, -12, 11, 0, -9, 12)

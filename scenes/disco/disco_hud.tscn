@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/disco/disco_hud.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/disco/progress_line.gd" id="2"]
+[ext_resource type="Script" uid="uid://1wpcuutuex8i" path="res://scenes/disco/media_button.gd" id="3"]
+[ext_resource type="Script" uid="uid://f8yf68b6cjpw" path="res://scenes/disco/media_controls.gd" id="4"]
 
 [sub_resource type="SystemFont" id="Mono"]
 font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "monospace")
@@ -87,12 +89,68 @@ vertical_alignment = 1
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -372.0
+offset_left = -468.0
 offset_top = 34.0
-offset_right = -42.0
+offset_right = -138.0
 offset_bottom = 64.0
 mouse_filter = 2
 script = ExtResource("2")
+
+[node name="Time" type="Label" parent="Root"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -122.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
+theme_override_fonts/font = SubResource("Mono")
+theme_override_colors/font_outline_color = Color(0.06, 0.06, 0.065, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 28
+text = "00:00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Controls" type="Control" parent="Root"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -468.0
+offset_top = 72.0
+offset_right = -138.0
+offset_bottom = 120.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Rewind" type="BaseButton" parent="Root/Controls"]
+layout_mode = 0
+offset_left = 45
+offset_right = 117.0
+offset_bottom = 48.0
+focus_mode = 0
+script = ExtResource("3")
+icon = 0
+
+[node name="Pause" type="BaseButton" parent="Root/Controls"]
+layout_mode = 0
+offset_left = 129
+offset_right = 201.0
+offset_bottom = 48.0
+focus_mode = 0
+toggle_mode = true
+script = ExtResource("3")
+icon = 1
+
+[node name="Forward" type="BaseButton" parent="Root/Controls"]
+layout_mode = 0
+offset_left = 213
+offset_right = 285.0
+offset_bottom = 48.0
+focus_mode = 0
+script = ExtResource("3")
+icon = 2
 
 [node name="Hint" type="Label" parent="Root"]
 layout_mode = 0
@@ -112,7 +170,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_styles/normal = SubResource("Box")
 
+[node name="Menu" type="Button" parent="Root"]
+process_mode = 3
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -82.0
+offset_right = -260.0
+offset_bottom = -24.0
+focus_mode = 0
+theme_override_fonts/font = SubResource("Mono")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Box")
+theme_override_styles/pressed = SubResource("BoxHover")
+theme_override_styles/hover = SubResource("BoxHover")
+text = "MENU (M)"
+
 [node name="Restart" type="Button" parent="Root"]
+process_mode = 3
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0

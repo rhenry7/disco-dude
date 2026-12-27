@@ -1,6 +1,7 @@
 # Title screen. One row of choices, moved through with left/right or A/D; Options and
 # TrackList open a list above it, moved through with up/down or W/S. The mouse works too.
 # One pointer shows what is selected. The open choice in the row stays white.
+# The text shifts in when the screen opens, and a choice shifts again when it is selected.
 extends Node2D
 
 const BRIGHT := Color(1, 1, 1)
@@ -9,14 +10,21 @@ const LEVEL_PREFIX := "res://scenes/disco/disco_"
 const GAP := 14.0 # between a list and the row below it
 const POINTER_GAP := 36.0 # from the pointer to the word in the row
 const ROW_INSET := 22.0 # where the pointer sits inside a list
+const SCORES_WIDTH := 570.0 # of the TrackList, once there are best scores to show
 const EDGE := 40.0 # keeps lists this far from the sides of the screen
+const STORY_DELAY := 0.55 # seconds after the title starts
+const MENU_DELAY := 0.85
+const START_DELAY := 0.35 # lets the word Play shift before the level opens
 
 var _choice := 0
 var _row := 0
 var _open: PanelContainer # the list being shown, if any
+var _starting := false # Play was chosen and its word is still shifting
 var _tracks: Array[int] = [] # places in LevelManager.levels
 
 @onready var choices: Array[Button] = [$Menu/Play, $Menu/Options, $Menu/TrackList]
+# What the player sees of each choice. The buttons themselves are invisible.
+@onready var words: Array[ShiftingText] = [$Menu/Play/Word, $Menu/Options/Word, $Menu/TrackList/Word]
 @onready var options: PanelContainer = $OptionsPanel
 @onready var track_list: PanelContainer = $TrackPanel
 @onready var hard_mode: Button = $OptionsPanel/Rows/HardMode
@@ -37,6 +45,7 @@ func _ready() -> void:
 			rows[i].mouse_entered.connect(_select_row.bind(i, false))
 			rows[i].pressed.connect(_use_row.bind(i))
 	_refresh()
+	_shift_everything_in()
 	# The row has no layout until the first frame, and the pointer shouldn't fly in from a corner.
 	pointer.hide()
 	set_process(false)
@@ -47,6 +56,22 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_place_pointer(1.0 - exp(-28.0 * delta))
+
+
+func _shift_everything_in() -> void:
+	$Title/Disco.shift_in()
+	$Title/Dude.shift_in(0.2)
+	$Story/Line1.shift_in(STORY_DELAY)
+	$Story/Line2.shift_in(STORY_DELAY + 0.12)
+	for i in words.size():
+		words[i].shift_in(MENU_DELAY + 0.1 * i)
+	for star: Node2D in $Stars.get_children():
+		star.scale = Vector2.ZERO
+		create_tween().tween_property(star, "scale", Vector2.ONE, 0.5) \
+				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
+				.set_delay(0.6 + 0.08 * star.get_index())
+	pointer.modulate.a = 0.0
+	create_tween().tween_property(pointer, "modulate:a", 1.0, 0.2).set_delay(MENU_DELAY + 0.25)
 
 
 # Slides the pointer towards the selection. `weight` 1 jumps straight there.
@@ -62,7 +87,8 @@ func _place_pointer(weight: float) -> void:
 	pointer.position = pointer.position.lerp(target, weight)
 
 
-# One entry for each disco level, in play order, so new levels turn up by themselves.
+# One entry for each disco level, in play order, so new levels turn up by themselves. Beaten
+# levels show the best time and the most notes collected.
 func _add_tracks() -> void:
 	var template: Button = track_rows.get_child(0)
 	for i in LevelManager.levels.size():
@@ -73,10 +99,16 @@ func _add_tracks() -> void:
 			track_rows.add_child(row)
 		var number := LevelManager.levels[i].trim_prefix(LEVEL_PREFIX).to_int()
 		row.set_meta("label", "Level %d" % number)
+		row.get_node("Time").text = GameProgress.best_time(LevelManager.levels[i])
+		row.get_node("Notes").text = GameProgress.best_notes(LevelManager.levels[i])
+		if row.get_node("Time").text:
+			$TrackPanel/Scroll.custom_minimum_size.x = SCORES_WIDTH
 		_tracks.append(i)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _starting:
+		return
 	var view := get_viewport() # this screen may be gone by the end, if a level was started
 	if _pressed(event, [&"ui_left", &"ui_focus_prev"]):
 		_choose(_choice - 1)
@@ -112,19 +144,28 @@ func _pressed(event: InputEvent, actions: Array[StringName], repeat := true) -> 
 
 func _choose(index: int) -> void:
 	_close()
+	var previous := _choice
 	_choice = wrapi(index, 0, choices.size())
+	if _choice != previous:
+		words[_choice].roll(BRIGHT)
 	_refresh()
 
 
 func _on_choice_hovered(index: int) -> void:
-	if not _open:
+	if not _open and not _starting and index != _choice:
 		_choose(index)
 
 
 func _on_choice_clicked(index: int) -> void:
+	if _starting:
+		return
 	var was_open := _open != null and index == _choice
+	if index == _choice and not was_open:
+		words[index].roll(BRIGHT)
 	_choose(index)
 	if index == 0:
+		_starting = true
+		await get_tree().create_timer(START_DELAY).timeout
 		LevelManager.play_level(_tracks[0])
 	elif not was_open:
 		_show_list()
@@ -178,7 +219,7 @@ func _refresh() -> void:
 	hard_mode.set_meta("label", "Hard Mode: %s" % ("On" if GameSettings.hard_mode else "Off"))
 	sound.set_meta("label", "Sound: %s" % ("On" if GameSettings.sound else "Off"))
 	for i in choices.size():
-		_paint(choices[i], i == _choice)
+		words[i].color = BRIGHT if i == _choice else DIM
 	if _open:
 		var rows := _rows_of(_open)
 		for i in rows.size():
@@ -189,3 +230,5 @@ func _refresh() -> void:
 func _paint(button: Button, selected: bool) -> void:
 	for state: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_hover_pressed_color"]:
 		button.add_theme_color_override(state, BRIGHT if selected else DIM)
+	for score: Label in button.get_children():
+		score.add_theme_color_override(&"font_color", BRIGHT if selected else DIM)

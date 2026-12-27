@@ -14,6 +14,7 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 @export var hint := ""
 
 var _collected := 0
+var _total_notes := 0
 var _start_x := 0.0
 
 @onready var player: DiscoPlayer = $Player
@@ -39,7 +40,8 @@ func _ready() -> void:
 	for note: DiscoNote in $Notes.get_children():
 		note.collected.connect(_on_note_collected)
 	DiscoShatter.warm_up(self, player.position)
-	hud.setup(level_number, $Notes.get_child_count(), hint)
+	_total_notes = $Notes.get_child_count()
+	hud.setup(level_number, _total_notes, hint)
 
 
 func _physics_process(_delta: float) -> void:
@@ -70,18 +72,21 @@ func _on_note_collected(_note: Collectible) -> void:
 
 func _on_player_died() -> void:
 	chime.play_crash()
-	await get_tree().create_timer(1.4).timeout
+	hud.stop_timer()
+	await get_tree().create_timer(1.4, false).timeout
 	LevelManager.restart_level()
 
 
 func _on_daisy_met(who: DiscoPlayer) -> void:
+	GameProgress.complete(scene_file_path, hud.time, _collected, _total_notes)
 	chime.play_chord()
 	daisy.turn_towards(who.position.x)
 	var side := 1.0 if who.position.x > daisy.position.x else -1.0
 	who.celebrate(side > 0.0)
 	# Stand next to her rather than on top of her.
 	create_tween().tween_property(who, "position:x", daisy.position.x + side * 125.0, 0.25)
+	hud.stop_timer()
 	hud.fade_out()
 	bloom.start(daisy.position + Vector2(side * 62.0, -65.0))
-	await get_tree().create_timer(4.2).timeout
+	await get_tree().create_timer(4.2, false).timeout
 	LevelManager.level_completed()
