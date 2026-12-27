@@ -34,6 +34,7 @@ var _glide := 0.0
 func _ready() -> void:
 	_rebuild()
 	if not Engine.is_editor_hint():
+		travel_speed *= GameSettings.speed_scale()
 		body_entered.connect(_on_body_entered)
 
 

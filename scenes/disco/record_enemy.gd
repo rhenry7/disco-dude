@@ -18,6 +18,7 @@ var _turning := 0.0
 
 
 func _ready() -> void:
+	speed *= GameSettings.speed_scale()
 	body_entered.connect(_on_body_entered)
 	_show("walk")
 

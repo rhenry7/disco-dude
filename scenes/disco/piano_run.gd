@@ -41,6 +41,8 @@ var _keys: Array[PianoKey] = []
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		fall_delay *= GameSettings.fall_scale()
 	_reset()
 
 

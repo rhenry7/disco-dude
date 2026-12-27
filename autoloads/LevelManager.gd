@@ -31,6 +31,10 @@ const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, 
 var current_index: int = 0
 
 
+func _ready() -> void:
+	GameSettings.load_saved()
+
+
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
 # the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13 and ] is 14. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
 # so use Ctrl for those.
@@ -48,6 +52,11 @@ func _input(event: InputEvent) -> void:
 	if index < 0:
 		return
 	get_viewport().set_input_as_handled()
+	play_level(index)
+
+
+## Goes straight to a level, by its place in `levels`.
+func play_level(index: int) -> void:
 	get_tree().paused = false
 	current_index = index
 	get_tree().change_scene_to_file(levels[index])

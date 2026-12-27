@@ -111,12 +111,14 @@ radius = 160.0
 position = Vector2(1695, -478)
 rotation = 1.5707964
 radius = 170.0
+travel = 138.329
 
 [node name="Disc3R" parent="Blocks" index="16" instance=ExtResource("disc")]
 position = Vector2(2453, -482)
 rotation = -1.5707964
 radius = 170.0
 turns_per_second = -1.8
+travel = 48.991
 
 [node name="Pillar4" parent="Blocks" index="17" instance=ExtResource("sheet")]
 position = Vector2(1890, 0)
@@ -190,9 +192,11 @@ piece = 1
 wall_edges = 1
 
 [node name="DiscLedge" parent="Blocks" index="29" instance=ExtResource("disc")]
-position = Vector2(5140, 420)
+position = Vector2(5141, 758)
 rotation = -1.5707964
 radius = 70.0
+travel = 207.493
+travel_speed = 97.09
 
 [node name="Note1" parent="Notes" index="0" instance=ExtResource("note")]
 position = Vector2(300, -2140)
@@ -281,62 +285,36 @@ position = Vector2(1856, 850)
 icon = ExtResource("n2")
 
 [node name="Note24" parent="Notes" index="23" instance=ExtResource("note")]
-position = Vector2(2860, 960)
+position = Vector2(3315, 835)
 icon = ExtResource("n3")
 
 [node name="Note25" parent="Notes" index="24" instance=ExtResource("note")]
-position = Vector2(2970, 960)
+position = Vector2(3190, 969)
 
 [node name="Note26" parent="Notes" index="25" instance=ExtResource("note")]
-position = Vector2(3354, 683)
+position = Vector2(3478, 682)
 icon = ExtResource("n1")
 
-[node name="Note27" parent="Notes" index="26" instance=ExtResource("note")]
-position = Vector2(3446, 512)
-icon = ExtResource("n2")
-
-[node name="Note28" parent="Notes" index="27" instance=ExtResource("note")]
-position = Vector2(3538, 458)
-icon = ExtResource("n3")
-
-[node name="Note29" parent="Notes" index="28" instance=ExtResource("note")]
-position = Vector2(3700, 610)
-
-[node name="Note30" parent="Notes" index="29" instance=ExtResource("note")]
-position = Vector2(3810, 610)
+[node name="Note30" parent="Notes" index="26" instance=ExtResource("note")]
+position = Vector2(3918, 653)
 icon = ExtResource("n1")
 
-[node name="Note31" parent="Notes" index="30" instance=ExtResource("note")]
-position = Vector2(4257, 464)
-icon = ExtResource("n2")
-
-[node name="Note32" parent="Notes" index="31" instance=ExtResource("note")]
-position = Vector2(4349, 303)
+[node name="Note32" parent="Notes" index="27" instance=ExtResource("note")]
+position = Vector2(4434, 508)
 icon = ExtResource("n3")
 
-[node name="Note33" parent="Notes" index="32" instance=ExtResource("note")]
-position = Vector2(4441, 258)
-
-[node name="Note34" parent="Notes" index="33" instance=ExtResource("note")]
-position = Vector2(4952, 262)
-icon = ExtResource("n1")
-
-[node name="Note35" parent="Notes" index="34" instance=ExtResource("note")]
-position = Vector2(5044, 81)
-icon = ExtResource("n2")
-
-[node name="Note36" parent="Notes" index="35" instance=ExtResource("note")]
-position = Vector2(5136, 19)
+[node name="Note36" parent="Notes" index="28" instance=ExtResource("note")]
+position = Vector2(4862, 370)
 icon = ExtResource("n3")
 
-[node name="Note37" parent="Notes" index="36" instance=ExtResource("note")]
+[node name="Note37" parent="Notes" index="29" instance=ExtResource("note")]
 position = Vector2(5400, 160)
 
-[node name="Note38" parent="Notes" index="37" instance=ExtResource("note")]
+[node name="Note38" parent="Notes" index="30" instance=ExtResource("note")]
 position = Vector2(5510, 160)
 icon = ExtResource("n1")
 
-[node name="Note39" parent="Notes" index="38" instance=ExtResource("note")]
+[node name="Note39" parent="Notes" index="31" instance=ExtResource("note")]
 position = Vector2(5620, 160)
 icon = ExtResource("n2")
 

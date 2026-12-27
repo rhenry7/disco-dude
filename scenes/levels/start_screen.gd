@@ -1,6 +1,191 @@
+# Title screen. One row of choices, moved through with left/right or A/D; Options and
+# TrackList open a list above it, moved through with up/down or W/S. The mouse works too.
+# One pointer shows what is selected. The open choice in the row stays white.
 extends Node2D
 
-@onready var start_button: Button = $Control/StartButton
+const BRIGHT := Color(1, 1, 1)
+const DIM := Color(0.55, 0.55, 0.58)
+const LEVEL_PREFIX := "res://scenes/disco/disco_"
+const GAP := 14.0 # between a list and the row below it
+const POINTER_GAP := 36.0 # from the pointer to the word in the row
+const ROW_INSET := 22.0 # where the pointer sits inside a list
+const EDGE := 40.0 # keeps lists this far from the sides of the screen
+
+var _choice := 0
+var _row := 0
+var _open: PanelContainer # the list being shown, if any
+var _tracks: Array[int] = [] # places in LevelManager.levels
+
+@onready var choices: Array[Button] = [$Menu/Play, $Menu/Options, $Menu/TrackList]
+@onready var options: PanelContainer = $OptionsPanel
+@onready var track_list: PanelContainer = $TrackPanel
+@onready var hard_mode: Button = $OptionsPanel/Rows/HardMode
+@onready var sound: Button = $OptionsPanel/Rows/Sound
+@onready var pointer: Polygon2D = $Pointer
+@onready var track_rows: VBoxContainer = $TrackPanel/Scroll/Rows
+
 
 func _ready() -> void:
-	start_button.pressed.connect(LevelManager.level_completed)
+	_add_tracks()
+	for i in choices.size():
+		choices[i].mouse_entered.connect(_on_choice_hovered.bind(i))
+		choices[i].pressed.connect(_on_choice_clicked.bind(i))
+	for panel: PanelContainer in [options, track_list]:
+		panel.hide()
+		var rows := _rows_of(panel)
+		for i in rows.size():
+			rows[i].mouse_entered.connect(_select_row.bind(i, false))
+			rows[i].pressed.connect(_use_row.bind(i))
+	_refresh()
+	# The row has no layout until the first frame, and the pointer shouldn't fly in from a corner.
+	pointer.hide()
+	set_process(false)
+	await get_tree().process_frame
+	_place_pointer(1.0)
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	_place_pointer(1.0 - exp(-28.0 * delta))
+
+
+# Slides the pointer towards the selection. `weight` 1 jumps straight there.
+func _place_pointer(weight: float) -> void:
+	var word := choices[_choice].get_global_rect()
+	var target := Vector2(word.position.x - POINTER_GAP, word.get_center().y - 3.0)
+	pointer.visible = true
+	if _open:
+		var row := _rows_of(_open)[_row].get_global_rect()
+		target = Vector2(row.position.x + ROW_INSET, row.get_center().y - 2.0)
+		# The mouse wheel can scroll the selected level out of sight.
+		pointer.visible = _open.get_global_rect().has_point(target)
+	pointer.position = pointer.position.lerp(target, weight)
+
+
+# One entry for each disco level, in play order, so new levels turn up by themselves.
+func _add_tracks() -> void:
+	var template: Button = track_rows.get_child(0)
+	for i in LevelManager.levels.size():
+		if not LevelManager.levels[i].begins_with(LEVEL_PREFIX):
+			continue
+		var row: Button = template if _tracks.is_empty() else template.duplicate()
+		if row != template:
+			track_rows.add_child(row)
+		var number := LevelManager.levels[i].trim_prefix(LEVEL_PREFIX).to_int()
+		row.set_meta("label", "Level %d" % number)
+		_tracks.append(i)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var view := get_viewport() # this screen may be gone by the end, if a level was started
+	if _pressed(event, [&"ui_left", &"ui_focus_prev"]):
+		_choose(_choice - 1)
+	elif _pressed(event, [&"ui_right", &"ui_focus_next"]):
+		_choose(_choice + 1)
+	elif _pressed(event, [&"ui_accept"], false):
+		if _open:
+			_use_row(_row)
+		else:
+			_on_choice_clicked(_choice)
+	elif _pressed(event, [&"ui_up", &"jump"]):
+		if _open:
+			_select_row(_row - 1)
+		elif _choice > 0: # lists open upwards, so up goes into them
+			_show_list()
+	elif _pressed(event, [&"ui_down", &"drop_down"]):
+		if _open:
+			_select_row(_row + 1)
+	elif _open and _pressed(event, [&"ui_cancel"], false):
+		_close()
+	else:
+		return
+	view.set_input_as_handled()
+
+
+func _pressed(event: InputEvent, actions: Array[StringName], repeat := true) -> bool:
+	for action in actions:
+		if event.is_action_pressed(action, repeat, action == &"ui_focus_prev" or action == &"ui_focus_next"):
+			# A stick sends many events for one push; only the first counts.
+			return not event is InputEventJoypadMotion or Input.is_action_just_pressed(action)
+	return false
+
+
+func _choose(index: int) -> void:
+	_close()
+	_choice = wrapi(index, 0, choices.size())
+	_refresh()
+
+
+func _on_choice_hovered(index: int) -> void:
+	if not _open:
+		_choose(index)
+
+
+func _on_choice_clicked(index: int) -> void:
+	var was_open := _open != null and index == _choice
+	_choose(index)
+	if index == 0:
+		LevelManager.play_level(_tracks[0])
+	elif not was_open:
+		_show_list()
+
+
+func _show_list() -> void:
+	_open = options if _choice == 1 else track_list
+	_open.show()
+	_select_row(0)
+	# Sits right above its name in the row.
+	var name_rect := choices[_choice].get_global_rect()
+	_open.reset_size()
+	var x := name_rect.get_center().x - _open.size.x / 2.0
+	_open.position.x = clampf(x, EDGE, get_viewport_rect().size.x - _open.size.x - EDGE)
+	_open.position.y = name_rect.position.y - _open.size.y - GAP
+
+
+func _close() -> void:
+	if _open:
+		_open.hide()
+		_open = null
+		_refresh()
+
+
+func _rows_of(panel: PanelContainer) -> Array[Button]:
+	var rows: Array[Button] = []
+	rows.assign((track_rows if panel == track_list else $OptionsPanel/Rows).get_children())
+	return rows
+
+
+func _select_row(index: int, scroll := true) -> void:
+	var rows := _rows_of(_open)
+	_row = wrapi(index, 0, rows.size())
+	_refresh()
+	if scroll and _open == track_list:
+		$TrackPanel/Scroll.ensure_control_visible.call_deferred(rows[_row])
+
+
+func _use_row(index: int) -> void:
+	_row = index
+	if _open == track_list:
+		LevelManager.play_level(_tracks[index])
+	elif index == hard_mode.get_index():
+		GameSettings.hard_mode = not GameSettings.hard_mode
+	else:
+		GameSettings.sound = not GameSettings.sound
+	_refresh()
+
+
+func _refresh() -> void:
+	hard_mode.set_meta("label", "Hard Mode: %s" % ("On" if GameSettings.hard_mode else "Off"))
+	sound.set_meta("label", "Sound: %s" % ("On" if GameSettings.sound else "Off"))
+	for i in choices.size():
+		_paint(choices[i], i == _choice)
+	if _open:
+		var rows := _rows_of(_open)
+		for i in rows.size():
+			rows[i].text = rows[i].get_meta("label")
+			_paint(rows[i], i == _row)
+
+
+func _paint(button: Button, selected: bool) -> void:
+	for state: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+		button.add_theme_color_override(state, BRIGHT if selected else DIM)
