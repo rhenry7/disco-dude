@@ -146,7 +146,7 @@ icon_scale = 2.4
 bouncy = true
 
 [node name="Drum7" parent="Blocks" index="6" instance=ExtResource("music")]
-position = Vector2(3542, 1024)
+position = Vector2(3432, 1018)
 icon = ExtResource("art_drum")
 icon_scale = 2.4
 bouncy = true
@@ -178,14 +178,14 @@ position = Vector2(4489, 1040)
 keys = 12
 
 [node name="Slab1" parent="Blocks" index="12" instance=ExtResource("sheet")]
-position = Vector2(4570, -480)
+position = Vector2(4442, -154)
 width = 260.0
 ground_depth = 900.0
 piece = 3
 wall_edges = 3
 
 [node name="Saw1" parent="Blocks" index="13" instance=ExtResource("disc")]
-position = Vector2(4700, 420)
+position = Vector2(4560, 741)
 rotation = 3.1415927
 radius = 95.0
 
@@ -214,20 +214,21 @@ ground_depth = 900.0
 piece = 6
 wall_edges = 3
 
-[node name="Saw2" parent="Blocks" index="19" instance=ExtResource("disc")]
+[node name="Slab5" parent="Blocks" index="19" instance=ExtResource("sheet")]
+position = Vector2(8531, 1034)
+width = 260.0
+ground_depth = 900.0
+piece = 6
+wall_edges = 3
+
+[node name="Saw2" parent="Blocks" index="20" instance=ExtResource("disc")]
 position = Vector2(7810, 330)
 rotation = 3.1415927
 radius = 95.0
 
-[node name="Drum2" parent="Blocks" index="20" instance=ExtResource("music")]
+[node name="Drum2" parent="Blocks" index="21" instance=ExtResource("music")]
 position = Vector2(8200, 1040)
 icon = ExtResource("art_drum")
-icon_scale = 2.4
-bouncy = true
-
-[node name="Drum3" parent="Blocks" index="21" instance=ExtResource("music")]
-position = Vector2(8740, 1040)
-icon = ExtResource("art_drumred")
 icon_scale = 2.4
 bouncy = true
 
@@ -373,7 +374,7 @@ position = Vector2(3930, 700)
 icon = ExtResource("n1")
 
 [node name="Note19" parent="Notes" index="18" instance=ExtResource("note")]
-position = Vector2(4412, 790)
+position = Vector2(4411, 971)
 icon = ExtResource("n2")
 
 [node name="Note20" parent="Notes" index="19" instance=ExtResource("note")]
@@ -523,21 +524,31 @@ position = Vector2(15334, 820)
 icon = ExtResource("n1")
 
 [node name="Drummer1" parent="Enemies" index="0" instance=ExtResource("drummer")]
-position = Vector2(6000, 940)
+position = Vector2(8713, 1027)
 patrol = 60.0
 speed = 60.0
 
-[node name="Drummer2" parent="Enemies" index="1" instance=ExtResource("drummer")]
+[node name="Drummer3" parent="Enemies" index="1" instance=ExtResource("drummer")]
+position = Vector2(5275, 952)
+patrol = 60.0
+speed = 60.0
+
+[node name="Record2" parent="Enemies/Drummer3" index="2" instance=ExtResource("record")]
+position = Vector2(570, -21)
+patrol = 150.0
+speed = 120.0
+
+[node name="Drummer2" parent="Enemies" index="2" instance=ExtResource("drummer")]
 position = Vector2(7520, 1040)
 patrol = 50.0
 speed = 50.0
 
-[node name="Record1" parent="Enemies" index="2" instance=ExtResource("record")]
+[node name="Record1" parent="Enemies" index="3" instance=ExtResource("record")]
 position = Vector2(10300, 1040)
 patrol = 60.0
 speed = 60.0
 
-[node name="Record2" parent="Enemies" index="3" instance=ExtResource("record")]
+[node name="Record2" parent="Enemies" index="4" instance=ExtResource("record")]
 position = Vector2(13250, 560)
 patrol = 60.0
 speed = 60.0
