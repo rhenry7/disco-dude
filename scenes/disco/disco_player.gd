@@ -99,6 +99,8 @@ func _physics_process(delta: float) -> void:
 		if hit.get_collider() is PianoWheel and hit.get_normal().y < -0.5:
 			hit.get_collider().step_on(global_position, hit.get_position() - hit.get_normal() * 6.0)
 			floor_snap_length = WHEEL_SNAP
+		if hit.get_collider() is NoteBlock and hit.get_normal().y > 0.5:
+			hit.get_collider().hit()
 		var platform := hit.get_collider() as MusicPlatform
 		if platform == null:
 			continue

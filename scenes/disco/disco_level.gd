@@ -12,6 +12,9 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 @export var level_top := -600.0
 ## Shown at the bottom of the screen for a few seconds as the level starts.
 @export var hint := ""
+## The tune the notes play as he picks them up, in order, like "Ab4 Bb4 C#5". Middle C is C4.
+## Blank = the usual rising phrase.
+@export var melody := ""
 
 var _collected := 0
 var _total_notes := 0
@@ -39,6 +42,7 @@ func _ready() -> void:
 	daisy.met.connect(_on_daisy_met)
 	for note: DiscoNote in $Notes.get_children():
 		note.collected.connect(_on_note_collected)
+	chime.set_melody(melody)
 	DiscoShatter.warm_up(self, player.position)
 	_total_notes = $Notes.get_child_count()
 	hud.setup(level_number, _total_notes, hint)

@@ -98,14 +98,14 @@ clip_contents = true
 layout_mode = 3
 anchors_preset = 0
 offset_left = -16.0
-offset_top = 1164.0
+offset_top = 1156.0
 offset_right = 1784.0
-offset_bottom = 1220.0
+offset_bottom = 1228.0
 mouse_filter = 2
 script = ExtResource("shift")
 text = "Help Disco Dude find Disco Daisy!"
 font = ExtResource("etna")
-font_size = 52
+font_size = 60
 duration = 0.45
 stagger = 0.008
 

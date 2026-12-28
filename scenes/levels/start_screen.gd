@@ -1,9 +1,11 @@
 # Title screen. One row of choices, moved through with left/right or A/D; Options and
 # TrackList open a list above it, moved through with up/down or W/S. The mouse works too.
 # One pointer shows what is selected. The open choice in the row stays white.
+# Moving through the menu clicks like a switch. Each level in the TrackList has its own piano note, climbing a scale from Level 1.
 # The text shifts in when the screen opens, and a choice shifts again when it is selected.
 extends Node2D
 
+const CLICK := preload("res://scenes/disco/fx/click.wav")
 const BRIGHT := Color(1, 1, 1)
 const DIM := Color(0.55, 0.55, 0.58)
 const LEVEL_PREFIX := "res://scenes/disco/disco_"
@@ -24,6 +26,8 @@ var _row := 0
 var _open: PanelContainer # the list being shown, if any
 var _starting := false # Play was chosen and its word is still shifting
 var _tracks: Array[int] = [] # places in LevelManager.levels
+var _chime := NoteChime.new()
+var _clicker := AudioStreamPlayer.new()
 
 @onready var choices: Array[Button] = [$Menu/Play, $Menu/Options, $Menu/TrackList]
 # What the player sees of each choice. The buttons themselves are invisible.
@@ -37,6 +41,10 @@ var _tracks: Array[int] = [] # places in LevelManager.levels
 
 
 func _ready() -> void:
+	add_child(_chime)
+	_clicker.stream = CLICK
+	_clicker.volume_db = -8.0
+	add_child(_clicker)
 	_add_tracks()
 	for i in choices.size():
 		choices[i].mouse_entered.connect(_on_choice_hovered.bind(i))
@@ -143,6 +151,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _open:
 			_select_row(_row + 1)
 	elif _open and _pressed(event, [&"ui_cancel"], false):
+		_clicker.play()
 		_close()
 	else:
 		return
@@ -162,6 +171,7 @@ func _choose(index: int) -> void:
 	var previous := _choice
 	_choice = wrapi(index, 0, choices.size())
 	if _choice != previous:
+		_clicker.play()
 		words[_choice].roll(BRIGHT)
 	_refresh()
 
@@ -174,6 +184,7 @@ func _on_choice_hovered(index: int) -> void:
 func _on_choice_clicked(index: int) -> void:
 	if _starting:
 		return
+	_clicker.play()
 	var was_open := _open != null and index == _choice
 	if index == _choice and not was_open:
 		words[index].roll(BRIGHT)
@@ -189,6 +200,7 @@ func _on_choice_clicked(index: int) -> void:
 func _show_list() -> void:
 	_open = options if _choice == 1 else track_list
 	_open.show()
+	_row = -1 # nothing yet, so the first level sounds its note too
 	_select_row(0)
 	# Sits right above its name in the row.
 	var name_rect := choices[_choice].get_global_rect()
@@ -213,7 +225,13 @@ func _rows_of(panel: PanelContainer) -> Array[Button]:
 
 func _select_row(index: int, scroll := true) -> void:
 	var rows := _rows_of(_open)
+	var previous := _row
 	_row = wrapi(index, 0, rows.size())
+	if _row != previous:
+		if _open == track_list:
+			_chime.play_scale(_row)
+		else:
+			_clicker.play()
 	_refresh()
 	if scroll and _open == track_list:
 		$TrackPanel/Scroll.ensure_control_visible.call_deferred(rows[_row])
@@ -227,6 +245,8 @@ func _use_row(index: int) -> void:
 		GameSettings.hard_mode = not GameSettings.hard_mode
 	else:
 		GameSettings.sound = not GameSettings.sound
+	if _open == options:
+		_clicker.play() # after the setting changes, so turning the sound on is heard
 	_refresh()
 
 

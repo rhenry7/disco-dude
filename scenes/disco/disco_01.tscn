@@ -12,6 +12,7 @@
 
 [node name="DiscoLevel01" instance=ExtResource("1")]
 level_width = 5750.0
+melody = "Ab4 Bb4 Db5 Bb4 F5 F5 Eb5 Ab4 Bb4 Db5 Bb4 Eb5 Eb5 Db5 C5 Bb4"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)
@@ -79,6 +80,28 @@ icon = ExtResource("6")
 [node name="Note28" parent="Notes" index="9" instance=ExtResource("4")]
 position = Vector2(5290, 960)
 icon = ExtResource("7")
+
+[node name="Note30" parent="Notes" index="10" instance=ExtResource("4")]
+position = Vector2(560, 960)
+
+[node name="Note31" parent="Notes" index="11" instance=ExtResource("4")]
+position = Vector2(670, 960)
+icon = ExtResource("5")
+
+[node name="Note32" parent="Notes" index="12" instance=ExtResource("4")]
+position = Vector2(3400, 850)
+icon = ExtResource("6")
+
+[node name="Note33" parent="Notes" index="13" instance=ExtResource("4")]
+position = Vector2(3510, 850)
+icon = ExtResource("7")
+
+[node name="Note34" parent="Notes" index="14" instance=ExtResource("4")]
+position = Vector2(3620, 850)
+
+[node name="Note35" parent="Notes" index="15" instance=ExtResource("4")]
+position = Vector2(3730, 850)
+icon = ExtResource("5")
 
 [node name="Record1" parent="Enemies" index="0" instance=ExtResource("8")]
 position = Vector2(2420, 1040)

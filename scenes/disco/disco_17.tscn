@@ -295,15 +295,17 @@ ground_depth = 700.0
 piece = 7
 
 [node name="Slab4" parent="Blocks" index="34" instance=ExtResource("sheet")]
-position = Vector2(14770, -610)
+position = Vector2(14574, -1320)
+scale = Vector2(2, 2)
 width = 260.0
 ground_depth = 900.0
 piece = 12
 wall_edges = 3
 
 [node name="Saw4" parent="Blocks" index="35" instance=ExtResource("disc")]
-position = Vector2(14900, 290)
+position = Vector2(14846, 478)
 rotation = 3.1415927
+scale = Vector2(2, 2)
 radius = 95.0
 
 [node name="Note1" parent="Notes" index="0" instance=ExtResource("note")]
@@ -524,7 +526,7 @@ position = Vector2(15334, 820)
 icon = ExtResource("n1")
 
 [node name="Drummer1" parent="Enemies" index="0" instance=ExtResource("drummer")]
-position = Vector2(8713, 1027)
+position = Vector2(8713, 1026)
 patrol = 60.0
 speed = 60.0
 

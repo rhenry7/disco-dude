@@ -22,6 +22,7 @@ extends Node
 	"res://scenes/disco/disco_15.tscn",
 	"res://scenes/disco/disco_16.tscn",
 	"res://scenes/disco/disco_17.tscn",
+	"res://scenes/disco/disco_18.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
@@ -29,8 +30,8 @@ extends Node
 	"res://scenes/levels/level_04.tscn",
 ]
 
-## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ; and '.
-const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE]
+## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ;, ' and ,.
+const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_COMMA]
 
 var current_index: int = 0
 ## Seconds spent on this level so far, over every try. Dying or restarting doesn't clear it;
@@ -43,7 +44,7 @@ func _ready() -> void:
 
 
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
-# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16 and ' is 17. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
+# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16, ' is 17 and , is 18. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
 # so use Ctrl for those.
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
