@@ -1,15 +1,9 @@
-[gd_scene format=3 uid="uid://7bpo8abvpwwc"]
+[gd_scene load_steps=7 format=3 uid="uid://7bpo8abvpwwc"]
 
 [ext_resource type="Script" uid="uid://dmptwfahdq3ra" path="res://scenes/levels/start_screen.gd" id="1_50gxt"]
-[ext_resource type="Script" uid="uid://btxxirc4i3vx1" path="res://scenes/levels/shifting_text.gd" id="shift"]
-[ext_resource type="FontFile" uid="uid://p7vt05xxn2pf" path="res://fonts/modak.ttf" id="modak"]
 [ext_resource type="FontFile" uid="uid://dlk2cppn8lf5o" path="res://fonts/etna.otf" id="etna"]
-
-[sub_resource type="StyleBoxEmpty" id="Row"]
-content_margin_left = 58.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
+[ext_resource type="FontFile" uid="uid://p7vt05xxn2pf" path="res://fonts/modak.ttf" id="modak"]
+[ext_resource type="Script" path="res://scenes/levels/shifting_text.gd" id="shift"]
 
 [sub_resource type="StyleBoxFlat" id="Box"]
 content_margin_left = 34.0
@@ -21,11 +15,16 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.8, 0.8, 0.8, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="Row"]
+content_margin_left = 58.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
 
 [node name="start_screen" type="Node2D"]
 script = ExtResource("1_50gxt")
@@ -41,6 +40,9 @@ color = Color(0, 0, 0, 1)
 [node name="Title" type="Node2D" parent="."]
 
 [node name="Disco" type="Control" parent="Title"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
 offset_left = 200.0
 offset_top = 196.0
 offset_right = 1600.0
@@ -55,6 +57,9 @@ duration = 0.75
 stagger = 0.07
 
 [node name="Dude" type="Control" parent="Title"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
 offset_left = 205.0
 offset_top = 557.0
 offset_right = 1605.0
@@ -89,26 +94,16 @@ polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9
 [node name="Story" type="Node2D" parent="."]
 
 [node name="Line1" type="Control" parent="Story"]
-offset_left = 0.0
-offset_top = 1106.0
-offset_right = 1800.0
-offset_bottom = 1162.0
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -16.0
+offset_top = 1164.0
+offset_right = 1784.0
+offset_bottom = 1220.0
 mouse_filter = 2
 script = ExtResource("shift")
-text = "Disco Dude is too far from Disco Daisy."
-font = ExtResource("etna")
-font_size = 52
-duration = 0.45
-stagger = 0.008
-
-[node name="Line2" type="Control" parent="Story"]
-offset_left = 0.0
-offset_top = 1162.0
-offset_right = 1800.0
-offset_bottom = 1218.0
-mouse_filter = 2
-script = ExtResource("shift")
-text = "Help him find the love of his life!"
+text = "Help Disco Dude find Disco Daisy!"
 font = ExtResource("etna")
 font_size = 52
 duration = 0.45
@@ -131,15 +126,17 @@ text = "Play"
 flat = true
 
 [node name="Word" type="Control" parent="Menu/Play"]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("shift")
 text = "Play"
 font = ExtResource("etna")
-font_size = 60
 duration = 0.4
 stagger = 0.025
 
@@ -153,15 +150,17 @@ text = "Options"
 flat = true
 
 [node name="Word" type="Control" parent="Menu/Options"]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("shift")
 text = "Options"
 font = ExtResource("etna")
-font_size = 60
 duration = 0.4
 stagger = 0.025
 
@@ -175,15 +174,17 @@ text = "TrackList"
 flat = true
 
 [node name="Word" type="Control" parent="Menu/TrackList"]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("shift")
 text = "TrackList"
 font = ExtResource("etna")
-font_size = 60
 duration = 0.4
 stagger = 0.025
 
@@ -199,8 +200,8 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("Row")
-theme_override_styles/hover = SubResource("Row")
 theme_override_styles/pressed = SubResource("Row")
+theme_override_styles/hover = SubResource("Row")
 text = "Hard Mode"
 flat = true
 alignment = 0
@@ -211,8 +212,8 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("Row")
-theme_override_styles/hover = SubResource("Row")
 theme_override_styles/pressed = SubResource("Row")
+theme_override_styles/hover = SubResource("Row")
 text = "Sound"
 flat = true
 alignment = 0
@@ -235,14 +236,15 @@ focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("Row")
-theme_override_styles/hover = SubResource("Row")
 theme_override_styles/pressed = SubResource("Row")
+theme_override_styles/hover = SubResource("Row")
 text = "Level 1"
 flat = true
 alignment = 0
 
 [node name="Time" type="Label" parent="TrackPanel/Scroll/Rows/Track"]
 layout_mode = 1
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -255,6 +257,7 @@ vertical_alignment = 1
 
 [node name="Notes" type="Label" parent="TrackPanel/Scroll/Rows/Track"]
 layout_mode = 1
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -272,6 +275,5 @@ polygon = PackedVector2Array(-9, -12, 11, 0, -9, 12)
 points = PackedVector2Array(-9, -12, 11, 0, -9, 12)
 closed = true
 width = 8.0
-default_color = Color(1, 1, 1, 1)
 joint_mode = 2
 antialiased = true

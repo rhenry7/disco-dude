@@ -14,6 +14,9 @@ const SCORES_WIDTH := 570.0 # of the TrackList, once there are best scores to sh
 const EDGE := 40.0 # keeps lists this far from the sides of the screen
 const STORY_DELAY := 0.55 # seconds after the title starts
 const MENU_DELAY := 0.85
+# Seconds each star takes to shift out and back in: top, left, right, bottom. Uneven, so they drift apart.
+const STAR_CYCLES: Array[float] = [7.1, 9.3, 5.7, 11.3]
+const STAR_SMALL := 0.35 # size a star shrinks to as it fades away
 const START_DELAY := 0.35 # lets the word Play shift before the level opens
 
 var _choice := 0
@@ -61,17 +64,29 @@ func _process(delta: float) -> void:
 func _shift_everything_in() -> void:
 	$Title/Disco.shift_in()
 	$Title/Dude.shift_in(0.2)
-	$Story/Line1.shift_in(STORY_DELAY)
-	$Story/Line2.shift_in(STORY_DELAY + 0.12)
+	for line: ShiftingText in $Story.get_children(): # add or remove lines freely
+		line.shift_in(STORY_DELAY + 0.12 * line.get_index())
 	for i in words.size():
 		words[i].shift_in(MENU_DELAY + 0.1 * i)
 	for star: Node2D in $Stars.get_children():
 		star.scale = Vector2.ZERO
-		create_tween().tween_property(star, "scale", Vector2.ONE, 0.5) \
+		var arrive := create_tween()
+		arrive.tween_property(star, "scale", Vector2.ONE, 0.5) \
 				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
 				.set_delay(0.6 + 0.08 * star.get_index())
+		arrive.tween_callback(_twinkle.bind(star))
 	pointer.modulate.a = 0.0
 	create_tween().tween_property(pointer, "modulate:a", 1.0, 0.2).set_delay(MENU_DELAY + 0.25)
+
+
+# Softly shrinks and fades a star away and back again, for as long as the screen is open.
+func _twinkle(star: Node2D) -> void:
+	var half: float = STAR_CYCLES[star.get_index() % STAR_CYCLES.size()] / 2.0
+	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(star, "scale", Vector2.ONE * STAR_SMALL, half)
+	tween.parallel().tween_property(star, "modulate:a", 0.0, half)
+	tween.tween_property(star, "scale", Vector2.ONE, half)
+	tween.parallel().tween_property(star, "modulate:a", 1.0, half)
 
 
 # Slides the pointer towards the selection. `weight` 1 jumps straight there.

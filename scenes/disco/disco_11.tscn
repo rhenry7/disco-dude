@@ -21,6 +21,10 @@ level_number = 11
 level_width = 14140.0
 hint = "WHEN THE FLOOR FALLS, TRUST THE DRUMS"
 
+[node name="Fill" parent="Backdrop" index="0"]
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)
 width = 1000.0
