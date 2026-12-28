@@ -17,6 +17,7 @@ const JUMP_CUT := 0.45 # letting go early keeps this much upward speed: tap = ho
 const MAX_FALL := 1500.0
 # Ground covered by one full run cycle (two steps). Raise it for slower legs, lower for faster.
 const STRIDE := 330.0
+const WHEEL_SNAP := 24.0 # keeps his feet on a piano wheel as it curves away under him
 const JUMP_BUFFER_TIME := 0.12
 const WALL_REACH := 8.0 # how close to a wall counts as touching it
 const WALL_SLIDE := 230.0 # fastest he slides down a wall he is pushing against
@@ -88,21 +89,32 @@ func _physics_process(delta: float) -> void:
 		_jumping = false
 
 	move_and_slide()
+	if not is_on_floor():
+		floor_snap_length = 1.0
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
 		if hit.get_collider() is PianoRun and hit.get_normal().y < -0.5:
 			hit.get_collider().step_on(global_position.x)
+		if hit.get_collider() is PianoWheel and hit.get_normal().y < -0.5:
+			hit.get_collider().step_on(global_position, hit.get_position() - hit.get_normal() * 6.0)
+			floor_snap_length = WHEEL_SNAP
 		var platform := hit.get_collider() as MusicPlatform
 		if platform == null:
 			continue
 		platform.bring_to_color(hit.get_position())
 		if platform.bouncy and hit.get_normal().y < -0.5:
-			velocity.y = -platform.bounce_velocity
-			_hang = true
+			bounce_up(platform.bounce_velocity)
 			platform.bounce()
 
 	_animate(direction)
+
+
+## Thrown up by a drum. Letting go of jump doesn't cut this short.
+func bounce_up(speed: float) -> void:
+	velocity.y = -speed
+	_hang = true
+	_jumping = false
 
 
 func _gravity() -> float:

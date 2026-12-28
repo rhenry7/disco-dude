@@ -256,7 +256,7 @@ icon = ExtResource("n3")
 position = Vector2(4898, -562)
 
 [node name="Note22" parent="Notes" index="12" instance=ExtResource("note")]
-position = Vector2(4891, -751)
+position = Vector2(4913, -246)
 icon = ExtResource("n1")
 
 [node name="Note24" parent="Notes" index="13" instance=ExtResource("note")]

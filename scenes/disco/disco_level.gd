@@ -79,6 +79,7 @@ func _on_player_died() -> void:
 
 func _on_daisy_met(who: DiscoPlayer) -> void:
 	GameProgress.complete(scene_file_path, hud.time, _collected, _total_notes)
+	LevelManager.level_time = 0.0 # playing it again starts a new count
 	chime.play_chord()
 	daisy.turn_towards(who.position.x)
 	var side := 1.0 if who.position.x > daisy.position.x else -1.0

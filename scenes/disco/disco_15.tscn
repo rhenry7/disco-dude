@@ -1,0 +1,603 @@
+[gd_scene load_steps=18 format=3 uid="uid://dkabcm7s1n5au"]
+
+[ext_resource type="Texture2D" uid="uid://cxihsjyyvhm6h" path="res://platforms/3x/bass-guitar.png" id="art_bass"]
+[ext_resource type="Texture2D" uid="uid://3ic53gupsq5q" path="res://platforms/3x/drum-hihats.png" id="art_drum"]
+[ext_resource type="Texture2D" uid="uid://copx6aj8w68yf" path="res://platforms/3x/Asset 21@3x.png" id="art_drumred"]
+[ext_resource type="Texture2D" uid="uid://burpm57cbs82j" path="res://platforms/3x/electric-guitar-green.png" id="art_guitarg"]
+[ext_resource type="Texture2D" uid="uid://b7hr6ddej2v2p" path="res://platforms/3x/trumpet.png" id="art_trumpet"]
+[ext_resource type="Texture2D" uid="uid://3dkxwhg47dhv" path="res://platforms/3x/Asset 20@3x.png" id="art_violet"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/spinning_disc.tscn" id="disc"]
+[ext_resource type="PackedScene" path="res://scenes/disco/music_platform.tscn" id="music"]
+[ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
+[ext_resource type="Texture2D" uid="uid://cdf2dav741xdp" path="res://Notes/Notes-9.png" id="n2"]
+[ext_resource type="Texture2D" uid="uid://d0jrfuoswjx0n" path="res://Notes/Notes-5.png" id="n3"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_note.tscn" id="note"]
+[ext_resource type="PackedScene" path="res://scenes/disco/piano_run.tscn" id="pianorun"]
+[ext_resource type="PackedScene" path="res://scenes/disco/record_enemy.tscn" id="record"]
+[ext_resource type="PackedScene" path="res://scenes/disco/sheet_platform.tscn" id="sheet"]
+[ext_resource type="PackedScene" path="res://scenes/disco/piano_wheel.tscn" id="wheel"]
+
+[node name="DiscoLevel15" instance=ExtResource("base")]
+level_number = 15
+level_width = 22160.0
+level_top = -1300.0
+hint = "THE WHEEL TURNS. DON'T STAND STILL"
+
+[node name="Pillar1" parent="Blocks" index="0" instance=ExtResource("sheet")]
+position = Vector2(0, 600)
+width = 700.0
+ground_depth = 1000.0
+show_clef = true
+wall_edges = 2
+
+[node name="Wheel1" parent="Blocks" index="1" instance=ExtResource("wheel")]
+position = Vector2(1160, 940)
+
+[node name="Pillar2" parent="Blocks" index="2" instance=ExtResource("sheet")]
+position = Vector2(1610, 600)
+width = 260.0
+ground_depth = 1000.0
+piece = 3
+wall_edges = 3
+
+[node name="SawUp" parent="Blocks" index="3" instance=ExtResource("disc")]
+position = Vector2(1610, 900)
+rotation = -1.5707964
+radius = 100.0
+turns_per_second = -1.8
+travel = 250.0
+travel_speed = 170.0
+
+[node name="SawDown" parent="Blocks" index="4" instance=ExtResource("disc")]
+position = Vector2(1870, 900)
+rotation = 1.5707964
+radius = 100.0
+travel = 250.0
+travel_speed = 170.0
+
+[node name="Wheel2" parent="Blocks" index="5" instance=ExtResource("wheel")]
+position = Vector2(2330, 940)
+clockwise = false
+
+[node name="Crumble1" parent="Blocks" index="6" instance=ExtResource("pianorun")]
+position = Vector2(2780, 620)
+keys = 30
+fall_delay = 0.35
+
+[node name="Pillar3" parent="Blocks" index="7" instance=ExtResource("sheet")]
+position = Vector2(4230, 620)
+width = 520.0
+ground_depth = 980.0
+piece = 6
+wall_edges = 3
+
+[node name="Violet1" parent="Blocks" index="8" instance=ExtResource("music")]
+position = Vector2(4890, 530)
+icon = ExtResource("art_violet")
+
+[node name="Staff1" parent="Blocks" index="9" instance=ExtResource("sheet")]
+position = Vector2(5460, 640)
+width = 640.0
+ground_depth = 960.0
+piece = 9
+
+[node name="Hanging1" parent="Blocks" index="10" instance=ExtResource("sheet")]
+position = Vector2(5730, -120)
+width = 120.0
+ground_depth = 570.0
+piece = 2
+wall_edges = 2
+
+[node name="Wall1" parent="Blocks" index="11" instance=ExtResource("sheet")]
+position = Vector2(6100, 100)
+width = 700.0
+ground_depth = 1500.0
+piece = 12
+wall_edges = 1
+
+[node name="Trumpet1" parent="Blocks" index="12" instance=ExtResource("music")]
+position = Vector2(6950, -50)
+icon = ExtResource("art_trumpet")
+icon_scale = 1.7
+surface_y = 10.0
+
+[node name="Bass1" parent="Blocks" index="13" instance=ExtResource("music")]
+position = Vector2(7420, -190)
+icon = ExtResource("art_bass")
+icon_scale = 1.35
+
+[node name="TowerLeft" parent="Blocks" index="14" instance=ExtResource("sheet")]
+position = Vector2(7900, -60)
+width = 120.0
+ground_depth = 1060.0
+piece = 4
+wall_edges = 3
+
+[node name="TowerFloor" parent="Blocks" index="15" instance=ExtResource("sheet")]
+position = Vector2(7900, 1000)
+width = 960.0
+ground_depth = 600.0
+piece = 7
+
+[node name="InnerLeft" parent="Blocks" index="16" instance=ExtResource("sheet")]
+position = Vector2(8400, -466)
+width = 100.0
+ground_depth = 1240.0
+piece = 10
+wall_edges = 3
+
+[node name="InnerRight" parent="Blocks" index="17" instance=ExtResource("sheet")]
+position = Vector2(8760, 150)
+width = 100.0
+ground_depth = 640.0
+piece = 13
+wall_edges = 3
+
+[node name="Ledge1" parent="Blocks" index="18" instance=ExtResource("pianorun")]
+position = Vector2(8224, 230)
+keys = 4
+fall_delay = 0.4
+
+[node name="Ledge2" parent="Blocks" index="19" instance=ExtResource("pianorun")]
+position = Vector2(8020, 540)
+keys = 4
+fall_delay = 0.4
+
+[node name="FloorSaw" parent="Blocks" index="20" instance=ExtResource("disc")]
+position = Vector2(8450, 1000)
+radius = 55.0
+travel = 25.937
+
+[node name="ShaftSaw" parent="Blocks" index="21" instance=ExtResource("disc")]
+position = Vector2(8760, 440)
+rotation = -1.5707964
+radius = 55.0
+turns_per_second = -1.8
+travel = 170.0
+travel_speed = 110.0
+
+[node name="Ledge3" parent="Blocks" index="22" instance=ExtResource("pianorun")]
+position = Vector2(8990, 60)
+keys = 4
+fall_delay = 0.4
+
+[node name="Staff2" parent="Blocks" index="23" instance=ExtResource("sheet")]
+position = Vector2(9300, 0)
+width = 500.0
+ground_depth = 1600.0
+piece = 15
+wall_edges = 1
+
+[node name="Ceiling1" parent="Blocks" index="24" instance=ExtResource("sheet")]
+position = Vector2(9560, -650)
+width = 240.0
+ground_depth = 510.0
+piece = 1
+
+[node name="Drum1" parent="Blocks" index="25" instance=ExtResource("music")]
+position = Vector2(10265, 60)
+icon = ExtResource("art_drum")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Wall2" parent="Blocks" index="26" instance=ExtResource("sheet")]
+position = Vector2(10620, -300)
+width = 380.0
+ground_depth = 1900.0
+piece = 8
+wall_edges = 1
+
+[node name="Drumred1" parent="Blocks" index="27" instance=ExtResource("music")]
+position = Vector2(11148, 620)
+icon = ExtResource("art_drumred")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Barrier" parent="Blocks" index="28" instance=ExtResource("sheet")]
+position = Vector2(11300, -800)
+width = 260.0
+ground_depth = 800.0
+piece = 12
+wall_edges = 2
+
+[node name="Drum2" parent="Blocks" index="29" instance=ExtResource("music")]
+position = Vector2(11648, 620)
+icon = ExtResource("art_drum")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Wall3" parent="Blocks" index="30" instance=ExtResource("sheet")]
+position = Vector2(11860, -220)
+width = 520.0
+ground_depth = 1820.0
+piece = 5
+wall_edges = 1
+
+[node name="Drumred2" parent="Blocks" index="31" instance=ExtResource("music")]
+position = Vector2(12540, -60)
+icon = ExtResource("art_drumred")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Crumble2" parent="Blocks" index="32" instance=ExtResource("pianorun")]
+position = Vector2(12940, -340)
+keys = 5
+
+[node name="Drum3" parent="Blocks" index="33" instance=ExtResource("music")]
+position = Vector2(13310, -140)
+icon = ExtResource("art_drum")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Crumble3" parent="Blocks" index="34" instance=ExtResource("pianorun")]
+position = Vector2(13710, -460)
+keys = 4
+
+[node name="Crumble4" parent="Blocks" index="35" instance=ExtResource("pianorun")]
+position = Vector2(14010, -270)
+keys = 9
+
+[node name="Crumble5" parent="Blocks" index="36" instance=ExtResource("pianorun")]
+position = Vector2(14530, -80)
+keys = 4
+
+[node name="Drumred3" parent="Blocks" index="37" instance=ExtResource("music")]
+position = Vector2(14830, 160)
+icon = ExtResource("art_drumred")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Crumble6" parent="Blocks" index="38" instance=ExtResource("pianorun")]
+position = Vector2(15230, -60)
+keys = 12
+fall_delay = 0.25
+
+[node name="Staff3" parent="Blocks" index="39" instance=ExtResource("sheet")]
+position = Vector2(15880, 100)
+width = 500.0
+ground_depth = 1500.0
+piece = 3
+
+[node name="Guitar1" parent="Blocks" index="40" instance=ExtResource("music")]
+position = Vector2(16500, 250)
+icon = ExtResource("art_guitarg")
+surface_y = 20.0
+
+[node name="Trumpet2" parent="Blocks" index="41" instance=ExtResource("music")]
+position = Vector2(17030, 420)
+icon = ExtResource("art_trumpet")
+icon_scale = 1.7
+surface_y = 10.0
+
+[node name="Staff4" parent="Blocks" index="42" instance=ExtResource("sheet")]
+position = Vector2(17490, 640)
+width = 430.0
+ground_depth = 960.0
+piece = 11
+
+[node name="ValleySaw" parent="Blocks" index="43" instance=ExtResource("disc")]
+position = Vector2(17730, 640)
+radius = 60.0
+travel = 85.0
+travel_speed = 90.0
+
+[node name="Valley" parent="Blocks" index="44" instance=ExtResource("sheet")]
+position = Vector2(18050, 960)
+width = 760.0
+ground_depth = 640.0
+piece = 14
+
+[node name="Drum4" parent="Blocks" index="45" instance=ExtResource("music")]
+position = Vector2(18630, 835)
+icon = ExtResource("art_drum")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Wall4" parent="Blocks" index="46" instance=ExtResource("sheet")]
+position = Vector2(18810, 460)
+width = 380.0
+ground_depth = 1140.0
+piece = 2
+wall_edges = 1
+
+[node name="WallSaw1" parent="Blocks" index="47" instance=ExtResource("disc")]
+position = Vector2(18810, 610)
+rotation = -1.5707964
+radius = 70.0
+turns_per_second = -1.8
+travel = 130.0
+travel_speed = 120.0
+
+[node name="Violet2" parent="Blocks" index="48" instance=ExtResource("music")]
+position = Vector2(19320, 330)
+icon = ExtResource("art_violet")
+
+[node name="VioletSaw" parent="Blocks" index="49" instance=ExtResource("disc")]
+position = Vector2(19600, 330)
+radius = 55.0
+travel = 70.0
+travel_speed = 70.0
+
+[node name="Drumred4" parent="Blocks" index="50" instance=ExtResource("music")]
+position = Vector2(19900, 420)
+icon = ExtResource("art_drumred")
+icon_scale = 2.4
+bouncy = true
+
+[node name="Wall5" parent="Blocks" index="51" instance=ExtResource("sheet")]
+position = Vector2(20150, 30)
+width = 360.0
+ground_depth = 1570.0
+piece = 9
+wall_edges = 1
+
+[node name="WallSaw2" parent="Blocks" index="52" instance=ExtResource("disc")]
+position = Vector2(20150, 220)
+rotation = -1.5707964
+radius = 70.0
+turns_per_second = -1.8
+travel = 110.0
+travel_speed = 130.0
+
+[node name="Crumble7" parent="Blocks" index="53" instance=ExtResource("pianorun")]
+position = Vector2(20630, -70)
+keys = 7
+
+[node name="Staff5" parent="Blocks" index="54" instance=ExtResource("sheet")]
+position = Vector2(21060, 0)
+width = 1100.0
+ground_depth = 1600.0
+piece = 1
+
+[node name="Note1" parent="Notes" index="0" instance=ExtResource("note")]
+position = Vector2(420, 520)
+
+[node name="Note2" parent="Notes" index="1" instance=ExtResource("note")]
+position = Vector2(530, 520)
+icon = ExtResource("n1")
+
+[node name="Note3" parent="Notes" index="2" instance=ExtResource("note")]
+position = Vector2(1040, 500)
+icon = ExtResource("n2")
+
+[node name="Note4" parent="Notes" index="3" instance=ExtResource("note")]
+position = Vector2(1160, 480)
+icon = ExtResource("n3")
+
+[node name="Note5" parent="Notes" index="4" instance=ExtResource("note")]
+position = Vector2(1280, 500)
+
+[node name="Note6" parent="Notes" index="5" instance=ExtResource("note")]
+position = Vector2(1740, 460)
+icon = ExtResource("n1")
+
+[node name="Note7" parent="Notes" index="6" instance=ExtResource("note")]
+position = Vector2(2210, 500)
+icon = ExtResource("n2")
+
+[node name="Note8" parent="Notes" index="7" instance=ExtResource("note")]
+position = Vector2(2330, 480)
+icon = ExtResource("n3")
+
+[node name="Note9" parent="Notes" index="8" instance=ExtResource("note")]
+position = Vector2(2450, 500)
+
+[node name="Note10" parent="Notes" index="9" instance=ExtResource("note")]
+position = Vector2(3000, 540)
+icon = ExtResource("n1")
+
+[node name="Note11" parent="Notes" index="10" instance=ExtResource("note")]
+position = Vector2(3440, 370)
+icon = ExtResource("n2")
+
+[node name="Note12" parent="Notes" index="11" instance=ExtResource("note")]
+position = Vector2(3900, 540)
+icon = ExtResource("n3")
+
+[node name="Note13" parent="Notes" index="12" instance=ExtResource("note")]
+position = Vector2(5000, 440)
+
+[node name="Note14" parent="Notes" index="13" instance=ExtResource("note")]
+position = Vector2(5110, 440)
+icon = ExtResource("n1")
+
+[node name="Note15" parent="Notes" index="14" instance=ExtResource("note")]
+position = Vector2(5220, 440)
+icon = ExtResource("n2")
+
+[node name="Note16" parent="Notes" index="15" instance=ExtResource("note")]
+position = Vector2(5975, 430)
+icon = ExtResource("n3")
+
+[node name="Note17" parent="Notes" index="16" instance=ExtResource("note")]
+position = Vector2(5975, 250)
+
+[node name="Note18" parent="Notes" index="17" instance=ExtResource("note")]
+position = Vector2(6680, 20)
+icon = ExtResource("n1")
+
+[node name="Note19" parent="Notes" index="18" instance=ExtResource("note")]
+position = Vector2(7110, -140)
+icon = ExtResource("n2")
+
+[node name="Note20" parent="Notes" index="19" instance=ExtResource("note")]
+position = Vector2(7600, -280)
+icon = ExtResource("n3")
+
+[node name="Note21" parent="Notes" index="20" instance=ExtResource("note")]
+position = Vector2(8310, 150)
+
+[node name="Note22" parent="Notes" index="21" instance=ExtResource("note")]
+position = Vector2(8108, 460)
+icon = ExtResource("n1")
+
+[node name="Note23" parent="Notes" index="22" instance=ExtResource("note")]
+position = Vector2(8310, 800)
+icon = ExtResource("n2")
+
+[node name="Note24" parent="Notes" index="23" instance=ExtResource("note")]
+position = Vector2(8630, 860)
+icon = ExtResource("n3")
+
+[node name="Note25" parent="Notes" index="24" instance=ExtResource("note")]
+position = Vector2(8630, 520)
+
+[node name="Note26" parent="Notes" index="25" instance=ExtResource("note")]
+position = Vector2(8630, 240)
+icon = ExtResource("n1")
+
+[node name="Note27" parent="Notes" index="26" instance=ExtResource("note")]
+position = Vector2(9078, -30)
+icon = ExtResource("n2")
+
+[node name="Note28" parent="Notes" index="27" instance=ExtResource("note")]
+position = Vector2(9450, -80)
+icon = ExtResource("n3")
+
+[node name="Note29" parent="Notes" index="28" instance=ExtResource("note")]
+position = Vector2(9990, -120)
+
+[node name="Note30" parent="Notes" index="29" instance=ExtResource("note")]
+position = Vector2(10327, -200)
+icon = ExtResource("n1")
+
+[node name="Note31" parent="Notes" index="30" instance=ExtResource("note")]
+position = Vector2(10800, -380)
+icon = ExtResource("n2")
+
+[node name="Note32" parent="Notes" index="31" instance=ExtResource("note")]
+position = Vector2(11210, 300)
+icon = ExtResource("n3")
+
+[node name="Note33" parent="Notes" index="32" instance=ExtResource("note")]
+position = Vector2(11430, 180)
+
+[node name="Note34" parent="Notes" index="33" instance=ExtResource("note")]
+position = Vector2(11710, 300)
+icon = ExtResource("n1")
+
+[node name="Note35" parent="Notes" index="34" instance=ExtResource("note")]
+position = Vector2(11710, -60)
+icon = ExtResource("n2")
+
+[node name="Note36" parent="Notes" index="35" instance=ExtResource("note")]
+position = Vector2(12200, -300)
+icon = ExtResource("n3")
+
+[node name="Note37" parent="Notes" index="36" instance=ExtResource("note")]
+position = Vector2(12600, -330)
+
+[node name="Note38" parent="Notes" index="37" instance=ExtResource("note")]
+position = Vector2(13050, -430)
+icon = ExtResource("n1")
+
+[node name="Note39" parent="Notes" index="38" instance=ExtResource("note")]
+position = Vector2(13372, -430)
+icon = ExtResource("n2")
+
+[node name="Note40" parent="Notes" index="39" instance=ExtResource("note")]
+position = Vector2(13798, -550)
+icon = ExtResource("n3")
+
+[node name="Note41" parent="Notes" index="40" instance=ExtResource("note")]
+position = Vector2(14120, -360)
+
+[node name="Note42" parent="Notes" index="41" instance=ExtResource("note")]
+position = Vector2(14300, -360)
+icon = ExtResource("n1")
+
+[node name="Note43" parent="Notes" index="42" instance=ExtResource("note")]
+position = Vector2(14618, -170)
+icon = ExtResource("n2")
+
+[node name="Note44" parent="Notes" index="43" instance=ExtResource("note")]
+position = Vector2(14892, -130)
+icon = ExtResource("n3")
+
+[node name="Note45" parent="Notes" index="44" instance=ExtResource("note")]
+position = Vector2(15400, -150)
+
+[node name="Note46" parent="Notes" index="45" instance=ExtResource("note")]
+position = Vector2(15600, -150)
+icon = ExtResource("n1")
+
+[node name="Note47" parent="Notes" index="46" instance=ExtResource("note")]
+position = Vector2(16100, 20)
+icon = ExtResource("n2")
+
+[node name="Note48" parent="Notes" index="47" instance=ExtResource("note")]
+position = Vector2(16640, 160)
+icon = ExtResource("n3")
+
+[node name="Note49" parent="Notes" index="48" instance=ExtResource("note")]
+position = Vector2(16750, 160)
+
+[node name="Note50" parent="Notes" index="49" instance=ExtResource("note")]
+position = Vector2(17190, 330)
+icon = ExtResource("n1")
+
+[node name="Note51" parent="Notes" index="50" instance=ExtResource("note")]
+position = Vector2(17700, 430)
+icon = ExtResource("n2")
+
+[node name="Note52" parent="Notes" index="51" instance=ExtResource("note")]
+position = Vector2(18400, 730)
+icon = ExtResource("n3")
+
+[node name="Note53" parent="Notes" index="52" instance=ExtResource("note")]
+position = Vector2(18692, 560)
+
+[node name="Note54" parent="Notes" index="53" instance=ExtResource("note")]
+position = Vector2(18980, 380)
+icon = ExtResource("n1")
+
+[node name="Note55" parent="Notes" index="54" instance=ExtResource("note")]
+position = Vector2(19600, 150)
+icon = ExtResource("n2")
+
+[node name="Note56" parent="Notes" index="55" instance=ExtResource("note")]
+position = Vector2(19962, 180)
+icon = ExtResource("n3")
+
+[node name="Note57" parent="Notes" index="56" instance=ExtResource("note")]
+position = Vector2(20330, -50)
+
+[node name="Note58" parent="Notes" index="57" instance=ExtResource("note")]
+position = Vector2(20780, -160)
+icon = ExtResource("n1")
+
+[node name="Note59" parent="Notes" index="58" instance=ExtResource("note")]
+position = Vector2(21300, -80)
+icon = ExtResource("n2")
+
+[node name="Note60" parent="Notes" index="59" instance=ExtResource("note")]
+position = Vector2(21410, -80)
+icon = ExtResource("n3")
+
+[node name="Note61" parent="Notes" index="60" instance=ExtResource("note")]
+position = Vector2(21520, -80)
+
+[node name="Record1" parent="Enemies" index="0" instance=ExtResource("record")]
+position = Vector2(3440, 620)
+patrol = 130.0
+speed = 90.0
+
+[node name="Record2" parent="Enemies" index="1" instance=ExtResource("record")]
+position = Vector2(6480, 100)
+patrol = 150.0
+speed = 120.0
+
+[node name="Record3" parent="Enemies" index="2" instance=ExtResource("record")]
+position = Vector2(18340, 960)
+patrol = 110.0
+speed = 120.0
+
+[node name="Daisy" parent="." index="9"]
+position = Vector2(21820, 0)
+
+[node name="Player" parent="." index="10"]
+position = Vector2(200, 600)
+can_wall_jump = true
+coyote_time = 0.16
+coyote_run = true

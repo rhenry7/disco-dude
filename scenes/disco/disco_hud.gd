@@ -3,8 +3,10 @@
 extends CanvasLayer
 class_name DiscoHUD
 
-## Seconds since the level started, not counting pauses.
-var time := 0.0
+## Seconds spent on the level, not counting pauses. Carries on from earlier tries.
+var time: float:
+	get:
+		return LevelManager.level_time
 
 var _total := 0
 var _timing := true
@@ -25,7 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _timing:
-		time += delta
+		LevelManager.level_time += delta
 		time_label.text = GameProgress.format_time(time)
 
 
