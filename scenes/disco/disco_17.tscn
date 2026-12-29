@@ -41,6 +41,7 @@ shader_parameter/music_strength = 0.0
 shader_parameter/music_scale = Vector2(0.7, 0.7)
 
 [node name="DiscoLevel17" instance=ExtResource("base")]
+position = Vector2(0, 2)
 level_number = 17
 level_width = 15960.0
 level_top = -700.0

@@ -52,6 +52,7 @@ var _wall_lock := 0.0
 var _jumped_off := 0 # wall he last jumped from, until he lands
 var _sliding := false
 var _energy := 0.0
+var _accordion: Accordion # the one he is standing on, if any
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var sprite_scale := sprite.scale.y
@@ -88,6 +89,9 @@ func _physics_process(delta: float) -> void:
 	if velocity.y >= -APEX_SPEED:
 		_jumping = false
 
+	if _accordion:
+		move_and_collide(Vector2(_accordion.ride(global_position.x), 0))
+		_accordion = null
 	move_and_slide()
 	if not is_on_floor():
 		floor_snap_length = 1.0
@@ -99,6 +103,10 @@ func _physics_process(delta: float) -> void:
 		if hit.get_collider() is PianoWheel and hit.get_normal().y < -0.5:
 			hit.get_collider().step_on(global_position, hit.get_position() - hit.get_normal() * 6.0)
 			floor_snap_length = WHEEL_SNAP
+		if hit.get_collider() is Accordion:
+			hit.get_collider().bring_to_color(hit.get_position())
+			if hit.get_normal().y < -0.5:
+				_accordion = hit.get_collider()
 		if hit.get_collider() is NoteBlock and hit.get_normal().y > 0.5:
 			hit.get_collider().hit()
 		var platform := hit.get_collider() as MusicPlatform

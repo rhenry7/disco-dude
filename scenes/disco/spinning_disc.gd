@@ -6,6 +6,8 @@
 extends Area2D
 class_name SpinningDisc
 
+const SHARDS := preload("res://scenes/disco/fx/record_shard.gdshader")
+const SMASH_RADIUS := 80.0 # pieces are cut at this size, then scaled to fit
 const HIT_SIZE := 0.84 # the deadly part is a bit smaller than it looks, so near misses are safe
 
 ## How far it sticks out.
@@ -63,6 +65,33 @@ func _rebuild() -> void:
 	var shape := ConvexPolygonShape2D.new()
 	shape.points = half
 	$CollisionShape2D.shape = shape
+
+
+## The middle of the part that sticks out, in world space.
+func visible_center() -> Vector2:
+	return global_position + _facing() * radius * 0.5
+
+
+## Bursts into purple pieces like the records do, away from `hit_from`. Used at the ending.
+func smash(hit_from: Vector2, level: Node2D) -> void:
+	# The shatter cuts up an animated sprite, so hand it the record art as one.
+	var art := AnimatedSprite2D.new()
+	art.sprite_frames = SpriteFrames.new()
+	art.sprite_frames.add_frame(&"default", sprite.texture)
+	art.scale = Vector2.ONE * SMASH_RADIUS * 2.0 / sprite.texture.get_width()
+	add_child(art)
+	var push := Vector2(signf(global_position.x - hit_from.x) * 200.0, 0) + _facing() * 260.0
+	var look := ShaderMaterial.new()
+	look.shader = SHARDS
+	var pieces := DiscoShatter.create(art, global_position, push, [], DiscoShatter.RECORD_PALETTE, look, _facing())
+	pieces.scale = Vector2.ONE * radius / SMASH_RADIUS
+	level.add_child(pieces)
+	queue_free()
+
+
+# Straight out of the surface it sits in.
+func _facing() -> Vector2:
+	return Vector2.UP.rotated(global_rotation)
 
 
 func _on_body_entered(body: Node2D) -> void:

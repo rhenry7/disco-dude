@@ -41,15 +41,19 @@ func _physics_process(delta: float) -> void:
 		_show("stand")
 
 
+## The middle of its body, in world space.
+func visible_center() -> Vector2:
+	return sprite.global_position + sprite.offset * sprite.global_scale
+
+
 ## Silently bursts into purple pieces, knocked away from `hit_from`. Used at the ending.
-func smash(hit_from: Vector2) -> void:
-	var center := sprite.global_position + sprite.offset * sprite.global_scale
+func smash(hit_from: Vector2, level: Node2D) -> void:
+	var center := visible_center()
 	var push := Vector2(signf(center.x - hit_from.x) * 200.0, -260.0)
 	var look := ShaderMaterial.new()
 	look.shader = SHARDS
-	var level := get_parent().get_parent()
 	var pieces := DiscoShatter.create(sprite, center, push, [], DiscoShatter.RECORD_PALETTE, look)
-	pieces.scale = scale # a giant record bursts into giant pieces
+	pieces.scale = global_scale # a giant record bursts into giant pieces
 	level.add_child(pieces)
 	queue_free()
 

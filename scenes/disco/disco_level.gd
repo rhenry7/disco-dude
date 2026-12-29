@@ -19,6 +19,7 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 var _collected := 0
 var _total_notes := 0
 var _start_x := 0.0
+var _enemies: Array[Area2D] = [] # records, drums and saws still in one piece
 
 @onready var player: DiscoPlayer = $Player
 @onready var daisy: DiscoDaisy = $Daisy
@@ -42,6 +43,9 @@ func _ready() -> void:
 	daisy.met.connect(_on_daisy_met)
 	for note: DiscoNote in $Notes.get_children():
 		note.collected.connect(_on_note_collected)
+	for area in find_children("*", "Area2D", true, false): # wherever they are in the level
+		if area is RecordEnemy or area is SpinningDisc:
+			_enemies.append(area)
 	chime.set_melody(melody)
 	DiscoShatter.warm_up(self, player.position)
 	_total_notes = $Notes.get_child_count()
@@ -52,7 +56,7 @@ func _physics_process(_delta: float) -> void:
 	player.position.x = clampf(player.position.x, 40.0, level_width - 40.0)
 	if player.position.y > KILL_Y:
 		player.die(player.position + Vector2(0, 1000))
-	_smash_records()
+	_smash_enemies()
 	hud.set_progress(inverse_lerp(_start_x, daisy.position.x, player.position.x))
 
 
@@ -61,11 +65,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		LevelManager.restart_level()
 
 
-# At the ending the records burst one by one as the colour washes over them.
-func _smash_records() -> void:
-	for record: RecordEnemy in $Enemies.get_children():
-		if not record.is_queued_for_deletion() and bloom.has_reached(record.position + Vector2(0, -78)):
-			record.smash(daisy.position)
+# At the ending the records, drums and saws burst one by one as the colour washes over them.
+func _smash_enemies() -> void:
+	for enemy: Area2D in _enemies.duplicate():
+		if enemy in _enemies and bloom.has_reached(to_local(enemy.visible_center())):
+			_smash(enemy)
+
+
+# Anything attached to it goes at the same time, or it would vanish without bursting.
+func _smash(enemy: Area2D) -> void:
+	for other: Area2D in _enemies.duplicate():
+		if other == enemy or enemy.is_ancestor_of(other):
+			_enemies.erase(other)
+			other.smash(daisy.position, self)
 
 
 func _on_note_collected(_note: Collectible) -> void:

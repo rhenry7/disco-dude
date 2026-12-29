@@ -1,6 +1,6 @@
 # A character smashing: the current frame is cut into jagged pieces that fly off, tumble and
 # bounce, along with square pixel sparks and a burst behind, all in that character's colours.
-# Made in code by DiscoPlayer.die() and RecordEnemy.smash(); removes itself when it is done.
+# Made in code by DiscoPlayer.die(), RecordEnemy.smash() and SpinningDisc.smash(); removes itself when it is done.
 extends Node2D
 class_name DiscoShatter
 
@@ -42,15 +42,16 @@ var _ignore: Array[RID] = []
 
 
 ## `center` is the middle of the character and `push` the way the blow knocks the pieces.
-## `shards` optionally recolours the pieces cut from the art.
+## `shards` optionally recolours the pieces cut from the art. `facing` leaves out the half of
+## the art that points the other way, for things half buried in a surface.
 static func create(sprite: AnimatedSprite2D, center: Vector2, push: Vector2, ignore: Array[RID],
-		palette := BALL_PALETTE, shards: Material = null) -> DiscoShatter:
+		palette := BALL_PALETTE, shards: Material = null, facing := Vector2.ZERO) -> DiscoShatter:
 	var shatter := DiscoShatter.new()
 	shatter.position = center
 	shatter.z_index = 3
 	shatter._ignore = ignore
 	shatter._palette = palette
-	shatter._cut_up(sprite, (center - sprite.global_position) / sprite.global_scale.y, push)
+	shatter._cut_up(sprite, (center - sprite.global_position) / sprite.global_scale.y, push, facing)
 	shatter._add_sparks(push)
 	shatter._add_burst()
 	var flat := CanvasItemMaterial.new() # full colour, whatever the level's darkness
@@ -76,7 +77,7 @@ static func warm_up(parent: Node2D, at: Vector2) -> void:
 	dot.get_tree().create_timer(0.3).timeout.connect(dot.queue_free)
 
 
-func _cut_up(sprite: AnimatedSprite2D, middle_of_art: Vector2, push: Vector2) -> void:
+func _cut_up(sprite: AnimatedSprite2D, middle_of_art: Vector2, push: Vector2, facing: Vector2) -> void:
 	var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	var size := frame.get_size()
 	var origin := Vector2.ZERO
@@ -101,7 +102,7 @@ func _cut_up(sprite: AnimatedSprite2D, middle_of_art: Vector2, push: Vector2) ->
 			for corner_set: Array in ([[a, b, c], [a, c, d]] if randf() < 0.5 else [[a, b, d], [b, c, d]]):
 				var middle: Vector2 = (corner_set[0] + corner_set[1] + corner_set[2]) / 3.0
 				var piece := Piece.new()
-				var inside := true
+				var inside := (middle - middle_of_art).dot(facing) >= 0.0
 				for corner: Vector2 in corner_set:
 					var pixel := corner - sprite.offset
 					if sprite.flip_h:
