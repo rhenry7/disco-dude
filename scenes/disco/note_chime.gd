@@ -105,6 +105,11 @@ func play_level_chord(step: int) -> void:
 	_ring_out(SAMPLE, -16.0, pow(2.0, _scale_note(step) / 12.0))
 
 
+## An option being switched: one C5.
+func play_switch() -> void:
+	_strike(5)
+
+
 func _scale_note(step: int) -> int:
 	@warning_ignore("integer_division")
 	var octave := step / SCALE.size()

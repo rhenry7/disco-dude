@@ -2,7 +2,9 @@
 # TrackList open a list above it, moved through with up/down or W/S. The mouse works too.
 # One pointer shows what is selected. The open choice in the row stays white.
 # Moving through the menu clicks like a switch. Each level in the TrackList has its own piano note, climbing a scale from Level 1,
-# and picking it plays a chord to match.
+# and picking it plays a chord to match. Play sounds the chord
+# of the level it is about to open.
+# Switching an option plays a C5.
 # The text shifts in when the screen opens, and a choice shifts again when it is selected.
 extends Node2D
 
@@ -193,8 +195,10 @@ func _on_choice_clicked(index: int) -> void:
 	_choose(index)
 	if index == 0:
 		_starting = true
+		var first := LevelManager.first_of_run()
+		_chime.play_level_chord(_tracks.find(first))
 		await get_tree().create_timer(START_DELAY).timeout
-		LevelManager.start_run()
+		LevelManager.play_level(first)
 	elif not was_open:
 		_show_list()
 
@@ -251,7 +255,9 @@ func _use_row(index: int) -> void:
 	else:
 		GameSettings.sound = not GameSettings.sound
 	if _open == options:
-		_clicker.play() # after the setting changes, so turning the sound on is heard
+		# After the setting changes, so turning the sound on is heard.
+		_clicker.play()
+		_chime.play_switch()
 	_refresh()
 
 

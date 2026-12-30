@@ -74,10 +74,16 @@ func _input(event: InputEvent) -> void:
 ## Starts playing from the menu, at a level picked by its place in `levels`. In shuffle mode the
 ## rest follow in a new random order, and -1 makes the first one random too.
 func start_run(index := -1) -> void:
+	play_level(first_of_run(index))
+
+
+## Decides which level a new run starts with, and in shuffle mode the order after it, without
+## opening it yet. Follow with play_level().
+func first_of_run(index := -1) -> int:
 	if GameSettings.shuffle_mode:
 		_shuffle(index)
-		index = _shuffled[0]
-	play_level(index if index >= 0 else _disco_levels()[0])
+		return _shuffled[0]
+	return index if index >= 0 else _disco_levels()[0]
 
 
 ## Goes straight to a level, by its place in `levels`.
