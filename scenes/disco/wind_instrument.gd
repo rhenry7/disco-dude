@@ -23,6 +23,8 @@ const GULP := 0.28 # seconds to go in, and to come out
 const DEEP := 60.0 # how far inside he is when he is out of sight
 const JUMPED := 0.12 # in the air at least this long counts as jumping in, not stepping on
 const BELL := 60.0 # an end that opens at least this wide to each side can be jumped into from above
+const VOICES := {Kind.TRUMPET: "trumpet", Kind.SAX: "sax", Kind.TROMBONE: "trombone", Kind.HORN: "horn"}
+const LET_GO := 0.07 # seconds a note takes to give way to the next: one player, one note at a time
 const MARGIN := 0.25 # room around the art for the swelling, as a share of its size
 
 # Everything here is in art pixels. `way` runs down the middle of the tubing. `outs` are the
@@ -104,6 +106,8 @@ var _came_from := Vector2.ZERO
 var _colored := false
 var _notes_played := 0
 var _voice := AudioStreamPlayer.new()
+var _own_notes := {} # recordings of this instrument, by MIDI note, if the level wants them
+var _blown: AudioStreamPlayer # its note that is sounding now
 var _solid := StaticBody2D.new()
 
 
@@ -115,6 +119,10 @@ func _ready() -> void:
 	_voice.max_polyphony = 6
 	add_child(_voice)
 	_rebuild()
+	var level := owner as DiscoLevel
+	if not Engine.is_editor_hint() and level and level.real_wind_sounds:
+		for note: int in [53, 57, 60, 64, 67, 72]:
+			_own_notes[note] = load("res://scenes/disco/fx/winds/%s_%d.wav" % [VOICES[kind], note])
 
 
 # Keeps each one's own copy of the material out of the level files.
@@ -265,9 +273,25 @@ func _play_run(part: float) -> void:
 	if _notes_played >= run.size() or part < float(_notes_played) / run.size():
 		return
 	var at := run.size() - 1 - _notes_played if _backwards else _notes_played
+	_notes_played += 1
+	if _own_notes:
+		_blow_note(_own_notes[72 + run[at]])
+		return
 	_voice.pitch_scale = pow(2.0, (run[at] - 7) / 12.0 + 1.0) # C major
 	_voice.play()
-	_notes_played += 1
+
+
+func _blow_note(note: AudioStream) -> void:
+	if is_instance_valid(_blown):
+		var fade := _blown.create_tween()
+		fade.tween_property(_blown, "volume_linear", 0.0, LET_GO)
+		fade.tween_callback(_blown.queue_free)
+	_blown = AudioStreamPlayer.new()
+	_blown.stream = note
+	_blown.volume_db = _voice.volume_db
+	_blown.finished.connect(_blown.queue_free)
+	add_child(_blown)
+	_blown.play()
 
 
 # --- Shape ---

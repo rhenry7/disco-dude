@@ -13,6 +13,13 @@ shatter.wav
   Piano: Salamander Grand Piano by Alexander Holm, CC BY 3.0 (as above).
   Changes: layered, re-pitched, trimmed and faded. Needs crediting in the game too.
 
+winds/*.wav
+  Trumpet, trombone and French horn: VSCO 2 Community Edition by Versilian Studios.
+  Saxophone: Karoryfer Samples. All from tonejs-instruments by Nicholas Brosowsky.
+  Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/)
+  Source: https://github.com/nbrosowsky/tonejs-instruments
+  Changes: pitched, trimmed, faded, with a little reverb. Needs crediting in the game too.
+
 shatter_burst.gdshader
   Look based on "Pixel Art Explosion Shader (2D)" by gennai (MIT licence),
   https://godotshaders.com/shader/pixel-art-explosion-shader-2d/

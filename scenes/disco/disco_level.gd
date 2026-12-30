@@ -15,6 +15,8 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 ## The tune the notes play as he picks them up, in order, like "Ab4 Bb4 C#5". Middle C is C4.
 ## Blank = the usual rising phrase.
 @export var melody := ""
+## Wind instruments play in their own voices as he travels through them. Off = piano.
+@export var real_wind_sounds := false
 
 var _collected := 0
 var _total_notes := 0
