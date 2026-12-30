@@ -52,7 +52,7 @@ func _on_pause_toggled(paused: bool) -> void:
 
 
 func _on_rewind_pressed() -> void:
-	var previous := LevelManager.current_index - 1
+	var previous := LevelManager.previous_index()
 	if _since_start < PREVIOUS_WITHIN and previous > 0: # 0 is the title screen
 		LevelManager.play_level(previous)
 	else:

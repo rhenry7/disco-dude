@@ -17,10 +17,12 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 @export var melody := ""
 ## Wind instruments play in their own voices as he travels through them. Off = piano.
 @export var real_wind_sounds := false
+## The progress bar follows how high he is, not how far along. For climbs.
+@export var progress_by_height := false
 
 var _collected := 0
 var _total_notes := 0
-var _start_x := 0.0
+var _start := Vector2.ZERO
 var _enemies: Array[Area2D] = [] # records, drums and saws still in one piece
 
 @onready var player: DiscoPlayer = $Player
@@ -37,7 +39,7 @@ func _ready() -> void:
 	if index >= 0:
 		LevelManager.current_index = index
 
-	_start_x = player.position.x
+	_start = player.position
 	camera.limit_left = 0
 	camera.limit_right = int(level_width)
 	camera.limit_top = int(level_top)
@@ -60,7 +62,8 @@ func _physics_process(_delta: float) -> void:
 	if player.position.y > KILL_Y:
 		player.die(player.position + Vector2(0, 1000))
 	_smash_enemies()
-	hud.set_progress(inverse_lerp(_start_x, daisy.position.x, player.position.x))
+	var axis := Vector2.AXIS_Y if progress_by_height else Vector2.AXIS_X
+	hud.set_progress(inverse_lerp(_start[axis], daisy.position[axis], player.position[axis]))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

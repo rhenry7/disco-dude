@@ -36,6 +36,7 @@ var _clicker := AudioStreamPlayer.new()
 @onready var options: PanelContainer = $OptionsPanel
 @onready var track_list: PanelContainer = $TrackPanel
 @onready var hard_mode: Button = $OptionsPanel/Rows/HardMode
+@onready var shuffle_mode: Button = $OptionsPanel/Rows/ShuffleMode
 @onready var sound: Button = $OptionsPanel/Rows/Sound
 @onready var pointer: Polygon2D = $Pointer
 @onready var track_rows: VBoxContainer = $TrackPanel/Scroll/Rows
@@ -193,7 +194,7 @@ func _on_choice_clicked(index: int) -> void:
 	if index == 0:
 		_starting = true
 		await get_tree().create_timer(START_DELAY).timeout
-		LevelManager.play_level(_tracks[0])
+		LevelManager.start_run()
 	elif not was_open:
 		_show_list()
 
@@ -242,9 +243,11 @@ func _use_row(index: int) -> void:
 	_row = index
 	if _open == track_list:
 		_chime.play_level_chord(index)
-		LevelManager.play_level(_tracks[index])
+		LevelManager.start_run(_tracks[index])
 	elif index == hard_mode.get_index():
 		GameSettings.hard_mode = not GameSettings.hard_mode
+	elif index == shuffle_mode.get_index():
+		GameSettings.shuffle_mode = not GameSettings.shuffle_mode
 	else:
 		GameSettings.sound = not GameSettings.sound
 	if _open == options:
@@ -254,6 +257,7 @@ func _use_row(index: int) -> void:
 
 func _refresh() -> void:
 	hard_mode.set_meta("label", "Hard Mode: %s" % ("On" if GameSettings.hard_mode else "Off"))
+	shuffle_mode.set_meta("label", "Shuffle Mode: %s" % ("On" if GameSettings.shuffle_mode else "Off"))
 	sound.set_meta("label", "Sound: %s" % ("On" if GameSettings.sound else "Off"))
 	for i in choices.size():
 		words[i].color = BRIGHT if i == _choice else DIM

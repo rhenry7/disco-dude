@@ -10,6 +10,11 @@ static var hard_mode := false:
 	set(value):
 		hard_mode = value
 		_save()
+## Plays the levels in a random order. LevelManager does the shuffling.
+static var shuffle_mode := false:
+	set(value):
+		shuffle_mode = value
+		_save()
 static var sound := true:
 	set(value):
 		sound = value
@@ -35,6 +40,7 @@ static func load_saved() -> void:
 	file.load(FILE) # nothing saved yet is fine, the defaults apply
 	_loading = true
 	hard_mode = file.get_value("options", "hard_mode", false)
+	shuffle_mode = file.get_value("options", "shuffle_mode", false)
 	sound = file.get_value("options", "sound", true)
 	_loading = false
 
@@ -44,5 +50,6 @@ static func _save() -> void:
 		return
 	var file := ConfigFile.new()
 	file.set_value("options", "hard_mode", hard_mode)
+	file.set_value("options", "shuffle_mode", shuffle_mode)
 	file.set_value("options", "sound", sound)
 	file.save(FILE)

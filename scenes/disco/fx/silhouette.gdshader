@@ -11,6 +11,8 @@ uniform vec4 day : source_color = vec4(1.0, 0.608, 0.522, 1.0);
 uniform float music_strength : hint_range(0.0, 1.0) = 0.0;
 /// Size of the music, in skyline pixels per page pixel. The ground's is 1.8.
 uniform vec2 music_scale = vec2(0.7);
+/// One sheet of music right across, for art that isn't skyline.png (mountains).
+uniform bool one_sheet = false;
 uniform sampler2D music_page : filter_linear, repeat_disable;
 
 // Left edge and roof height of each building in skyline.png. Each one starts its own
@@ -27,6 +29,11 @@ const float ROW_HEIGHT = 300.0;
 varying float bloom;
 
 float music_at(vec2 pos, bool flipped) {
+	if (one_sheet) {
+		vec2 at = pos / music_scale;
+		float across = BARS[0] + mod(at.x + floor(at.y / ROW_HEIGHT) * 393.0, BARS[7] - BARS[0]);
+		return textureLod(music_page, vec2(across, mod(at.y, ROW_HEIGHT)) / vec2(textureSize(music_page, 0)), 0.0).a;
+	}
 	int b = 0;
 	for (int i = 1; i < BUILDINGS; i++) {
 		b += pos.x >= LEFT[i] ? 1 : 0;

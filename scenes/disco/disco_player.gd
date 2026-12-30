@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
-		if hit.get_collider() is PianoRun and hit.get_normal().y < -0.5:
+		if hit.get_collider() is PianoRun and not hit.get_collider().is_upright() and hit.get_normal().y < -0.5:
 			hit.get_collider().step_on(global_position.x)
 		if hit.get_collider() is PianoWheel and hit.get_normal().y < -0.5:
 			hit.get_collider().step_on(global_position, hit.get_position() - hit.get_normal() * 6.0)
@@ -164,7 +164,7 @@ func _update_wall(direction: float, delta: float) -> void:
 		_sliding = false
 
 
-## -1 or 1 for ground blocks or upright accordions right beside him, 0 for none. Other
+## -1 or 1 for ground blocks, upright accordions or upright piano keys right beside him, 0 for none. Other
 ## instruments don't count.
 func _touching_wall() -> int:
 	for side: int in [-1, 1]:
@@ -173,6 +173,10 @@ func _touching_wall() -> int:
 			continue
 		var accordion := hit.get_collider() as Accordion
 		if hit.get_collider() is SheetPlatform or (accordion and accordion.is_upright()):
+			return side
+		var piano := hit.get_collider() as PianoRun
+		if piano and piano.is_upright():
+			piano.cling(global_position + Vector2(0, -50))
 			return side
 	return 0
 

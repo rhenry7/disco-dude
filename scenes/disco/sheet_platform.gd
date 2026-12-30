@@ -73,7 +73,7 @@ func _rebuild() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, width, ground_depth), DiscoBlock.GROUND)
+	_draw_block()
 
 	var y := FAINT_OFFSET
 	var row := 0
@@ -92,9 +92,18 @@ func _draw() -> void:
 			row += 1
 	draw_rect(Rect2(0, 0, width, 9), TOP_LINE)
 	if wall_edges & 1:
-		draw_rect(Rect2(0, 0, 7, ground_depth), TOP_LINE)
+		draw_rect(Rect2(0, 0, 7, _edge_depth()), TOP_LINE)
 	if wall_edges & 2:
-		draw_rect(Rect2(width - 7, 0, 7, ground_depth), TOP_LINE)
+		draw_rect(Rect2(width - 7, 0, 7, _edge_depth()), TOP_LINE)
+
+
+# How far down the sides the running line goes.
+func _edge_depth() -> float:
+	return ground_depth
+
+
+func _draw_block() -> void:
+	draw_rect(Rect2(0, 0, width, ground_depth), DiscoBlock.GROUND)
 
 
 ## Fills the platform's width with one line of music whose top staff line is at height `y`.
@@ -119,6 +128,10 @@ func _draw_strip(page: Dictionary, source: Rect2, at: Vector2, color: Color) -> 
 		if height <= 0.0 or (part[0] == 0.0 and at.y > 0.0 and part[1] == surface):
 			continue
 		var top_y: float = at.y + (part[0] - page.top) * MUSIC_SCALE
-		draw_texture_rect_region(page.art,
+		_print_music(page.art,
 			Rect2(at.x, top_y, source.size.x * MUSIC_SCALE, height * MUSIC_SCALE),
 			Rect2(source.position.x, part[0], source.size.x, height), part[2])
+
+
+func _print_music(art: Texture2D, to: Rect2, from: Rect2, color: Color) -> void:
+	draw_texture_rect_region(art, to, from, color)

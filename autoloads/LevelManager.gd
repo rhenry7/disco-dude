@@ -27,6 +27,8 @@ extends Node
 	"res://scenes/disco/disco_20.tscn",
 	"res://scenes/disco/disco_21.tscn",
 	"res://scenes/disco/disco_22.tscn",
+	"res://scenes/disco/disco_23.tscn",
+	"res://scenes/disco/disco_24.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
@@ -34,13 +36,15 @@ extends Node
 	"res://scenes/levels/level_04.tscn",
 ]
 
-## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ;, ', ,, ., /, ` and Backspace
-const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_QUOTELEFT, KEY_BACKSPACE]
+## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ;, ', ,, ., /, `, Backspace, Enter and forward Delete
+const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_QUOTELEFT, KEY_BACKSPACE, KEY_ENTER, KEY_DELETE]
 
 var current_index: int = 0
 ## Seconds spent on this level so far, over every try. Dying or restarting doesn't clear it;
 ## winning, or opening a level from the menu, does.
 var level_time := 0.0
+
+var _shuffled: Array[int] = [] # this run's order in shuffle mode, as places in `levels`
 
 
 func _ready() -> void:
@@ -48,7 +52,7 @@ func _ready() -> void:
 
 
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
-# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16, ' is 17, , is 18, . is 19, / is 20, ` is 21 and Backspace is 22. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
+# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16, ' is 17, , is 18, . is 19, / is 20, ` is 21, Backspace is 22, Enter is 23 and forward Delete is 24. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
 # so use Ctrl for those.
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
@@ -64,7 +68,16 @@ func _input(event: InputEvent) -> void:
 	if index < 0:
 		return
 	get_viewport().set_input_as_handled()
-	play_level(index)
+	start_run(index)
+
+
+## Starts playing from the menu, at a level picked by its place in `levels`. In shuffle mode the
+## rest follow in a new random order, and -1 makes the first one random too.
+func start_run(index := -1) -> void:
+	if GameSettings.shuffle_mode:
+		_shuffle(index)
+		index = _shuffled[0]
+	play_level(index if index >= 0 else _disco_levels()[0])
 
 
 ## Goes straight to a level, by its place in `levels`.
@@ -82,12 +95,51 @@ func open_menu() -> void:
 
 func level_completed() -> void:
 	get_tree().paused = false
-	current_index += 1
+	current_index = _next_index()
 	level_time = 0.0
 	if current_index < levels.size():
 		get_tree().change_scene_to_file(levels[current_index])
 	else:
 		get_tree().change_scene_to_file("res://scenes/levels/game_complete.tscn")
+
+
+## The level before this one in the order they are being played, or 0 if there is none.
+func previous_index() -> int:
+	if GameSettings.shuffle_mode:
+		var at := _shuffled.find(current_index)
+		return _shuffled[at - 1] if at > 0 else 0
+	return current_index - 1
+
+
+# In shuffle mode every level comes up once, then they are shuffled again.
+func _next_index() -> int:
+	if not GameSettings.shuffle_mode:
+		return current_index + 1
+	if current_index not in _shuffled: # this level was opened some other way
+		_shuffle(current_index)
+	var next := _shuffled.find(current_index) + 1
+	if next == _shuffled.size():
+		_shuffle(current_index) # puts this one first, so it isn't played twice in a row
+		_shuffled.append(_shuffled.pop_front())
+		next = 0
+	return _shuffled[next]
+
+
+# A new random order, starting with `first` if there is one.
+func _shuffle(first := -1) -> void:
+	_shuffled = _disco_levels()
+	_shuffled.shuffle()
+	if first >= 0:
+		_shuffled.erase(first)
+		_shuffled.push_front(first)
+
+
+func _disco_levels() -> Array[int]:
+	var found: Array[int] = []
+	for i in levels.size():
+		if levels[i].begins_with("res://scenes/disco/"):
+			found.append(i)
+	return found
 
 
 func restart_level() -> void:

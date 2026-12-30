@@ -206,6 +206,18 @@ text = "Hard Mode"
 flat = true
 alignment = 0
 
+[node name="ShuffleMode" type="Button" parent="OptionsPanel/Rows"]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Row")
+theme_override_styles/pressed = SubResource("Row")
+theme_override_styles/hover = SubResource("Row")
+text = "Shuffle Mode"
+flat = true
+alignment = 0
+
 [node name="Sound" type="Button" parent="OptionsPanel/Rows"]
 layout_mode = 2
 focus_mode = 0
