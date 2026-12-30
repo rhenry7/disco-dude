@@ -46,6 +46,7 @@ func _ready() -> void:
 	for area in find_children("*", "Area2D", true, false): # wherever they are in the level
 		if area is RecordEnemy or area is SpinningDisc:
 			_enemies.append(area)
+			area.tree_exited.connect(_enemies.erase.bind(area)) # fell down a pit
 	chime.set_melody(melody)
 	DiscoShatter.warm_up(self, player.position)
 	_total_notes = $Notes.get_child_count()

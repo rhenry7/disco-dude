@@ -64,8 +64,8 @@ func _physics_process(delta: float) -> void:
 ## How far to carry someone standing at `x` (in world space) this physics step.
 func ride(x: float) -> float:
 	var bellows := _last_length - LEFT_END - RIGHT_END
-	var share := clampf((x - global_position.x - LEFT_END) / bellows, 0.0, 1.0)
-	return share * (length - _last_length)
+	var share := clampf(((x - global_position.x) / global_scale.x - LEFT_END) / bellows, 0.0, 1.0)
+	return share * (length - _last_length) * global_scale.x
 
 
 ## Called by the player on contact, with the contact point in world space.
@@ -78,7 +78,8 @@ func bring_to_color(contact: Vector2) -> void:
 	var paint: ShaderMaterial = material.duplicate()
 	material = paint
 	var size := Vector2(CLOSED, HEIGHT)
-	var origin := Vector2(_to_closed(contact.x - global_position.x), contact.y - global_position.y).clamp(Vector2.ZERO, size)
+	var spot := to_local(contact)
+	var origin := Vector2(_to_closed(spot.x), spot.y).clamp(Vector2.ZERO, size)
 	paint.set_shader_parameter("platform_size", size)
 	paint.set_shader_parameter("color_origin", origin)
 	paint.set_shader_parameter("color_radius", 0.0)
