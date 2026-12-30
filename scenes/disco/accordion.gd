@@ -1,6 +1,9 @@
 # An accordion used as a moving platform. Its keyboard end stays put while the bellows stretch
 # to the right and squeeze back in, over and over. The button end carries him along with it;
 # on the bellows he is carried part of the way. He can jump up through it from below.
+# Rotate it to stand it on end: 90 hangs down from a ceiling, -90 grows up from the floor. Then
+# it is solid, so it blocks the way like a gate, and he can wall jump off its sides. Coming down
+# on his head it stops until he moves.
 # Its colours spread in from wherever Disco Dude first touches it, and stay.
 # Goes under Blocks. Origin is the top-left corner, on the line he stands on.
 # The editor shows it fully open, so you can see how far it reaches.
@@ -42,6 +45,7 @@ var _last_length := CLOSED # one physics step ago
 var _time := 0.0
 var _colored := false
 var _shape := RectangleShape2D.new()
+var _blocked := false # by someone under it
 
 
 func _ready() -> void:
@@ -58,14 +62,38 @@ func _physics_process(delta: float) -> void:
 		return
 	_time = fmod(_time + delta, _cycle())
 	_last_length = length
+	_blocked = _hangs() and _someone_below(delta)
 	_resize()
+	if not _blocked and _hangs(): # after being held up it catches up, rather than jumping
+		var fastest := 1.6 * (open_length - CLOSED) / move_time * delta
+		_set_length(minf(length, _last_length + fastest))
 
 
-## How far to carry someone standing at `x` (in world space) this physics step.
-func ride(x: float) -> float:
+## Standing on end, so solid and good for wall jumps.
+func is_upright() -> bool:
+	return absf(global_transform.x.normalized().y) > 0.7
+
+
+func _hangs() -> bool:
+	return global_transform.x.normalized().y > 0.7
+
+
+# Is there a character right under the end of it? Someone sliding down its side doesn't count.
+func _someone_below(delta: float) -> bool:
+	var reach := 6.0 + 1.6 * (open_length - CLOSED) / move_time * delta
+	var space := PhysicsShapeQueryParameters2D.new()
+	space.shape = RectangleShape2D.new()
+	space.shape.size = Vector2(reach, HEIGHT - 8.0)
+	space.transform = global_transform * Transform2D(0.0, Vector2(length + reach / 2.0, HEIGHT / 2.0))
+	space.exclude = [get_rid()]
+	return get_world_2d().direct_space_state.intersect_shape(space).any(func(hit): return hit.collider is CharacterBody2D)
+
+
+## How far to carry someone standing at `feet` (in world space) this physics step.
+func ride(feet: Vector2) -> Vector2:
 	var bellows := _last_length - LEFT_END - RIGHT_END
-	var share := clampf(((x - global_position.x) / global_scale.x - LEFT_END) / bellows, 0.0, 1.0)
-	return share * (length - _last_length) * global_scale.x
+	var share := clampf((to_local(feet).x - LEFT_END) / bellows, 0.0, 1.0)
+	return global_transform.x * share * (length - _last_length)
 
 
 ## Called by the player on contact, with the contact point in world space.
@@ -112,7 +140,13 @@ func _to_closed(x: float) -> float:
 func _resize() -> void:
 	if not is_node_ready():
 		return
-	length = lerpf(CLOSED, open_length, _openness())
+	var wanted := lerpf(CLOSED, open_length, _openness())
+	_set_length(minf(wanted, length) if _blocked else wanted)
+
+
+func _set_length(value: float) -> void:
+	length = value
+	$CollisionShape2D.one_way_collision = not is_upright()
 	_shape.size = Vector2(length, HEIGHT)
 	$CollisionShape2D.position = _shape.size / 2.0
 	queue_redraw()
@@ -123,7 +157,7 @@ func _draw() -> void:
 	var from := LEFT_END
 	var to := length - RIGHT_END
 	var stretch := (to - from) / ((BELLOWS_TO - BELLOWS_FROM) * ART_SCALE)
-	var rib := RIB_WIDTH * ART_SCALE * lerpf(1.0, RIB_GROWTH, _openness())
+	var rib := RIB_WIDTH * ART_SCALE * lerpf(1.0, RIB_GROWTH, inverse_lerp(CLOSED, open_length, length))
 	var ribs: Array[float] = []
 	for x: float in RIBS:
 		ribs.append(from + (x + RIB_WIDTH / 2.0 - BELLOWS_FROM) * ART_SCALE * stretch)

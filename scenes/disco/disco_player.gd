@@ -90,7 +90,7 @@ func _physics_process(delta: float) -> void:
 		_jumping = false
 
 	if _accordion:
-		move_and_collide(Vector2(_accordion.ride(global_position.x), 0))
+		move_and_collide(_accordion.ride(global_position))
 		_accordion = null
 	move_and_slide()
 	if not is_on_floor():
@@ -164,11 +164,15 @@ func _update_wall(direction: float, delta: float) -> void:
 		_sliding = false
 
 
-## -1 or 1 for ground blocks right beside him, 0 for none. Instruments don't count.
+## -1 or 1 for ground blocks or upright accordions right beside him, 0 for none. Other
+## instruments don't count.
 func _touching_wall() -> int:
 	for side: int in [-1, 1]:
 		var hit := move_and_collide(Vector2(side * WALL_REACH, 0), true)
-		if hit and hit.get_collider() is SheetPlatform and absf(hit.get_normal().x) > 0.7:
+		if hit == null or absf(hit.get_normal().x) <= 0.7:
+			continue
+		var accordion := hit.get_collider() as Accordion
+		if hit.get_collider() is SheetPlatform or (accordion and accordion.is_upright()):
 			return side
 	return 0
 
@@ -212,6 +216,40 @@ func _shake() -> void:
 	for strength: float in [14.0, 11.0, 8.0, 5.0, 3.0]:
 		tween.tween_property($Camera, "offset", Vector2.from_angle(randf() * TAU) * strength, 0.04)
 	tween.tween_property($Camera, "offset", Vector2.ZERO, 0.05)
+
+
+## A wind instrument has swallowed him and moves him about until it calls leave_pipe().
+func enter_pipe() -> void:
+	active = false
+	set_physics_process(false)
+	set_process(false)
+	velocity = Vector2.ZERO
+	z_index = 0 # behind the instrument, in front of the ground
+	halo.hide()
+	sprite.rotation = 0.0
+	sprite.play(&"idle")
+	sprite.offset = SPRITE_OFFSETS[&"idle"]
+
+
+## His size on the way through, and whether he can be seen. His glow shines either way.
+func show_in_pipe(size: float, seen: bool) -> void:
+	sprite.visible = seen
+	sprite.scale = Vector2.ONE * sprite_scale * size
+	glow.position.y = BALL_HEIGHT[&"idle"] * size
+
+
+func leave_pipe(push: Vector2) -> void:
+	show_in_pipe(1.0, true)
+	halo.show()
+	z_index = 2
+	velocity = push
+	_hang = false
+	_jumping = false
+	_coyote = 0.0
+	_buffer = 0.0
+	active = true
+	set_physics_process(true)
+	set_process(true)
 
 
 ## Hands control over to the level once he has reached Daisy.

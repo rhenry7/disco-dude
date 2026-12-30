@@ -1,13 +1,24 @@
 # Plays the pickup melody: notes grabbed in a row climb G, A, C, D, then again an
 # octave up. Pause for a moment and the phrase starts over from G. A level can have its
 # own tune instead (`melody` in the Inspector), which waits for him however long he takes. Also plays the piano
-# chord when he reaches Daisy, and a rising scale for moving through the TrackList.
+# chord when he reaches Daisy, a rising scale for moving through the TrackList, and a soft chord
+# built on the same note when a level is picked there.
 extends Node
 class_name NoteChime
 
 const SAMPLE := preload("res://scenes/disco/fx/note_g4.wav") # a G4; the rest are pitch-shifted from it
 const CHORD := preload("res://scenes/disco/fx/chord_c_major.wav") # what G, A, C, D resolves to
 const CRASH := preload("res://scenes/disco/fx/shatter.wav")
+# One for each note of SCALE, which is the fifth of its chord: Fmaj9, Gmaj9, Am9, Bbmaj9, Cmaj9, Dm9, Em9.
+const LEVEL_CHORDS: Array[AudioStream] = [
+	preload("res://scenes/disco/fx/level_chord_c.wav"),
+	preload("res://scenes/disco/fx/level_chord_d.wav"),
+	preload("res://scenes/disco/fx/level_chord_e.wav"),
+	preload("res://scenes/disco/fx/level_chord_f.wav"),
+	preload("res://scenes/disco/fx/level_chord_g.wav"),
+	preload("res://scenes/disco/fx/level_chord_a.wav"),
+	preload("res://scenes/disco/fx/level_chord_b.wav"),
+]
 const PHRASE: Array[int] = [0, 2, 5, 7, 12, 14, 17, 19] # semitones above G4
 const SCALE: Array[int] = [0, 2, 4, 5, 7, 9, 11] # C major: semitones above each C
 const SCALE_START := -19 # the C an octave and a half below G4, so 20 steps end on a high A
@@ -42,10 +53,11 @@ func play_crash() -> void:
 	_ring_out(CRASH, -4.0)
 
 
-func _ring_out(stream: AudioStream, volume_db: float) -> void:
+func _ring_out(stream: AudioStream, volume_db: float, pitch := 1.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
 	player.volume_db = volume_db
+	player.pitch_scale = pitch
 	player.finished.connect(player.queue_free)
 	# Lives outside the level, so it carries on while the next one loads.
 	get_tree().root.add_child(player)
@@ -83,9 +95,20 @@ func play_next() -> int:
 
 ## Plays one step of a C major scale, counting up from 0. Every 7 steps is an octave.
 func play_scale(step: int) -> void:
+	_strike(_scale_note(step))
+
+
+## A slow, gentle chord that goes with that step of the scale, with the step's own note on top.
+## It rings on while the level opens.
+func play_level_chord(step: int) -> void:
+	_ring_out(LEVEL_CHORDS[step % LEVEL_CHORDS.size()], -2.0)
+	_ring_out(SAMPLE, -16.0, pow(2.0, _scale_note(step) / 12.0))
+
+
+func _scale_note(step: int) -> int:
 	@warning_ignore("integer_division")
 	var octave := step / SCALE.size()
-	_strike(SCALE_START + 12 * octave + SCALE[step % SCALE.size()])
+	return SCALE_START + 12 * octave + SCALE[step % SCALE.size()]
 
 
 func _strike(semitone: int) -> void:

@@ -1,7 +1,8 @@
 # Title screen. One row of choices, moved through with left/right or A/D; Options and
 # TrackList open a list above it, moved through with up/down or W/S. The mouse works too.
 # One pointer shows what is selected. The open choice in the row stays white.
-# Moving through the menu clicks like a switch. Each level in the TrackList has its own piano note, climbing a scale from Level 1.
+# Moving through the menu clicks like a switch. Each level in the TrackList has its own piano note, climbing a scale from Level 1,
+# and picking it plays a chord to match.
 # The text shifts in when the screen opens, and a choice shifts again when it is selected.
 extends Node2D
 
@@ -240,6 +241,7 @@ func _select_row(index: int, scroll := true) -> void:
 func _use_row(index: int) -> void:
 	_row = index
 	if _open == track_list:
+		_chime.play_level_chord(index)
 		LevelManager.play_level(_tracks[index])
 	elif index == hard_mode.get_index():
 		GameSettings.hard_mode = not GameSettings.hard_mode

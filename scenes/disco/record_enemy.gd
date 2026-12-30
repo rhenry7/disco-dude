@@ -51,9 +51,9 @@ func _drop(delta: float) -> void:
 		_fall = 0.0
 		var accordion := floor_hit.collider as Accordion
 		if accordion:
-			var ride := accordion.ride(global_position.x)
-			position.x += ride
-			_home += ride
+			var ride := accordion.ride(Vector2(global_position.x, _height))
+			position.x += ride.x
+			_home += ride.x
 	else:
 		_height += step
 	global_position.y = _height
