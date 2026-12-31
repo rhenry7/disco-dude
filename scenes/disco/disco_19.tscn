@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/disco/accordion.tscn" id="accordion"]
-[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_mountains.tscn" id="base"]
 [ext_resource type="Texture2D" path="res://platforms/3x/drum-hihats.png" id="drum"]
 [ext_resource type="Texture2D" path="res://platforms/3x/electric-guitar.png" id="guitar"]
 [ext_resource type="PackedScene" path="res://scenes/disco/music_platform.tscn" id="instrument"]
@@ -176,10 +176,10 @@ position = Vector2(7080, 1040)
 patrol = 130.0
 speed = 95.0
 
-[node name="Daisy" parent="." index="9"]
+[node name="Daisy" parent="." index="10"]
 position = Vector2(7650, 1040)
 
-[node name="Player" parent="." index="10"]
+[node name="Player" parent="." index="11"]
 can_wall_jump = true
 coyote_time = 0.16
 coyote_run = true

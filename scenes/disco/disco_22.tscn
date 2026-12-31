@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://bw8fd2kiiaipy"]
 
-[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_mountains.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://scenes/disco/drum_enemy.tscn" id="drummer"]
 [ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
 [ext_resource type="Texture2D" uid="uid://cdf2dav741xdp" path="res://Notes/Notes-9.png" id="n2"]
@@ -22,9 +22,6 @@ offset_left = 1.0
 offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Sprite" parent="SkylineFar" index="0"]
-position = Vector2(0, 719.99994)
 
 [node name="Ground1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(53, 1042)
@@ -155,10 +152,10 @@ position = Vector2(7230, 896)
 patrol = 110.0
 speed = 90.0
 
-[node name="Daisy" parent="." index="9"]
+[node name="Daisy" parent="." index="10"]
 position = Vector2(8091, 752)
 
-[node name="Player" parent="." index="10"]
+[node name="Player" parent="." index="11"]
 position = Vector2(202, 1040)
 can_wall_jump = true
 coyote_time = 0.16

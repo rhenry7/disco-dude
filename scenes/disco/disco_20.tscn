@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/disco/music_platform.tscn" id="11_c8v0d"]
 [ext_resource type="Texture2D" uid="uid://3ic53gupsq5q" path="res://platforms/3x/drum-hihats.png" id="12_rttn1"]
 [ext_resource type="PackedScene" path="res://scenes/disco/accordion.tscn" id="accordion"]
-[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_mountains.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://scenes/disco/spinning_disc.tscn" id="disc"]
 [ext_resource type="PackedScene" path="res://scenes/disco/drum_enemy.tscn" id="drummer"]
 [ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
@@ -205,55 +205,55 @@ icon = ExtResource("n2")
 position = Vector2(13158, 930)
 icon = ExtResource("n3")
 
-[node name="Record1" parent="." index="9" instance=ExtResource("record")]
+[node name="Record1" parent="." index="10" instance=ExtResource("record")]
 position = Vector2(3852, 1040)
 patrol = 170.0
 speed = 100.0
 
-[node name="Drum11" parent="." index="10" instance=ExtResource("11_c8v0d")]
+[node name="Drum11" parent="." index="11" instance=ExtResource("11_c8v0d")]
 position = Vector2(12593, 1010)
 icon = ExtResource("12_rttn1")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum10" parent="." index="11" instance=ExtResource("11_c8v0d")]
+[node name="Drum10" parent="." index="12" instance=ExtResource("11_c8v0d")]
 position = Vector2(6563, 896)
 icon = ExtResource("12_rttn1")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drummer1" parent="." index="12" instance=ExtResource("drummer")]
+[node name="Drummer1" parent="." index="13" instance=ExtResource("drummer")]
 position = Vector2(9424, 998)
 patrol = 130.0
 speed = 90.0
 
-[node name="Drummer2" parent="." index="13" instance=ExtResource("drummer")]
+[node name="Drummer2" parent="." index="14" instance=ExtResource("drummer")]
 position = Vector2(9424, 998)
 patrol = 130.0
 speed = 90.0
 
-[node name="Drum9" parent="." index="14" instance=ExtResource("11_c8v0d")]
+[node name="Drum9" parent="." index="15" instance=ExtResource("11_c8v0d")]
 position = Vector2(6563, 896)
 icon = ExtResource("12_rttn1")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum12" parent="." index="15" instance=ExtResource("11_c8v0d")]
+[node name="Drum12" parent="." index="16" instance=ExtResource("11_c8v0d")]
 position = Vector2(3061, 1025)
 icon = ExtResource("12_rttn1")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum7" parent="." index="16" instance=ExtResource("11_c8v0d")]
+[node name="Drum7" parent="." index="17" instance=ExtResource("11_c8v0d")]
 position = Vector2(7944, 627)
 icon = ExtResource("12_rttn1")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Daisy" parent="." index="17"]
+[node name="Daisy" parent="." index="18"]
 position = Vector2(13620, 1040)
 
-[node name="Player" parent="." index="18"]
+[node name="Player" parent="." index="19"]
 can_wall_jump = true
 coyote_time = 0.16
 coyote_run = true

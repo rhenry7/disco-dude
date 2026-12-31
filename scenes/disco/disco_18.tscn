@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://d2reysoe7a15r"]
 
-[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_mountains.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://scenes/disco/spinning_disc.tscn" id="disc"]
 [ext_resource type="PackedScene" path="res://scenes/disco/drum_enemy.tscn" id="drummer"]
 [ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
@@ -369,10 +369,10 @@ position = Vector2(9250, 1040)
 patrol = 30.0
 speed = 45.0
 
-[node name="Daisy" parent="." index="9"]
+[node name="Daisy" parent="." index="10"]
 position = Vector2(11350, 1040)
 
-[node name="Player" parent="." index="10"]
+[node name="Player" parent="." index="11"]
 can_wall_jump = true
 coyote_time = 0.16
 coyote_run = true

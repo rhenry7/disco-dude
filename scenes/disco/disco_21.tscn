@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/disco/record_enemy.tscn" id="9_u3fn0"]
 [ext_resource type="PackedScene" path="res://scenes/disco/accordion.tscn" id="accordion"]
-[ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/disco/disco_mountains.tscn" id="base"]
 [ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
 [ext_resource type="Texture2D" uid="uid://cdf2dav741xdp" path="res://Notes/Notes-9.png" id="n2"]
 [ext_resource type="Texture2D" uid="uid://d0jrfuoswjx0n" path="res://Notes/Notes-5.png" id="n3"]
@@ -184,10 +184,10 @@ icon = ExtResource("n2")
 position = Vector2(9337, 952)
 icon = ExtResource("n3")
 
-[node name="Daisy" parent="." index="9"]
+[node name="Daisy" parent="." index="10"]
 position = Vector2(9697, 1032)
 
-[node name="Player" parent="." index="10"]
+[node name="Player" parent="." index="11"]
 can_wall_jump = true
 coyote_time = 0.16
 coyote_run = true
