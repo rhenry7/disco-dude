@@ -12,8 +12,6 @@ extends Node
 	"res://scenes/disco/disco_05.tscn",
 	"res://scenes/disco/disco_06.tscn",
 	"res://scenes/disco/disco_07.tscn",
-	"res://scenes/disco/disco_08.tscn",
-	"res://scenes/disco/disco_09.tscn",
 	"res://scenes/disco/disco_10.tscn",
 	"res://scenes/disco/disco_11.tscn",
 	"res://scenes/disco/disco_12.tscn",
@@ -72,7 +70,7 @@ func _start_music() -> void:
 
 
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
-# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16, ' is 17, , is 18, . is 19, / is 20, ` is 21, Backspace is 22, Enter is 23, forward Delete is 24 and End is 25. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
+# the keys after 9 carry on: 0 is level 10, - is 11, = is 12, [ is 13, ] is 14, \ is 15, ; is 16, ' is 17, , is 18, . is 19, / is 20, ` is 21, Backspace is 22 and Enter is 23. The rest are spare. Not in exported release builds. macOS keeps Cmd+Shift+3/4/5 for screenshots,
 # so use Ctrl for those.
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
@@ -84,11 +82,10 @@ func _input(event: InputEvent) -> void:
 	var number := JUMP_KEYS.find(key.physical_keycode) + 1
 	if number == 0:
 		return
-	var index := levels.find("res://scenes/disco/disco_%02d.tscn" % number)
-	if index < 0:
+	if number > _disco_levels().size():
 		return
 	get_viewport().set_input_as_handled()
-	start_run(index)
+	start_run(_disco_levels()[number - 1])
 
 
 ## Starts playing from the menu, at a level picked by its place in `levels`. In shuffle mode the
@@ -158,6 +155,12 @@ func _shuffle(first := -1) -> void:
 	if first >= 0:
 		_shuffled.erase(first)
 		_shuffled.push_front(first)
+
+
+## The number a level goes by, from its place in the order, so taking one out leaves no gap. It
+## may not match the number in the file name. 0 if it isn't one of the disco levels.
+func number_of(level: String) -> int:
+	return _disco_levels().find(levels.find(level)) + 1
 
 
 func _disco_levels() -> Array[int]:

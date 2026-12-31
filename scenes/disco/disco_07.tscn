@@ -15,7 +15,7 @@
 [node name="DiscoLevel07" instance=ExtResource("base")]
 level_number = 7
 level_width = 8400.0
-hint = "DRUMS LAUNCH YOU. STEER FOR THE WALL"
+hint = "Drums launch you. Steer for the wall"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

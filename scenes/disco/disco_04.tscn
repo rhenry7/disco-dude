@@ -14,7 +14,7 @@
 [node name="DiscoLevel04" instance=ExtResource("base")]
 level_number = 4
 level_width = 7000.0
-hint = "JUMP AT A WALL, THEN JUMP AGAIN TO SPRING OFF"
+hint = "Jump at a wall, then jump again to spring off"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

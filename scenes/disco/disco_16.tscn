@@ -17,7 +17,7 @@
 level_number = 16
 level_width = 9410.0
 level_top = -1200.0
-hint = "BOUNCE ON THE DRUMS' HEADS. DON'T TOUCH THEIR SIDES"
+hint = "Bounce on the drums' heads. Don't touch their sides"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

@@ -47,7 +47,7 @@ position = Vector2(0, 2)
 level_number = 17
 level_width = 15960.0
 level_top = -700.0
-hint = "THE FLOOR WON'T WAIT. LOOK UP BEFORE YOU BOUNCE"
+hint = "The floor won't wait. Look up before you bounce"
 
 [node name="CloudsMid" type="Parallax2D" parent="." index="4"]
 scroll_scale = Vector2(0.35, 0.8)

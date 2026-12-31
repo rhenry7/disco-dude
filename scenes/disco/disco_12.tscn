@@ -22,7 +22,7 @@
 [node name="DiscoLevel12" instance=ExtResource("base")]
 level_number = 12
 level_width = 13860.0
-hint = "RUN OFF THE EDGE, THEN LEAP"
+hint = "Run off the edge, then leap"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

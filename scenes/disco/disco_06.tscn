@@ -12,9 +12,10 @@
 [ext_resource type="PackedScene" path="res://scenes/disco/sheet_platform.tscn" id="sheet"]
 
 [node name="DiscoLevel06" instance=ExtResource("base")]
+position = Vector2(1, 0)
 level_number = 6
 level_width = 8900.0
-hint = "RUN OFF THE EDGE, THEN JUMP"
+hint = "Run off the edge, then jump"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(1, 800)
@@ -39,6 +40,28 @@ scale = Vector2(3, 3)
 radius = 52.0
 travel = 5.0
 travel_speed = 40.0
+
+[node name="Saw3" parent="Blocks/Trench" index="2" instance=ExtResource("3_foymo")]
+position = Vector2(1699, -654)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+radius = 52.0
+travel = 60.0
+
+[node name="Saw4" parent="Blocks/Trench" index="3" instance=ExtResource("3_foymo")]
+position = Vector2(1897, -650.00006)
+rotation = 1.5707964
+scale = Vector2(3.05659, 3.05659)
+radius = 52.0
+travel = 80.0
+travel_speed = 80.0
+
+[node name="Saw5" parent="Blocks/Trench" index="4" instance=ExtResource("3_foymo")]
+position = Vector2(6773, 7.999954)
+scale = Vector2(3.05659, 3.05659)
+radius = 52.0
+travel = 80.0
+travel_speed = 80.0
 
 [node name="Staff2" parent="Blocks" index="3" instance=ExtResource("sheet")]
 position = Vector2(1480, 800)
@@ -187,7 +210,7 @@ icon = ExtResource("n3")
 position = Vector2(6100, 585)
 
 [node name="Note22" parent="Notes" index="21" instance=ExtResource("note")]
-position = Vector2(7145, 530)
+position = Vector2(7114, 516)
 icon = ExtResource("n1")
 
 [node name="Note23" parent="Notes" index="22" instance=ExtResource("note")]
@@ -206,7 +229,7 @@ position = Vector2(7550, 300)
 icon = ExtResource("n1")
 
 [node name="Note27" parent="Notes" index="26" instance=ExtResource("note")]
-position = Vector2(7950, 960)
+position = Vector2(8495, 957)
 icon = ExtResource("n2")
 
 [node name="Note28" parent="Notes" index="27" instance=ExtResource("note")]
@@ -217,7 +240,7 @@ icon = ExtResource("n3")
 position = Vector2(8170, 960)
 
 [node name="Note30" parent="Notes" index="29" instance=ExtResource("note")]
-position = Vector2(8280, 960)
+position = Vector2(7104, 186)
 icon = ExtResource("n1")
 
 [node name="Record1" parent="Enemies" index="0" instance=ExtResource("record")]

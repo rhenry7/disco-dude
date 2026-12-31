@@ -16,7 +16,7 @@
 level_number = 14
 level_width = 7900.0
 level_top = -1500.0
-hint = "DROP IN, DRUM THROUGH, CLIMB OUT"
+hint = "Drop in, drum through, climb out"
 
 [node name="Fill" parent="Backdrop" index="0"]
 grow_horizontal = 2

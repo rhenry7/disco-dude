@@ -15,7 +15,7 @@
 level_number = 18
 level_width = 11700.0
 level_top = -760.0
-hint = "BUMP THE BLOCKS. TAP FOR A SHORT HOP"
+hint = "Bump the blocks. Tap for a short hop"
 
 [node name="Fill" parent="Backdrop" index="0"]
 offset_left = 1.0

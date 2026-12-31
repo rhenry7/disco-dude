@@ -15,7 +15,7 @@
 level_number = 24
 level_width = 3960.0
 level_top = -3590.0
-hint = "JUMP FROM WALL TO WALL. CLIMB WHILE THE ACCORDIONS ARE OPEN"
+hint = "Jump from wall to wall. Climb while the accordions are open"
 real_wind_sounds = true
 progress_by_height = true
 

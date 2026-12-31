@@ -19,14 +19,24 @@ const SCORES_WIDTH := 570.0 # of the TrackList, once there are best scores to sh
 const EDGE := 40.0 # keeps lists this far from the sides of the screen
 const STORY_DELAY := 0.55 # seconds after the title starts
 const MENU_DELAY := 0.85
-# Seconds each star takes to shift out and back in: top, left, right, bottom. Uneven, so they drift apart.
-const STAR_CYCLES: Array[float] = [7.1, 9.3, 5.7, 11.3]
-const STAR_SMALL := 0.35 # size a star shrinks to as it fades away
+# The music notes float like the ones in the levels, while slowly fading fainter and brighter.
+const NOTE_FLOAT := 6.0 # pixels up and down
+const NOTE_FLOAT_SPEED := 3.0 # same as DiscoNote
+const NOTE_COLOR := Color(0.95, 0.95, 0.94)
+const NOTE_BRIGHT := 0.7 # opacity at the brightest
+const NOTE_FAINT := 0.2 # and at the faintest
+const NOTE_FADE := Vector2(7.0, 11.0) # seconds from bright to faint and back; each note gets its own
+const FALLING := preload("res://DiscoDude/Untitled_Artwork-5 6.png") # the end of his jump
+const DROP_DELAY := 0.75 # seconds until he falls in, so his letter is there to land on
+const LETTER_TOP := 10.0 # from the top of the title's box to the top of the I
+const DROP_TIME := 0.5 # seconds the fall takes
 const START_DELAY := 0.35 # lets the word Play shift before the level opens
 
 var _choice := 0
 var _row := 0
 var _open: PanelContainer # the list being shown, if any
+var _notes: Array[Dictionary] = [] # the floating ones, with their resting height and fade
+var _note_time := 0.0
 var _starting := false # Play was chosen and its word is still shifting
 var _tracks: Array[int] = [] # places in LevelManager.levels
 var _chime := NoteChime.new()
@@ -72,6 +82,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_float_notes(delta)
 	_place_pointer(1.0 - exp(-28.0 * delta))
 
 
@@ -82,25 +93,44 @@ func _shift_everything_in() -> void:
 		line.shift_in(STORY_DELAY + 0.12 * line.get_index())
 	for i in words.size():
 		words[i].shift_in(MENU_DELAY + 0.1 * i)
-	for star: Node2D in $Stars.get_children():
-		star.scale = Vector2.ZERO
-		var arrive := create_tween()
-		arrive.tween_property(star, "scale", Vector2.ONE, 0.5) \
-				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
-				.set_delay(0.6 + 0.08 * star.get_index())
-		arrive.tween_callback(_twinkle.bind(star))
+	for note: Node2D in $Notes.get_children(): # add, move or remove notes freely
+		# Their shader ignores modulate, so each needs its own copy to fade by itself.
+		note.material = note.material.duplicate()
+		_notes.append({"node": note, "y": note.position.y, "fade": randf_range(NOTE_FADE.x, NOTE_FADE.y), "start": randf()})
+	_float_notes(0.0)
+	_drop_in($DiscoDude)
 	pointer.modulate.a = 0.0
 	create_tween().tween_property(pointer, "modulate:a", 1.0, 0.2).set_delay(MENU_DELAY + 0.25)
 
 
-# Softly shrinks and fades a star away and back again, for as long as the screen is open.
-func _twinkle(star: Node2D) -> void:
-	var half: float = STAR_CYCLES[star.get_index() % STAR_CYCLES.size()] / 2.0
-	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(star, "scale", Vector2.ONE * STAR_SMALL, half)
-	tween.parallel().tween_property(star, "modulate:a", 0.0, half)
-	tween.tween_property(star, "scale", Vector2.ONE, half)
-	tween.parallel().tween_property(star, "modulate:a", 1.0, half)
+# He falls from where the scene has him, above the screen, and lands on his letter. His origin is
+# at his feet, so they stay put while he squashes.
+func _drop_in(dude: Node2D) -> void:
+	var sprite: AnimatedSprite2D = dude.get_node("Sprite")
+	var ground: float = $Title/Disco.position.y + LETTER_TOP
+	var full := dude.scale
+	if not sprite.sprite_frames.has_animation(&"fall"): # still there from the last visit
+		sprite.sprite_frames.add_animation(&"fall")
+		sprite.sprite_frames.add_frame(&"fall", FALLING)
+	sprite.play(&"fall")
+	dude.position.y = minf(dude.position.y, -40.0)
+	var tween := create_tween()
+	tween.tween_property(dude, "position:y", ground, DROP_TIME) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).set_delay(DROP_DELAY)
+	tween.tween_callback(sprite.play.bind(&"idle"))
+	tween.tween_property(dude, "scale", full * Vector2(1.18, 0.78), 0.07).set_ease(Tween.EASE_OUT)
+	tween.tween_property(dude, "scale", full, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _float_notes(delta: float) -> void:
+	_note_time += delta
+	var arrived := smoothstep(0.6, 2.2, _note_time) # they fade in as the screen opens
+	for note in _notes:
+		var node: Node2D = note.node
+		# Neighbours float out of step, like a wave.
+		node.position.y = note.y + sin(_note_time * NOTE_FLOAT_SPEED + node.position.x * 0.01) * NOTE_FLOAT
+		var glow := 0.5 + 0.5 * sin((_note_time / note.fade + note.start) * TAU)
+		node.material.set_shader_parameter("tint", Color(NOTE_COLOR, lerpf(NOTE_FAINT, NOTE_BRIGHT, glow) * arrived))
 
 
 # Slides the pointer towards the selection. `weight` 1 jumps straight there.
@@ -126,8 +156,7 @@ func _add_tracks() -> void:
 		var row: Button = template if _tracks.is_empty() else template.duplicate()
 		if row != template:
 			track_rows.add_child(row)
-		var number := LevelManager.levels[i].trim_prefix(LEVEL_PREFIX).to_int()
-		row.set_meta("label", "Level %d" % number)
+		row.set_meta("label", "Level %d" % LevelManager.number_of(LevelManager.levels[i]))
 		row.get_node("Time").text = GameProgress.best_time(LevelManager.levels[i])
 		row.get_node("Notes").text = GameProgress.best_notes(LevelManager.levels[i])
 		if row.get_node("Time").text:

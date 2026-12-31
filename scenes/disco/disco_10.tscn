@@ -15,7 +15,7 @@
 [node name="DiscoLevel10" instance=ExtResource("base")]
 level_number = 10
 level_width = 13130.0
-hint = "EVERYTHING YOU KNOW, ALL AT ONCE"
+hint = "Everything you know, all at once"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 700)

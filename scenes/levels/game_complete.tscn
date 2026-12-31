@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cgcpurl1juxmr"]
 
+[ext_resource type="FontVariation" path="res://fonts/etna_ui.tres" id="etna"]
+
 [node name="GameComplete" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -27,6 +29,7 @@ offset_bottom = 33.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 48
 text = "Good Morrow, Disco Dude! You have completed the game!"
 horizontal_alignment = 1

@@ -20,7 +20,7 @@ position = Vector2(1, 0)
 level_number = 25
 level_width = 8000.0
 level_top = -1900.0
-hint = "SOME FLOORS FALL. THE HORN LEADS UP, THE TRUMPET LEADS THROUGH"
+hint = "Some floors fall. The horn leads up, the trumpet leads through"
 real_wind_sounds = true
 
 [node name="CloudsFar" parent="." index="2"]

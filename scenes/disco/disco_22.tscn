@@ -14,7 +14,7 @@
 [node name="DiscoLevel22" instance=ExtResource("base")]
 level_number = 22
 level_width = 11200.0
-hint = "WALK OR JUMP INTO THE BRASS. ON A BELL, PRESS DOWN"
+hint = "Walk or jump into the brass. On a bell, press down"
 real_wind_sounds = true
 
 [node name="Fill" parent="Backdrop" index="0"]

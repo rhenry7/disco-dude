@@ -6,6 +6,7 @@ class_name DiscoLevel
 
 const KILL_Y := 1700.0 # below this he has fallen into a pit
 
+## Only for a level that isn't in LevelManager yet. The others are numbered by their place there.
 @export var level_number := 1
 @export var level_width := 5000.0
 ## Highest point the camera shows. Lower it (more negative) for levels that start high up.
@@ -59,7 +60,8 @@ func _ready() -> void:
 	DiscoShatter.warm_up(self, player.position)
 	_note_order = $Notes.get_children()
 	_total_notes = _note_order.size()
-	hud.setup(level_number, _total_notes, hint)
+	var number := LevelManager.number_of(scene_file_path)
+	hud.setup(number if number else level_number, _total_notes, hint)
 
 
 func _physics_process(_delta: float) -> void:

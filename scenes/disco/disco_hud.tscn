@@ -4,11 +4,7 @@
 [ext_resource type="Script" uid="uid://54hl5n6y1wfi" path="res://scenes/disco/progress_line.gd" id="2"]
 [ext_resource type="Script" uid="uid://1wpcuutuex8i" path="res://scenes/disco/media_button.gd" id="3"]
 [ext_resource type="Script" uid="uid://f8yf68b6cjpw" path="res://scenes/disco/media_controls.gd" id="4"]
-
-[sub_resource type="SystemFont" id="Mono"]
-font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "monospace")
-font_weight = 700
-subpixel_positioning = 0
+[ext_resource type="FontVariation" path="res://fonts/etna_ui.tres" id="etna"]
 
 [sub_resource type="StyleBoxFlat" id="Box"]
 content_margin_left = 22.0
@@ -60,9 +56,9 @@ offset_top = 24.0
 offset_right = 500.0
 offset_bottom = 74.0
 theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 30
-text = "NOTES 0/0"
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 36
+text = "Notes 0/0"
 vertical_alignment = 1
 
 [node name="Level" type="Label" parent="Root"]
@@ -74,9 +70,9 @@ offset_top = 24.0
 offset_right = 150.0
 offset_bottom = 74.0
 theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 30
-text = "LEVEL 1"
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 36
+text = "Level 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -103,10 +99,9 @@ offset_bottom = 74.0
 theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
 theme_override_colors/font_outline_color = Color(0.06, 0.06, 0.065, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 36
 text = "00:00"
-horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Controls" type="Control" parent="Root"]
@@ -377,10 +372,10 @@ offset_top = -82.0
 offset_right = 850.0
 offset_bottom = -24.0
 theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("Box")
-text = "← → RUN   SPACE JUMP   HOLD TO JUMP HIGHER"
+text = "← → to run, Space to jump. Hold to jump higher"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -396,12 +391,12 @@ offset_top = -82.0
 offset_right = -260.0
 offset_bottom = -24.0
 focus_mode = 0
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("Box")
 theme_override_styles/pressed = SubResource("BoxHover")
 theme_override_styles/hover = SubResource("BoxHover")
-text = "MENU (M)"
+text = "Menu (M)"
 
 [node name="Restart" type="Button" parent="Root"]
 process_mode = 3
@@ -415,9 +410,9 @@ offset_top = -82.0
 offset_right = -24.0
 offset_bottom = -24.0
 focus_mode = 0
-theme_override_fonts/font = SubResource("Mono")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("etna")
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("Box")
 theme_override_styles/pressed = SubResource("BoxHover")
 theme_override_styles/hover = SubResource("BoxHover")
-text = "RESTART (R)"
+text = "Restart (R)"

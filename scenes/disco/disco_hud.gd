@@ -38,7 +38,7 @@ func stop_timer() -> void:
 
 func setup(level_number: int, total_notes: int, hint_text := "") -> void:
 	_total = total_notes
-	level_label.text = "LEVEL %d" % level_number
+	level_label.text = "Level %d" % level_number
 	set_notes(0)
 	# Only a reminder as the level starts; then it gets out of the way.
 	var hint: Label = $Root/Hint
@@ -49,7 +49,7 @@ func setup(level_number: int, total_notes: int, hint_text := "") -> void:
 
 
 func set_notes(count: int) -> void:
-	notes_label.text = "NOTES %d/%d" % [count, _total]
+	notes_label.text = "Notes %d/%d" % [count, _total]
 
 
 func set_progress(ratio: float) -> void:

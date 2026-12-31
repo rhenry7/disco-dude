@@ -18,7 +18,7 @@
 [node name="DiscoLevel19" instance=ExtResource("base")]
 level_number = 19
 level_width = 7950.0
-hint = "HOP ON THE ACCORDION AND LET IT CARRY YOU"
+hint = "Hop on the accordion and let it carry you"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

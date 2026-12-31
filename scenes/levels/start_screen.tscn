@@ -1,9 +1,79 @@
-[gd_scene load_steps=7 format=3 uid="uid://7bpo8abvpwwc"]
+[gd_scene load_steps=30 format=3 uid="uid://7bpo8abvpwwc"]
 
 [ext_resource type="Script" uid="uid://dmptwfahdq3ra" path="res://scenes/levels/start_screen.gd" id="1_50gxt"]
+[ext_resource type="Shader" uid="uid://bpv8tmppqyddv" path="res://scenes/disco/fx/disco_ball.gdshader" id="ball"]
+[ext_resource type="FontFile" uid="uid://dgjs1umsq234x" path="res://fonts/dela-gothic-one.ttf" id="dela"]
 [ext_resource type="FontFile" uid="uid://dlk2cppn8lf5o" path="res://fonts/etna.otf" id="etna"]
-[ext_resource type="FontFile" uid="uid://p7vt05xxn2pf" path="res://fonts/modak.ttf" id="modak"]
+[ext_resource type="Texture2D" uid="uid://5uvw8oytvouq" path="res://scenes/disco/fx/soft_glow.png" id="glow"]
+[ext_resource type="Shader" uid="uid://60mxiycvmnfu" path="res://scenes/disco/fx/grayscale.gdshader" id="gray"]
+[ext_resource type="Shader" uid="uid://m6r3iv5xs321" path="res://scenes/disco/fx/halo.gdshader" id="halo"]
+[ext_resource type="Texture2D" uid="uid://br6tknnq428p3" path="res://DiscoDude/Untitled_Artwork-1 15.png" id="idle1"]
+[ext_resource type="Texture2D" uid="uid://dkksc5i5wogsv" path="res://DiscoDude/Untitled_Artwork-2 11.png" id="idle2"]
+[ext_resource type="Texture2D" uid="uid://bfpejxibwyjr8" path="res://DiscoDude/Untitled_Artwork-6 5.png" id="idle3"]
+[ext_resource type="Texture2D" uid="uid://dkrtejsto3huh" path="res://platforms/3x/main_menu_decorative/3x/Asset 1@3x.png" id="keyboard"]
+[ext_resource type="Texture2D" uid="uid://d0hu5s2c8fkhu" path="res://Notes/Notes-1.png" id="n1"]
+[ext_resource type="Texture2D" uid="uid://d3la70myq1el7" path="res://Notes/Notes-2.png" id="n2"]
+[ext_resource type="Texture2D" uid="uid://d0jrfuoswjx0n" path="res://Notes/Notes-5.png" id="n5"]
+[ext_resource type="Texture2D" uid="uid://44ktbc46jbel" path="res://Notes/Notes-6.png" id="n6"]
+[ext_resource type="Texture2D" uid="uid://5ech1k3jtvwj" path="res://Notes/Notes-8.png" id="n8"]
+[ext_resource type="Texture2D" uid="uid://cdf2dav741xdp" path="res://Notes/Notes-9.png" id="n9"]
+[ext_resource type="Shader" uid="uid://c40jfej58l1n7" path="res://scenes/disco/fx/note.gdshader" id="note"]
+[ext_resource type="Texture2D" uid="uid://cdbsj2vo0dfqk" path="res://platforms/3x/main_menu_decorative/3x/Asset 4@3x.png" id="sax"]
 [ext_resource type="Script" path="res://scenes/levels/shifting_text.gd" id="shift"]
+[ext_resource type="Texture2D" uid="uid://c7csidlceabuw" path="res://platforms/3x/main_menu_decorative/3x/Asset 2@3x.png" id="trombone"]
+[ext_resource type="Texture2D" uid="uid://dbw7cua48e78b" path="res://platforms/3x/main_menu_decorative/3x/Asset 3@3x.png" id="violin"]
+
+[sub_resource type="ShaderMaterial" id="Gray"]
+shader = ExtResource("gray")
+shader_parameter/bloom_center = Vector2(0, 0)
+shader_parameter/bloom_radius = 0.0
+shader_parameter/black_level = 0.22
+shader_parameter/white_level = 0.95
+shader_parameter/rim_color = Color(1, 1, 1, 0)
+shader_parameter/rim_width = 2.5
+
+[sub_resource type="ShaderMaterial" id="White"]
+shader = ExtResource("note")
+shader_parameter/bloom_center = Vector2(0, 0)
+shader_parameter/bloom_radius = 0.0
+shader_parameter/tint = Color(0.95, 0.95, 0.94, 1)
+
+[sub_resource type="ShaderMaterial" id="HaloMat"]
+shader = ExtResource("halo")
+shader_parameter/bloom_center = Vector2(0, 0)
+shader_parameter/bloom_radius = 0.0
+shader_parameter/color = Color(0.35, 0.68, 1, 1)
+shader_parameter/ball_radius = 0.27
+shader_parameter/inner_radius = 0.46
+shader_parameter/inner_strength = 0.42
+shader_parameter/outer_strength = 0.16
+shader_parameter/ray_amount = 0.35
+
+[sub_resource type="ShaderMaterial" id="Ball"]
+shader = ExtResource("ball")
+shader_parameter/rim_color = Color(0.35, 0.7, 1, 0.45)
+shader_parameter/rim_width = 2.0
+shader_parameter/tile_tint = Vector4(0.62, 0.9, 1.35, 1)
+shader_parameter/max_saturation = 2.0
+shader_parameter/ball_center = Vector2(0, -94)
+shader_parameter/ball_radius = 56.0
+
+[sub_resource type="SpriteFrames" id="Idle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
 
 [sub_resource type="StyleBoxFlat" id="Box"]
 content_margin_left = 34.0
@@ -30,12 +100,98 @@ content_margin_bottom = 6.0
 script = ExtResource("1_50gxt")
 
 [node name="Backdrop" type="ColorRect" parent="."]
-offset_left = -200.0
-offset_top = -500.0
-offset_right = 2000.0
-offset_bottom = 1700.0
+offset_left = -74.0
+offset_top = -401.0
+offset_right = 2126.0
+offset_bottom = 1799.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Instruments" type="Node2D" parent="."]
+
+[node name="Trombone" type="Sprite2D" parent="Instruments"]
+texture_filter = 4
+material = SubResource("Gray")
+position = Vector2(374, 318)
+scale = Vector2(0.33333, 0.33333)
+texture = ExtResource("trombone")
+
+[node name="Keyboard" type="Sprite2D" parent="Instruments"]
+texture_filter = 4
+material = SubResource("Gray")
+position = Vector2(1461, 397.5)
+scale = Vector2(0.33333, 0.33333)
+texture = ExtResource("keyboard")
+
+[node name="Sax" type="Sprite2D" parent="Instruments"]
+texture_filter = 4
+material = SubResource("Gray")
+position = Vector2(238.5, 1033.8)
+scale = Vector2(0.33333, 0.33333)
+texture = ExtResource("sax")
+
+[node name="Violin" type="Sprite2D" parent="Instruments"]
+texture_filter = 4
+material = SubResource("Gray")
+position = Vector2(1504, 1003.3)
+scale = Vector2(0.33333, 0.33333)
+texture = ExtResource("violin")
+
+[node name="Notes" type="Node2D" parent="."]
+
+[node name="Note1" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(152, 120)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n1")
+
+[node name="Note6" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(1641, 263)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n6")
+
+[node name="Note7" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(1225, 410)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n8")
+
+[node name="Note8" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(880, 140)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("n1")
+
+[node name="Note10" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(127, 709)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n5")
+
+[node name="Note11" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(366, 1284)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n2")
+
+[node name="Note12" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(1679, 1289)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n8")
+
+[node name="Note14" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(646, 1039)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n9")
+
+[node name="Note17" type="Sprite2D" parent="Notes"]
+material = SubResource("White")
+position = Vector2(1260, 1010)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("n1")
 
 [node name="Title" type="Node2D" parent="."]
 
@@ -43,16 +199,16 @@ color = Color(0, 0, 0, 1)
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 200.0
-offset_top = 196.0
-offset_right = 1600.0
-offset_bottom = 512.0
+offset_left = 324.3
+offset_top = 480.0
+offset_right = 1404.3
+offset_bottom = 674.0
 mouse_filter = 2
 script = ExtResource("shift")
 text = "DISCO"
-font = ExtResource("modak")
-font_size = 460
-baseline = 306.0
+font = ExtResource("dela")
+font_size = 236
+baseline = 184.0
 duration = 0.75
 stagger = 0.07
 
@@ -60,36 +216,37 @@ stagger = 0.07
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 205.0
-offset_top = 557.0
-offset_right = 1605.0
-offset_bottom = 873.0
+offset_left = 323.7
+offset_top = 706.0
+offset_right = 1403.7
+offset_bottom = 900.0
 mouse_filter = 2
 script = ExtResource("shift")
 text = "DUDE"
-font = ExtResource("modak")
-font_size = 460
-baseline = 306.0
+font = ExtResource("dela")
+font_size = 236
+baseline = 184.0
 duration = 0.75
 stagger = 0.07
 
-[node name="Stars" type="Node2D" parent="."]
+[node name="DiscoDude" type="Node2D" parent="."]
+position = Vector2(638.5, 490)
+scale = Vector2(1.3, 1.3)
 
-[node name="Top" type="Polygon2D" parent="Stars"]
-position = Vector2(900, 55)
-polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+[node name="Halo" type="Sprite2D" parent="DiscoDude"]
+material = SubResource("HaloMat")
+position = Vector2(0, -72)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("glow")
 
-[node name="Left" type="Polygon2D" parent="Stars"]
-position = Vector2(196.7, 537.6)
-polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
-
-[node name="Right" type="Polygon2D" parent="Stars"]
-position = Vector2(1603.3, 537.6)
-polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
-
-[node name="Bottom" type="Polygon2D" parent="Stars"]
-position = Vector2(900, 1051.8)
-polygon = PackedVector2Array(0, -31.5, 9.8, -9.8, 31.5, 0, 9.8, 9.8, 0, 31.5, -9.8, 9.8, -31.5, 0, -9.8, -9.8)
+[node name="Sprite" type="AnimatedSprite2D" parent="DiscoDude"]
+material = SubResource("Ball")
+position = Vector2(1.5384521, 6.9231567)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("Idle")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(1, -96)
 
 [node name="Story" type="Node2D" parent="."]
 
@@ -105,7 +262,6 @@ mouse_filter = 2
 script = ExtResource("shift")
 text = "Help Disco Dude find Disco Daisy!"
 font = ExtResource("etna")
-font_size = 60
 duration = 0.45
 stagger = 0.008
 
@@ -274,6 +430,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -300.0
 offset_right = -170.0
+grow_horizontal = 0
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2
@@ -287,6 +445,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -160.0
 offset_right = -24.0
+grow_horizontal = 0
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 2

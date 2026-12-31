@@ -19,7 +19,7 @@
 [node name="DiscoLevel11" instance=ExtResource("base")]
 level_number = 11
 level_width = 14140.0
-hint = "WHEN THE FLOOR FALLS, TRUST THE DRUMS"
+hint = "When the floor falls, trust the drums"
 
 [node name="Fill" parent="Backdrop" index="0"]
 grow_horizontal = 2

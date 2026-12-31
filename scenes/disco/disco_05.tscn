@@ -16,7 +16,7 @@
 [node name="DiscoLevel05" instance=ExtResource("base")]
 level_number = 5
 level_width = 6900.0
-hint = "SOME NOTES ARE OFF THE BEATEN PATH"
+hint = "Some notes are off the beaten path"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)
