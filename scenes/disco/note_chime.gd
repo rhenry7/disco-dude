@@ -37,6 +37,7 @@ var _since_last := 0.0
 func _ready() -> void:
 	for i in VOICES:
 		var player := AudioStreamPlayer.new()
+		player.bus = GameSettings.FX_BUS
 		player.stream = SAMPLE
 		player.volume_db = -6.0
 		add_child(player)
@@ -55,6 +56,7 @@ func play_crash() -> void:
 
 func _ring_out(stream: AudioStream, volume_db: float, pitch := 1.0) -> void:
 	var player := AudioStreamPlayer.new()
+	player.bus = GameSettings.FX_BUS
 	player.stream = stream
 	player.volume_db = volume_db
 	player.pitch_scale = pitch
@@ -80,6 +82,11 @@ func set_melody(melody: String) -> void:
 
 func _process(delta: float) -> void:
 	_since_last += delta
+
+
+## Makes this the next note of the tune, counting from 0.
+func skip_to(step: int) -> void:
+	_step = step
 
 
 ## Plays the next note of the phrase and returns its semitone offset from G4.

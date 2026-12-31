@@ -39,7 +39,8 @@ var _clicker := AudioStreamPlayer.new()
 @onready var track_list: PanelContainer = $TrackPanel
 @onready var hard_mode: Button = $OptionsPanel/Rows/HardMode
 @onready var shuffle_mode: Button = $OptionsPanel/Rows/ShuffleMode
-@onready var sound: Button = $OptionsPanel/Rows/Sound
+@onready var music: Button = $OptionsPanel/Rows/Music
+@onready var sound_fx: Button = $OptionsPanel/Rows/SoundFX
 @onready var pointer: Polygon2D = $Pointer
 @onready var track_rows: VBoxContainer = $TrackPanel/Scroll/Rows
 
@@ -47,6 +48,7 @@ var _clicker := AudioStreamPlayer.new()
 func _ready() -> void:
 	add_child(_chime)
 	_clicker.stream = CLICK
+	_clicker.bus = GameSettings.FX_BUS
 	_clicker.volume_db = -8.0
 	add_child(_clicker)
 	_add_tracks()
@@ -252,10 +254,12 @@ func _use_row(index: int) -> void:
 		GameSettings.hard_mode = not GameSettings.hard_mode
 	elif index == shuffle_mode.get_index():
 		GameSettings.shuffle_mode = not GameSettings.shuffle_mode
+	elif index == music.get_index():
+		GameSettings.music = not GameSettings.music
 	else:
-		GameSettings.sound = not GameSettings.sound
+		GameSettings.sound_fx = not GameSettings.sound_fx
 	if _open == options:
-		# After the setting changes, so turning the sound on is heard.
+		# After the setting changes, so turning the effects on is heard.
 		_clicker.play()
 		_chime.play_switch()
 	_refresh()
@@ -264,7 +268,8 @@ func _use_row(index: int) -> void:
 func _refresh() -> void:
 	hard_mode.set_meta("label", "Hard Mode: %s" % ("On" if GameSettings.hard_mode else "Off"))
 	shuffle_mode.set_meta("label", "Shuffle Mode: %s" % ("On" if GameSettings.shuffle_mode else "Off"))
-	sound.set_meta("label", "Sound: %s" % ("On" if GameSettings.sound else "Off"))
+	music.set_meta("label", "Background Music: %s" % ("On" if GameSettings.music else "Off"))
+	sound_fx.set_meta("label", "Sound FX: %s" % ("On" if GameSettings.sound_fx else "Off"))
 	for i in choices.size():
 		words[i].color = BRIGHT if i == _choice else DIM
 	if _open:

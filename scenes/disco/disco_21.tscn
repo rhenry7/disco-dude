@@ -168,6 +168,11 @@ position = Vector2(-5312, 81)
 patrol = 170.0
 speed = 100.0
 
+[node name="Record2" parent="Notes/Note17" index="3" instance=ExtResource("9_u3fn0")]
+position = Vector2(-7765, 88)
+patrol = 170.0
+speed = 100.0
+
 [node name="Note19" parent="Notes" index="17" instance=ExtResource("note")]
 position = Vector2(8541, 967)
 icon = ExtResource("n2")

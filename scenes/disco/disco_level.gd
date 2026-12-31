@@ -15,6 +15,9 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 ## The tune the notes play as he picks them up, in order, like "Ab4 Bb4 C#5". Middle C is C4.
 ## Blank = the usual rising phrase.
 @export var melody := ""
+## Each note keeps its own place in the tune (Note1 plays the first, Note2 the second...), so
+## missing one doesn't shift the rest. Off = the tune plays in the order he picks them up.
+@export var melody_by_note := false
 ## Wind instruments play in their own voices as he travels through them. Off = piano.
 @export var real_wind_sounds := false
 ## The progress bar follows how high he is, not how far along. For climbs.
@@ -22,6 +25,7 @@ const KILL_Y := 1700.0 # below this he has fallen into a pit
 
 var _collected := 0
 var _total_notes := 0
+var _note_order: Array[Node] = []
 var _start := Vector2.ZERO
 var _enemies: Array[Area2D] = [] # records, drums and saws still in one piece
 
@@ -53,7 +57,8 @@ func _ready() -> void:
 			area.tree_exited.connect(_enemies.erase.bind(area)) # fell down a pit
 	chime.set_melody(melody)
 	DiscoShatter.warm_up(self, player.position)
-	_total_notes = $Notes.get_child_count()
+	_note_order = $Notes.get_children()
+	_total_notes = _note_order.size()
 	hud.setup(level_number, _total_notes, hint)
 
 
@@ -86,8 +91,10 @@ func _smash(enemy: Area2D) -> void:
 			other.smash(daisy.position, self)
 
 
-func _on_note_collected(_note: Collectible) -> void:
+func _on_note_collected(note: Collectible) -> void:
 	_collected += 1
+	if melody_by_note:
+		chime.skip_to(_note_order.find(note))
 	chime.play_next()
 	hud.set_notes(_collected)
 

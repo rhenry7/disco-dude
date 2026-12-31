@@ -115,6 +115,7 @@ func _ready() -> void:
 	material = material.duplicate() # each has its own colour
 	add_child(_solid)
 	_voice.stream = NoteChime.SAMPLE
+	_voice.bus = GameSettings.FX_BUS
 	_voice.volume_db = -12.0
 	_voice.max_polyphony = 6
 	add_child(_voice)
@@ -288,6 +289,7 @@ func _blow_note(note: AudioStream) -> void:
 		fade.tween_callback(_blown.queue_free)
 	_blown = AudioStreamPlayer.new()
 	_blown.stream = note
+	_blown.bus = GameSettings.FX_BUS
 	_blown.volume_db = _voice.volume_db
 	_blown.finished.connect(_blown.queue_free)
 	add_child(_blown)

@@ -1,5 +1,6 @@
 # Floating rock from the mountain art: ground for the mountain levels, used like SheetPlatform.
-# The rock keeps its proportions, so a wider one is deeper too. Rock 4 is the shallowest.
+# The rock keeps its proportions, so a wider one is deeper too, unless you lower `depth_scale`.
+# Rock 4 is the shallowest.
 # Origin is the top-left corner. `width` is the flat top he runs on.
 # For a wall to climb, give it `extra_height` and tick `wall_edges`.
 @tool
@@ -34,6 +35,12 @@ const ROCKS := [
 		extra_height = value
 		_rebuild()
 
+## Below 1 makes the chipped part shallower, for thin ledges with little room underneath.
+@export_range(0.1, 1.0) var depth_scale := 1.0:
+	set(value):
+		depth_scale = value
+		_rebuild()
+
 var _outline := PackedVector2Array()
 var _inside := PackedVector2Array() # where the music may go
 
@@ -53,7 +60,7 @@ func _rebuild() -> void:
 		_outline.append_array([Vector2.ZERO, Vector2(width, 0)])
 	for point: Vector2 in points.slice(1) + [points[0]]: # clockwise, so the top left comes last
 		_outline.append(point * _art_scale() + down)
-	var depth: float = ROCKS[rock - 1].art.get_height() * _art_scale() + extra_height
+	var depth: float = ROCKS[rock - 1].art.get_height() * _art_scale().y + extra_height
 	if not is_equal_approx(ground_depth, depth):
 		ground_depth = depth # comes back here
 		return
@@ -63,8 +70,9 @@ func _rebuild() -> void:
 	queue_redraw()
 
 
-func _art_scale() -> float:
-	return width / ROCKS[rock - 1].outline[1].x
+func _art_scale() -> Vector2:
+	var across: float = width / ROCKS[rock - 1].outline[1].x
+	return Vector2(across, across * depth_scale)
 
 
 func _draw_block() -> void:
@@ -76,7 +84,7 @@ func _draw_block() -> void:
 
 # Only as far as the sides stay straight.
 func _edge_depth() -> float:
-	return extra_height + 290.0 * _art_scale()
+	return extra_height + 290.0 * _art_scale().y
 
 
 # Cuts the music to the rock's shape. The bits above the running line stay whole.

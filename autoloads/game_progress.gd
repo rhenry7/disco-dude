@@ -1,7 +1,6 @@
 # Which levels the player has finished and his best scores on them, remembered between sessions. Levels are known by
 # their scene path, so changing the play order doesn't mix them up.
-# Runs from the editor (debug builds) start with no records every time and never touch the
-# saved file. Exported release builds remember them.
+# Saved in a file on this computer. Runs from the editor and the exported game share it.
 class_name GameProgress
 
 const FILE := "user://progress.cfg"
@@ -23,8 +22,7 @@ static func complete(level: String, seconds: float, notes: int, total_notes: int
 		notes = maxi(notes, file.get_value("notes", level, 0))
 	file.set_value("notes", level, notes)
 	file.set_value("total_notes", level, total_notes)
-	if not OS.is_debug_build():
-		file.save(FILE)
+	file.save(FILE)
 
 
 ## The best time as "00:42", or "" if there is none yet.
@@ -49,6 +47,5 @@ static func format_time(time: float) -> String:
 static func _saved() -> ConfigFile:
 	if _file == null:
 		_file = ConfigFile.new()
-		if not OS.is_debug_build():
-			_file.load(FILE) # nothing saved yet is fine, no level is finished
+		_file.load(FILE) # nothing saved yet is fine, no level is finished
 	return _file

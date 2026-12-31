@@ -23,3 +23,10 @@ winds/*.wav
 shatter_burst.gdshader
   Look based on "Pixel Art Explosion Shader (2D)" by gennai (MIT licence),
   https://godotshaders.com/shader/pixel-art-explosion-shader-2d/
+
+music/lost_space_signal.ogg (background music)
+  "Lost Space Signal" & "Valley of Spirits" by DavidKBD, from the album "Pink Bloom Synthwave Music Pack"
+  https://davidkbd.itch.io/pink-bloom-synthwave-music-pack
+  https://opengameart.org/content/lost-space-signal-valley-of-spirits-davidkbd
+  License: CC-BY 4.0, https://creativecommons.org/licenses/by/4.0/ - the author must be credited wherever the game is shared
+  Not edited; played at 40% volume.

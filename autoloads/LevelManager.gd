@@ -37,6 +37,10 @@ extends Node
 	"res://scenes/levels/level_04.tscn",
 ]
 
+const MUSIC := preload("res://music/lost_space_signal.ogg")
+## Share of its full volume, so the notes and effects stand out over it.
+const MUSIC_VOLUME := 0.4
+
 ## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ;, ', ,, ., /, `, Backspace, Enter, forward Delete and End
 const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_QUOTELEFT, KEY_BACKSPACE, KEY_ENTER, KEY_DELETE, KEY_END]
 
@@ -50,6 +54,21 @@ var _shuffled: Array[int] = [] # this run's order in shuffle mode, as places in 
 
 func _ready() -> void:
 	GameSettings.load_saved()
+	_start_music()
+
+
+# Lives here rather than in a level, so it plays on without a break through the menu, deaths,
+# pauses and level changes. The Background Music option silences it.
+func _start_music() -> void:
+	var music := AudioStreamPlayer.new()
+	music.name = "Music"
+	music.stream = MUSIC
+	music.bus = GameSettings.MUSIC_BUS
+	music.stream.loop = true
+	music.volume_linear = MUSIC_VOLUME
+	music.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(music)
+	music.play()
 
 
 # Developer shortcut: Cmd+Shift+number (or Ctrl+Shift+number) jumps to that disco level, and
