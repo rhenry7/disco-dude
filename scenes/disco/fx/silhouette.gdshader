@@ -18,6 +18,9 @@ uniform bool city = false;
 /// The colours the furthest buildings fade towards, before the ending and at it.
 uniform vec4 tint_haze : source_color = vec4(0.05, 0.05, 0.055, 1.0);
 uniform vec4 day_haze : source_color = vec4(1.0, 0.851, 0.72, 1.0);
+/// For the mountains_*.svg art: how much each ridge fades on its way down, so the one in front
+/// stands out against it. Their green says how far down a spot is.
+uniform float mist : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D music_page : filter_linear, repeat_disable;
 
 // Bar lines on the page (Untitled_Artwork-3 9.png); music runs from the first to the last.
@@ -57,6 +60,8 @@ void fragment() {
 	float shade = city ? art.r : 1.0;
 	vec3 night_color = mix(tint_haze.rgb, tint.rgb, shade) * (1.0 + ink);
 	vec3 day_color = mix(mix(day_haze.rgb, day.rgb, shade), vec3(1.0), 0.6 * ink);
+	night_color *= 1.0 - mist * art.g;
+	day_color = mix(day_color, day_haze.rgb, mist * art.g);
 	COLOR = vec4(mix(night_color, day_color * UNDARKEN, bloom), art.a * tint.a);
 }
 
