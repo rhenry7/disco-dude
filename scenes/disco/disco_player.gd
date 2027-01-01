@@ -26,6 +26,15 @@ const WALL_JUMP := 1130.0
 const SAME_WALL_JUMP := 785.0 # again off the same wall: saves him, but gains no height
 const WALL_GRACE := 0.1 # can still wall jump this long after letting go
 const WALL_LOCK := 0.16 # steering is ignored this long, so he gets clear of the wall
+# On a PianoSlide. The speed is along the slope.
+const SLIDE_SPEED := 1000.0
+const SLIDE_BRAKED := 620.0 # while holding back up the slope
+const SLIDE_ACCEL := 1500.0
+const SLIDE_LAND := 320.0 # slowest he sets off
+const SLOPE_SNAP := 24.0 # keeps his feet on slopes as he goes down them
+# Off a slide he keeps his speed in the air, losing it this fast, or faster if he steers back.
+const GLIDE_LOSS := 200.0
+const GLIDE_BRAKE := 2400.0
 # "jump" is W in the project settings; these add Space/Enter/gamepad A and Up.
 const JUMP_ACTIONS: Array[StringName] = [&"jump", &"ui_accept", &"ui_up"]
 # The run sheet and the idle/jump art have different canvas sizes; these line up ball and feet.
@@ -52,7 +61,11 @@ var _wall_lock := 0.0
 var _jumped_off := 0 # wall he last jumped from, until he lands
 var _sliding := false
 var _energy := 0.0
-var _accordion: Accordion # the one he is standing on, if any
+var _carrier: Node2D # the accordion or cello he is standing on, if any
+var _slide: PianoSlide # the one he is sliding down, if any
+var _down := Vector2.ZERO # the way down it
+var _slide_speed := 0.0
+var _gliding := false # in the air with the speed from a slide
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var sprite_scale := sprite.scale.y
@@ -66,12 +79,21 @@ func _physics_process(delta: float) -> void:
 	velocity.y = minf(velocity.y + _gravity() * delta, MAX_FALL)
 	var direction := Input.get_axis("ui_left", "ui_right") if active else 0.0
 	_wall_lock -= delta
-	if _wall_lock <= 0.0:
+	if _slide:
+		_go_down_slide(direction, delta)
+	elif _gliding and not is_on_floor() and absf(velocity.x) > SPEED:
+		var steering_back := direction * velocity.x < 0.0
+		velocity.x = move_toward(velocity.x, direction * SPEED, (GLIDE_BRAKE if steering_back else GLIDE_LOSS) * delta)
+	elif _wall_lock <= 0.0:
+		_gliding = false
 		velocity.x = move_toward(velocity.x, direction * SPEED, (ACCEL if direction else FRICTION) * delta)
 
 	_coyote = coyote_time if is_on_floor() else _coyote - delta
 	_buffer = JUMP_BUFFER_TIME if active and _jump_pressed() else _buffer - delta
 	if _buffer > 0.0 and _coyote > 0.0:
+		if _slide:
+			velocity.x = _down.x * _slide_speed
+			_slide = null
 		velocity.y = -JUMP_VELOCITY
 		_jumping = true
 		_hang = true
@@ -89,12 +111,16 @@ func _physics_process(delta: float) -> void:
 	if velocity.y >= -APEX_SPEED:
 		_jumping = false
 
-	if _accordion:
-		move_and_collide(_accordion.ride(global_position))
-		_accordion = null
+	if _carrier:
+		move_and_collide(_carrier.ride(global_position))
+		_carrier = null
+	var incoming := velocity
 	move_and_slide()
 	if not is_on_floor():
 		floor_snap_length = 1.0
+		if _slide: # off the end
+			velocity = _down * _slide_speed
+			_slide = null
 
 	for i in get_slide_collision_count():
 		var hit := get_slide_collision(i)
@@ -106,7 +132,13 @@ func _physics_process(delta: float) -> void:
 		if hit.get_collider() is Accordion:
 			hit.get_collider().bring_to_color(hit.get_position())
 			if hit.get_normal().y < -0.5:
-				_accordion = hit.get_collider()
+				_carrier = hit.get_collider()
+		if hit.get_collider() is TiltingCello:
+			hit.get_collider().bring_to_color(hit.get_position())
+			_carrier = hit.get_collider()
+			floor_snap_length = SLOPE_SNAP
+		if hit.get_normal().y < -0.5:
+			_step_onto(hit, incoming)
 		if hit.get_collider() is NoteBlock and hit.get_normal().y > 0.5:
 			hit.get_collider().hit()
 		var platform := hit.get_collider() as MusicPlatform
@@ -118,6 +150,34 @@ func _physics_process(delta: float) -> void:
 			platform.bounce()
 
 	_animate(direction)
+
+
+# Starts, carries on or ends sliding, depending on what is under him.
+func _step_onto(hit: KinematicCollision2D, incoming: Vector2) -> void:
+	var slide := hit.get_collider() as PianoSlide
+	if slide == null:
+		_slide = null
+		_gliding = false
+		if hit.get_collider() is SheetPlatform and hit.get_collider().rotation:
+			floor_snap_length = SLOPE_SNAP
+		return
+	slide.bring_to_color(hit.get_position())
+	if slide == _slide:
+		return
+	_slide = slide
+	_gliding = true
+	_down = Vector2.from_angle(slide.global_rotation)
+	if _down.y < 0.0:
+		_down = -_down
+	_slide_speed = clampf(incoming.dot(_down), SLIDE_LAND, SLIDE_SPEED)
+	floor_snap_length = SLOPE_SNAP
+
+
+func _go_down_slide(direction: float, delta: float) -> void:
+	var wanted := SLIDE_BRAKED if direction * _down.x < 0.0 else SLIDE_SPEED
+	_slide_speed = move_toward(_slide_speed, wanted, SLIDE_ACCEL * delta)
+	var into := Vector2(-_down.y, _down.x) * signf(_down.x) # presses him onto it
+	velocity = _down * _slide_speed + into * 60.0
 
 
 ## Thrown up by a drum. Letting go of jump doesn't cut this short.
@@ -271,11 +331,13 @@ func _jump_held() -> bool:
 
 
 func _animate(direction: float) -> void:
-	if direction and _wall_lock <= 0.0:
+	if _slide:
+		sprite.flip_h = _down.x < 0.0
+	elif direction and _wall_lock <= 0.0:
 		sprite.flip_h = direction < 0.0
 	var wanted := &"jump"
 	if is_on_floor() or _running_on_air():
-		wanted = &"run" if absf(velocity.x) > 30.0 else &"idle"
+		wanted = &"run" if absf(velocity.x) > 30.0 and not _slide else &"idle"
 	if sprite.animation != wanted:
 		sprite.play(wanted)
 	# The run animation is one cycle per second at normal rate, so this keeps his legs in
@@ -287,6 +349,11 @@ func _animate(direction: float) -> void:
 		sprite.frame = 0 if velocity.y < -APEX_SPEED else 1 if velocity.y < APEX_SPEED else 2
 	sprite.offset = SPRITE_OFFSETS[wanted]
 	# Leans back off the wall while sliding down it.
-	sprite.rotation = lerp_angle(sprite.rotation, -0.16 * _wall if _sliding else 0.0, 0.3)
+	var lean := -0.16 * _wall if _sliding else 0.0
+	if _slide: # surfs down it
+		lean = _down.angle() if _down.x > 0.0 else _down.angle() - PI
+	elif _carrier is TiltingCello:
+		lean = _carrier.rotation
+	sprite.rotation = lerp_angle(sprite.rotation, lean, 0.3)
 	if sprite.flip_h:
 		sprite.offset.x *= -1.0

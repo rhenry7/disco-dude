@@ -26,12 +26,9 @@ const float ROW_HEIGHT = 300.0;
 
 varying float bloom;
 
-float music_at(vec2 pos, sampler2D art) {
-	vec2 at = pos / music_scale;
-	if (city) {
-		float grey = round(texelFetch(art, ivec2(pos), 0).r * 255.0);
-		at += fract(grey * vec2(0.618, 0.414)) * vec2(BARS[7] - BARS[0], ROW_HEIGHT * 3.0);
-	}
+// `shift` slides the page along, in its own pixels.
+float music_at(vec2 pos, vec2 shift) {
+	vec2 at = pos / music_scale + shift;
 	float across = BARS[0] + mod(at.x + floor(at.y / ROW_HEIGHT) * 393.0, BARS[7] - BARS[0]);
 	return textureLod(music_page, vec2(across, mod(at.y, ROW_HEIGHT)) / vec2(textureSize(music_page, 0)), 0.0).a;
 }
@@ -45,7 +42,13 @@ void fragment() {
 		// Averages four spots per pixel, so the thin lines don't flicker as they scroll.
 		for (int i = 0; i < 4; i++) {
 			vec2 nudge = vec2(float(i % 2), float(i / 2)) * 0.5 - 0.25;
-			ink += 0.25 * music_at(pos + stride * nudge, TEXTURE);
+			vec2 spot = pos + stride * nudge;
+			vec2 shift = vec2(0.0);
+			if (city) {
+				float grey = round(texelFetch(TEXTURE, ivec2(spot), 0).r * 255.0);
+				shift = fract(grey * vec2(0.618, 0.414)) * vec2(BARS[7] - BARS[0], ROW_HEIGHT * 3.0);
+			}
+			ink += 0.25 * music_at(spot, shift);
 		}
 		ink *= music_strength;
 	}

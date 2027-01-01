@@ -8,6 +8,7 @@ extends Node
 	"res://scenes/disco/disco_01.tscn",
 	"res://scenes/disco/disco_02.tscn",
 	"res://scenes/disco/disco_03.tscn",
+	"res://scenes/disco/disco_slide.tscn",
 	"res://scenes/disco/disco_04.tscn",
 	"res://scenes/disco/disco_05.tscn",
 	"res://scenes/disco/disco_06.tscn",

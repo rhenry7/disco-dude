@@ -26,7 +26,7 @@ const RIGHT_END := (743.0 - BELLOWS_TO) * ART_SCALE
 const CLOSED := 743.0 * ART_SCALE # about 162
 
 ## How long it is when fully open.
-@export_range(200.0, 1000.0) var open_length := 520.0:
+@export_range(200.0, 2000.0) var open_length := 520.0:
 	set(value):
 		open_length = value
 		_resize()
