@@ -96,6 +96,7 @@ offset_left = -122.0
 offset_top = 24.0
 offset_right = -32.0
 offset_bottom = 74.0
+grow_horizontal = 0
 theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
 theme_override_colors/font_outline_color = Color(0.06, 0.06, 0.065, 1)
 theme_override_constants/outline_size = 10
@@ -375,7 +376,7 @@ theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("Box")
-text = "← → to run, Space to jump. Hold to jump higher"
+text = "We're No Strangers To Love "
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -176,7 +176,7 @@ texture = ExtResource("n2")
 
 [node name="Note12" type="Sprite2D" parent="Notes"]
 material = SubResource("White")
-position = Vector2(1392, 1305)
+position = Vector2(1403, 1264)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("n8")
 

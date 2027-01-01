@@ -1,6 +1,7 @@
 [gd_scene load_steps=25 format=3]
 
-[ext_resource type="Texture2D" path="res://background_clouds/3x/skyline.png" id="1"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/city_far.svg" id="1"]
+[ext_resource type="Texture2D" path="res://background_clouds/3x/city_near.svg" id="city_near"]
 [ext_resource type="Shader" path="res://scenes/disco/fx/silhouette.gdshader" id="2"]
 [ext_resource type="Script" path="res://scenes/disco/disco_level.gd" id="3"]
 [ext_resource type="Texture2D" path="res://background_clouds/3x/Asset 29@3x.png" id="4"]
@@ -30,18 +31,22 @@ shader_parameter/day = Color(0.62, 0.81, 0.79, 1)
 
 [sub_resource type="ShaderMaterial" id="Far"]
 shader = ExtResource("2")
-shader_parameter/tint = Color(0.135, 0.135, 0.145, 1)
+shader_parameter/tint = Color(0.183, 0.183, 0.197, 1)
+shader_parameter/tint_haze = Color(0.042, 0.042, 0.048, 1)
+shader_parameter/city = true
 shader_parameter/day = Color(1, 0.608, 0.522, 1)
 shader_parameter/music_strength = 0.3
-shader_parameter/music_scale = Vector2(0.7, 0.636)
+shader_parameter/music_scale = Vector2(0.7, 0.7)
 shader_parameter/music_page = ExtResource("music")
 
 [sub_resource type="ShaderMaterial" id="Near"]
 shader = ExtResource("2")
-shader_parameter/tint = Color(0.19, 0.19, 0.205, 1)
+shader_parameter/tint = Color(0.24, 0.24, 0.258, 1)
+shader_parameter/tint_haze = Color(0.1, 0.1, 0.108, 1)
+shader_parameter/city = true
 shader_parameter/day = Color(0.933, 0.376, 0.333, 1)
 shader_parameter/music_strength = 0.4
-shader_parameter/music_scale = Vector2(1.25, 0.91)
+shader_parameter/music_scale = Vector2(1, 1)
 shader_parameter/music_page = ExtResource("music")
 
 [sub_resource type="ShaderMaterial" id="Cloud"]
@@ -166,7 +171,7 @@ material = SubResource("Far")
 position = Vector2(0, 720)
 texture = ExtResource("1")
 centered = false
-scale = Vector2(1, 1.1)
+offset = Vector2(0, -374)
 
 [node name="SkylineNear" type="Parallax2D" parent="."]
 scroll_scale = Vector2(0.45, 0.9)
@@ -177,10 +182,9 @@ repeat_times = 3
 [node name="Sprite" type="Sprite2D" parent="SkylineNear"]
 material = SubResource("Near")
 position = Vector2(0, 890)
-texture = ExtResource("1")
+texture = ExtResource("city_near")
 centered = false
-flip_h = true
-scale = Vector2(0.8, 1.1)
+offset = Vector2(0, -184)
 
 [node name="Blocks" type="Node2D" parent="."]
 
