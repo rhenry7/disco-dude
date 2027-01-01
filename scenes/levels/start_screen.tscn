@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://7bpo8abvpwwc"]
+[gd_scene load_steps=29 format=3 uid="uid://7bpo8abvpwwc"]
 
 [ext_resource type="Script" uid="uid://dmptwfahdq3ra" path="res://scenes/levels/start_screen.gd" id="1_50gxt"]
 [ext_resource type="Shader" uid="uid://bpv8tmppqyddv" path="res://scenes/disco/fx/disco_ball.gdshader" id="ball"]
@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://d0jrfuoswjx0n" path="res://Notes/Notes-5.png" id="n5"]
 [ext_resource type="Texture2D" uid="uid://44ktbc46jbel" path="res://Notes/Notes-6.png" id="n6"]
 [ext_resource type="Texture2D" uid="uid://5ech1k3jtvwj" path="res://Notes/Notes-8.png" id="n8"]
-[ext_resource type="Texture2D" uid="uid://cdf2dav741xdp" path="res://Notes/Notes-9.png" id="n9"]
 [ext_resource type="Shader" uid="uid://c40jfej58l1n7" path="res://scenes/disco/fx/note.gdshader" id="note"]
 [ext_resource type="Texture2D" uid="uid://cdbsj2vo0dfqk" path="res://platforms/3x/main_menu_decorative/3x/Asset 4@3x.png" id="sax"]
 [ext_resource type="Script" path="res://scenes/levels/shifting_text.gd" id="shift"]
@@ -171,27 +170,15 @@ texture = ExtResource("n5")
 
 [node name="Note11" type="Sprite2D" parent="Notes"]
 material = SubResource("White")
-position = Vector2(366, 1284)
+position = Vector2(376, 1321)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("n2")
 
 [node name="Note12" type="Sprite2D" parent="Notes"]
 material = SubResource("White")
-position = Vector2(1679, 1289)
+position = Vector2(1392, 1305)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("n8")
-
-[node name="Note14" type="Sprite2D" parent="Notes"]
-material = SubResource("White")
-position = Vector2(646, 1039)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("n9")
-
-[node name="Note17" type="Sprite2D" parent="Notes"]
-material = SubResource("White")
-position = Vector2(1260, 1010)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("n1")
 
 [node name="Title" type="Node2D" parent="."]
 
@@ -230,7 +217,7 @@ duration = 0.75
 stagger = 0.07
 
 [node name="DiscoDude" type="Node2D" parent="."]
-position = Vector2(638.5, 490)
+position = Vector2(642, 490.00003)
 scale = Vector2(1.3, 1.3)
 
 [node name="Halo" type="Sprite2D" parent="DiscoDude"]
@@ -254,10 +241,10 @@ offset = Vector2(1, -96)
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = -16.0
-offset_top = 1156.0
-offset_right = 1784.0
-offset_bottom = 1228.0
+offset_left = -31.0
+offset_top = 1019.0
+offset_right = 1769.0
+offset_bottom = 1091.0
 mouse_filter = 2
 script = ExtResource("shift")
 text = "Help Disco Dude find Disco Daisy!"
@@ -266,9 +253,10 @@ duration = 0.45
 stagger = 0.008
 
 [node name="Menu" type="HBoxContainer" parent="."]
-offset_top = 1284.0
-offset_right = 1800.0
-offset_bottom = 1374.0
+offset_left = -15.0
+offset_top = 1147.0
+offset_right = 1785.0
+offset_bottom = 1237.0
 theme_override_constants/separation = 110
 alignment = 1
 
