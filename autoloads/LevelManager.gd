@@ -8,11 +8,12 @@ extends Node
 	"res://scenes/disco/disco_01.tscn",
 	"res://scenes/disco/disco_02.tscn",
 	"res://scenes/disco/disco_03.tscn",
-	"res://scenes/disco/disco_slide.tscn",
 	"res://scenes/disco/disco_04.tscn",
 	"res://scenes/disco/disco_05.tscn",
 	"res://scenes/disco/disco_06.tscn",
 	"res://scenes/disco/disco_07.tscn",
+	"res://scenes/disco/disco_08.tscn",
+	"res://scenes/disco/disco_09.tscn",
 	"res://scenes/disco/disco_10.tscn",
 	"res://scenes/disco/disco_11.tscn",
 	"res://scenes/disco/disco_12.tscn",
@@ -28,7 +29,6 @@ extends Node
 	"res://scenes/disco/disco_22.tscn",
 	"res://scenes/disco/disco_23.tscn",
 	"res://scenes/disco/disco_24.tscn",
-	"res://scenes/disco/disco_25.tscn",
 	"res://scenes/levels/level_05.tscn", # TODO: testing only — move back below level_04 to restore normal order
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
@@ -169,8 +169,8 @@ func _shuffle(first := -1) -> void:
 		_shuffled.push_front(first)
 
 
-## The number a level goes by, from its place in the order, so taking one out leaves no gap. It
-## may not match the number in the file name. 0 if it isn't one of the disco levels.
+## The number a level goes by, from its place in the order, so taking one out leaves no gap.
+## 0 if it isn't one of the disco levels.
 func number_of(level: String) -> int:
 	return _disco_levels().find(levels.find(level)) + 1
 

@@ -148,6 +148,11 @@ func _physics_process(delta: float) -> void:
 		if platform.bouncy and hit.get_normal().y < -0.5:
 			bounce_up(platform.bounce_velocity)
 			platform.bounce()
+	# Following the ground down onto a slide doesn't count as a collision, so look under his feet.
+	if _slide == null and is_on_floor():
+		var under := move_and_collide(Vector2(0, 8), true)
+		if under and under.get_collider() is PianoSlide:
+			_step_onto(under, incoming)
 
 	_animate(direction)
 

@@ -65,7 +65,7 @@ func _reset() -> void:
 
 ## Called by the player while he stands on it. `x` is where his feet are, in world space.
 func step_on(x: float) -> void:
-	_press(x - global_position.x, FEET)
+	_press((x - global_position.x) / global_scale.x, FEET / global_scale.x)
 
 
 ## Called by the player while he is against it as a wall. `middle` is his middle, in world space.
