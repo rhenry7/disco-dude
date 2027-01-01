@@ -104,6 +104,9 @@ func _on_note_collected(note: Collectible) -> void:
 func _on_player_died() -> void:
 	chime.play_crash()
 	hud.stop_timer()
+	if GameSettings.album_mode:
+		LevelManager.album_over = true
+		hud.controls.disable() # no skipping to another level instead
 	await get_tree().create_timer(1.4, false).timeout
 	LevelManager.restart_level()
 

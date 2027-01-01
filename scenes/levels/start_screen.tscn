@@ -350,7 +350,7 @@ theme_override_styles/panel = SubResource("Box")
 [node name="Rows" type="VBoxContainer" parent="OptionsPanel"]
 layout_mode = 2
 
-[node name="HardMode" type="Button" parent="OptionsPanel/Rows"]
+[node name="AlbumMode" type="Button" parent="OptionsPanel/Rows"]
 layout_mode = 2
 focus_mode = 0
 theme_override_fonts/font = ExtResource("etna")
@@ -358,7 +358,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("Row")
 theme_override_styles/pressed = SubResource("Row")
 theme_override_styles/hover = SubResource("Row")
-text = "Hard Mode"
+text = "Album Mode"
 flat = true
 alignment = 0
 

@@ -11,6 +11,7 @@ extends Node2D
 const CLICK := preload("res://scenes/disco/fx/click.wav")
 const BRIGHT := Color(1, 1, 1)
 const DIM := Color(0.55, 0.55, 0.58)
+const OFF_LIMITS := Color(0.27, 0.27, 0.29) # an option that can't be used right now
 const LEVEL_PREFIX := "res://scenes/disco/disco_"
 const GAP := 14.0 # between a list and the row below it
 const POINTER_GAP := 36.0 # from the pointer to the word in the row
@@ -47,7 +48,7 @@ var _clicker := AudioStreamPlayer.new()
 @onready var words: Array[ShiftingText] = [$Menu/Play/Word, $Menu/Options/Word, $Menu/TrackList/Word]
 @onready var options: PanelContainer = $OptionsPanel
 @onready var track_list: PanelContainer = $TrackPanel
-@onready var hard_mode: Button = $OptionsPanel/Rows/HardMode
+@onready var album_mode: Button = $OptionsPanel/Rows/AlbumMode
 @onready var shuffle_mode: Button = $OptionsPanel/Rows/ShuffleMode
 @onready var music: Button = $OptionsPanel/Rows/Music
 @onready var sound_fx: Button = $OptionsPanel/Rows/SoundFX
@@ -56,11 +57,15 @@ var _clicker := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
+	LevelManager.restart_music()
 	add_child(_chime)
 	_clicker.stream = CLICK
 	_clicker.bus = GameSettings.FX_BUS
 	_clicker.volume_db = -8.0
 	add_child(_clicker)
+	# Keeps the text lined up with the rest of the list while it is greyed out.
+	for row: Button in [shuffle_mode, track_rows.get_child(0)]: # the other levels are copies of the first
+		row.add_theme_stylebox_override(&"disabled", row.get_theme_stylebox(&"normal"))
 	_add_tracks()
 	for i in choices.size():
 		choices[i].mouse_entered.connect(_on_choice_hovered.bind(i))
@@ -262,8 +267,14 @@ func _rows_of(panel: PanelContainer) -> Array[Button]:
 
 func _select_row(index: int, scroll := true) -> void:
 	var rows := _rows_of(_open)
+	var hovered := not scroll
+	if hovered and rows[index].disabled:
+		return
 	var previous := _row
+	var step := 1 if index >= _row else -1
 	_row = wrapi(index, 0, rows.size())
+	while rows[_row].disabled: # the keys pass over it
+		_row = wrapi(_row + step, 0, rows.size())
 	if _row != previous:
 		if _open == track_list:
 			_chime.play_scale(_row)
@@ -279,8 +290,8 @@ func _use_row(index: int) -> void:
 	if _open == track_list:
 		_chime.play_level_chord(index)
 		LevelManager.start_run(_tracks[index])
-	elif index == hard_mode.get_index():
-		GameSettings.hard_mode = not GameSettings.hard_mode
+	elif index == album_mode.get_index():
+		GameSettings.album_mode = not GameSettings.album_mode
 	elif index == shuffle_mode.get_index():
 		GameSettings.shuffle_mode = not GameSettings.shuffle_mode
 	elif index == music.get_index():
@@ -295,8 +306,11 @@ func _use_row(index: int) -> void:
 
 
 func _refresh() -> void:
-	hard_mode.set_meta("label", "Hard Mode: %s" % ("On" if GameSettings.hard_mode else "Off"))
-	shuffle_mode.set_meta("label", "Shuffle Mode: %s" % ("On" if GameSettings.shuffle_mode else "Off"))
+	album_mode.set_meta("label", "Album Mode: %s" % ("On" if GameSettings.album_mode else "Off"))
+	shuffle_mode.set_meta("label", "Shuffle Mode: %s" % ("On" if GameSettings.is_shuffling() else "Off"))
+	shuffle_mode.disabled = GameSettings.album_mode
+	for i in range(1, _tracks.size()): # an album is played from the start
+		track_rows.get_child(i).disabled = GameSettings.album_mode
 	music.set_meta("label", "Background Music: %s" % ("On" if GameSettings.music else "Off"))
 	sound_fx.set_meta("label", "Sound FX: %s" % ("On" if GameSettings.sound_fx else "Off"))
 	for i in choices.size():
@@ -309,6 +323,7 @@ func _refresh() -> void:
 
 
 func _paint(button: Button, selected: bool) -> void:
+	button.add_theme_color_override(&"font_disabled_color", OFF_LIMITS)
 	for state: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_hover_pressed_color"]:
 		button.add_theme_color_override(state, BRIGHT if selected else DIM)
 	for score: Label in button.get_children():

@@ -39,6 +39,8 @@ const MUSIC := preload("res://music/lost_space_signal.ogg")
 ## Share of its full volume, so the notes and effects stand out over it.
 const MUSIC_VOLUME := 0.4
 
+var music := AudioStreamPlayer.new()
+
 ## Developer shortcut keys, in level order: the number row from 1 to =, then [, ], \, ;, ', ,, ., /, `, Backspace, Enter, forward Delete and End
 const JUMP_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_MINUS, KEY_EQUAL, KEY_BRACKETLEFT, KEY_BRACKETRIGHT, KEY_BACKSLASH, KEY_SEMICOLON, KEY_APOSTROPHE, KEY_COMMA, KEY_PERIOD, KEY_SLASH, KEY_QUOTELEFT, KEY_BACKSPACE, KEY_ENTER, KEY_DELETE, KEY_END]
 
@@ -46,6 +48,9 @@ var current_index: int = 0
 ## Seconds spent on this level so far, over every try. Dying or restarting doesn't clear it;
 ## winning, or opening a level from the menu, does.
 var level_time := 0.0
+
+## He died in album mode, so the only way on is the first level again.
+var album_over := false
 
 var _shuffled: Array[int] = [] # this run's order in shuffle mode, as places in `levels`
 
@@ -55,10 +60,9 @@ func _ready() -> void:
 	_start_music()
 
 
-# Lives here rather than in a level, so it plays on without a break through the menu, deaths,
-# pauses and level changes. The Background Music option silences it.
+# Lives here rather than in a level, so it plays on without a break through deaths, pauses
+# and level changes. The menu starts it over. The Background Music option silences it.
 func _start_music() -> void:
-	var music := AudioStreamPlayer.new()
 	music.name = "Music"
 	music.stream = MUSIC
 	music.bus = GameSettings.MUSIC_BUS
@@ -66,6 +70,10 @@ func _start_music() -> void:
 	music.volume_linear = MUSIC_VOLUME
 	music.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(music)
+	music.play()
+
+
+func restart_music() -> void:
 	music.play()
 
 
@@ -97,7 +105,7 @@ func start_run(index := -1) -> void:
 ## Decides which level a new run starts with, and in shuffle mode the order after it, without
 ## opening it yet. Follow with play_level().
 func first_of_run(index := -1) -> int:
-	if GameSettings.shuffle_mode:
+	if GameSettings.is_shuffling():
 		_shuffle(index)
 		return _shuffled[0]
 	return index if index >= 0 else _disco_levels()[0]
@@ -108,6 +116,7 @@ func play_level(index: int) -> void:
 	get_tree().paused = false
 	current_index = index
 	level_time = 0.0
+	album_over = false
 	get_tree().change_scene_to_file(levels[index])
 
 
@@ -128,7 +137,7 @@ func level_completed() -> void:
 
 ## The level before this one in the order they are being played, or 0 if there is none.
 func previous_index() -> int:
-	if GameSettings.shuffle_mode:
+	if GameSettings.is_shuffling():
 		var at := _shuffled.find(current_index)
 		return _shuffled[at - 1] if at > 0 else 0
 	return current_index - 1
@@ -136,7 +145,9 @@ func previous_index() -> int:
 
 # In shuffle mode every level comes up once, then they are shuffled again.
 func _next_index() -> int:
-	if not GameSettings.shuffle_mode:
+	if GameSettings.album_mode and current_index == _disco_levels()[-1]:
+		return levels.size() # made it through the album
+	if not GameSettings.is_shuffling():
 		return current_index + 1
 	if current_index not in _shuffled: # this level was opened some other way
 		_shuffle(current_index)
@@ -172,5 +183,8 @@ func _disco_levels() -> Array[int]:
 
 
 func restart_level() -> void:
+	if album_over:
+		play_level(_disco_levels()[0])
+		return
 	get_tree().paused = false
 	get_tree().reload_current_scene()

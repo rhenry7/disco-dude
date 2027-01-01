@@ -1,6 +1,6 @@
 # Rewind, pause and forward, under the progress bar. Keeps working while the game is paused.
 # Rewind acts as on a music player: it restarts the level, or goes to the previous one if
-# this one has only just started. Forward only works on levels he has finished before.
+# this one has only just started. Forward only works on levels he has finished before, and never in album mode.
 extends Control
 
 const PREVIOUS_WITHIN := 2.0 # seconds from the start of the level
@@ -18,7 +18,7 @@ func _ready() -> void:
 	rewind.pressed.connect(_on_rewind_pressed)
 	pause.toggled.connect(_on_pause_toggled)
 	forward.pressed.connect(LevelManager.level_completed)
-	forward.disabled = not GameProgress.is_completed(LevelManager.levels[LevelManager.current_index])
+	forward.disabled = GameSettings.album_mode or not GameProgress.is_completed(LevelManager.levels[LevelManager.current_index])
 
 
 func _process(delta: float) -> void:
@@ -40,7 +40,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		LevelManager.restart_level()
 
 
-## For the ending, when the level is already won.
+## For the ending, when the level is already won, and for a death in album mode.
 func disable() -> void:
 	_enabled = false
 	for button: MediaButton in [rewind, pause, forward]:
