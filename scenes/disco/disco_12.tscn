@@ -16,7 +16,6 @@
 level_number = 12
 level_width = 7900.0
 level_top = -1500.0
-hint = "Drop in, drum through, climb out"
 
 [node name="Fill" parent="Backdrop" index="0"]
 grow_horizontal = 2
@@ -69,53 +68,52 @@ position = Vector2(2717, -207)
 keys = 32
 fall_delay = 0.4
 
-[node name="Crumble3" parent="Blocks" index="7" instance=ExtResource("pianorun")]
+[node name="Crumble2" parent="Blocks" index="7" instance=ExtResource("pianorun")]
+position = Vector2(2715, 70)
+keys = 3
+fall_delay = 0.4
+
+[node name="Crumble3" parent="Blocks" index="8" instance=ExtResource("pianorun")]
 position = Vector2(5511, 835)
 keys = 33
 fall_delay = 0.35
 
-[node name="Crumble3" parent="Blocks/Crumble3" index="1" instance=ExtResource("pianorun")]
+[node name="Crumble3" parent="Blocks/Crumble3" index="0" instance=ExtResource("pianorun")]
 position = Vector2(1159, -712)
 keys = 3
 fall_delay = 0.35
 
-[node name="Crumble3" parent="Blocks/Crumble3/Crumble3" index="1" instance=ExtResource("pianorun")]
+[node name="Crumble3" parent="Blocks/Crumble3/Crumble3" index="0" instance=ExtResource("pianorun")]
 position = Vector2(219, -313)
 keys = 3
 fall_delay = 0.35
 
-[node name="Crumble3" parent="Blocks/Crumble3/Crumble3/Crumble3" index="1" instance=ExtResource("pianorun")]
+[node name="Crumble3" parent="Blocks/Crumble3/Crumble3/Crumble3" index="0" instance=ExtResource("pianorun")]
 position = Vector2(-207, -420)
 keys = 3
 fall_delay = 0.35
 
-[node name="Drum1" parent="Blocks" index="8" instance=ExtResource("music")]
+[node name="Drum1" parent="Blocks" index="9" instance=ExtResource("music")]
 position = Vector2(803, 155)
 icon = ExtResource("art_drum")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum11" parent="Blocks" index="9" instance=ExtResource("music")]
+[node name="Drum11" parent="Blocks" index="10" instance=ExtResource("music")]
 position = Vector2(801, 702)
 icon = ExtResource("art_drum")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum2" parent="Blocks" index="10" instance=ExtResource("music")]
+[node name="Drum2" parent="Blocks" index="11" instance=ExtResource("music")]
 position = Vector2(1819, 530)
 icon = ExtResource("art_drumred")
 icon_scale = 2.4
 bouncy = true
 
-[node name="Drum10" parent="Blocks" index="11" instance=ExtResource("music")]
+[node name="Drum10" parent="Blocks" index="12" instance=ExtResource("music")]
 position = Vector2(1539, 183)
 icon = ExtResource("art_drumred")
-icon_scale = 2.4
-bouncy = true
-
-[node name="Drum3" parent="Blocks" index="12" instance=ExtResource("music")]
-position = Vector2(2709, 50)
-icon = ExtResource("art_drum")
 icon_scale = 2.4
 bouncy = true
 
@@ -206,7 +204,7 @@ icon = ExtResource("n1")
 position = Vector2(1859, 425)
 
 [node name="Note23" parent="Notes" index="2" instance=ExtResource("note")]
-position = Vector2(2758, -37)
+position = Vector2(2757, -4)
 icon = ExtResource("n2")
 
 [node name="Note30" parent="Notes" index="3" instance=ExtResource("note")]
@@ -266,10 +264,10 @@ icon = ExtResource("n2")
 position = Vector2(4910, -420)
 icon = ExtResource("n1")
 
-[node name="Daisy" parent="." index="9"]
+[node name="Daisy" parent="." index="10"]
 position = Vector2(7780, -703)
 
-[node name="Player" parent="." index="10"]
+[node name="Player" parent="." index="11"]
 position = Vector2(200, -500)
 can_wall_jump = true
 coyote_time = 0.16

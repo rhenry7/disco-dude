@@ -15,7 +15,7 @@
 [node name="DiscoLevel08" instance=ExtResource("base")]
 level_number = 8
 level_width = 13130.0
-hint = "Everything you know, all at once"
+hint = "Bound 2 Fall In Love"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 700)

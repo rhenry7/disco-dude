@@ -21,7 +21,7 @@
 level_number = 13
 level_width = 22160.0
 level_top = -1300.0
-hint = "The wheel turns. Don't stand still"
+hint = "Take It To The Bridge"
 
 [node name="Sprite" parent="SkylineFar" index="0"]
 position = Vector2(0, 719.99994)

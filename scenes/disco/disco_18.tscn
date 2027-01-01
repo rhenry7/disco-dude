@@ -17,7 +17,7 @@
 [node name="DiscoLevel18" instance=ExtResource("base")]
 level_number = 18
 level_width = 14020.0
-hint = "Ride the accordion. Jump when it opens wide"
+hint = "Time After Time"
 
 [node name="Ground1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

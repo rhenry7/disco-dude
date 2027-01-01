@@ -16,7 +16,6 @@
 [node name="DiscoLevel21" instance=ExtResource("base")]
 level_number = 21
 level_width = 7460.0
-hint = "Ride the accordion. On the trombone's bell, press down"
 real_wind_sounds = true
 
 [node name="Rock1" parent="Blocks" index="0" instance=ExtResource("rock")]

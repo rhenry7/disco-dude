@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbtbamnjhab51"
-path="res://.godot/imported/city_near.svg-af8f790b6921a0693cc555c4d3d64b80.ctex"
+uid="uid://6qc4qriw3808"
+path="res://.godot/imported/Asset 3@3x.png-6d83a23545f44303446692eab5e5f948.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://background_clouds/3x/city_near.svg"
-dest_files=["res://.godot/imported/city_near.svg-af8f790b6921a0693cc555c4d3d64b80.ctex"]
+source_file="res://city-scape-nyc/3x/Asset 3@3x.png"
+dest_files=["res://.godot/imported/Asset 3@3x.png-6d83a23545f44303446692eab5e5f948.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

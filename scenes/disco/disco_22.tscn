@@ -14,8 +14,8 @@
 [node name="DiscoLevel22" instance=ExtResource("base")]
 level_number = 22
 level_width = 3960.0
+hint = "Ain't No Mountain High Enough"
 level_top = -3590.0
-hint = "Jump from wall to wall. Climb while the accordions are open"
 real_wind_sounds = true
 progress_by_height = true
 
@@ -28,7 +28,7 @@ scroll_scale = Vector2(0.12, 0.16)
 [node name="SkylineFar" parent="." index="4"]
 scroll_scale = Vector2(0.2, 0.08)
 
-[node name="MountainsMid" parent="." index="5"]
+[node name="SkylineMid" parent="." index="5"]
 scroll_scale = Vector2(0.32, 0.13)
 
 [node name="SkylineNear" parent="." index="6"]

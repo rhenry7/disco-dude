@@ -1,9 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/disco/disco_level.tscn" id="base"]
-[ext_resource type="Texture2D" path="res://background_clouds/3x/mountains_far.svg" id="far"]
-[ext_resource type="Texture2D" path="res://background_clouds/3x/mountains_mid.svg" id="mid"]
-[ext_resource type="Texture2D" path="res://background_clouds/3x/mountains_near.svg" id="near"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_3.png" id="m3"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_4.png" id="m4"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_5.png" id="m5"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_6.png" id="m6"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_7.png" id="m7"]
+[ext_resource type="Texture2D" path="res://mountain-range-redesign-2027/filled/ridge_8.png" id="m8"]
 [ext_resource type="Shader" path="res://scenes/disco/fx/silhouette.gdshader" id="silhouette"]
 [ext_resource type="Shader" path="res://scenes/disco/fx/sky.gdshader" id="sky"]
 [ext_resource type="Texture2D" path="res://GroundNotes/Untitled_Artwork-3 9.png" id="music"]
@@ -32,40 +35,52 @@ shader = ExtResource("silhouette")
 shader_parameter/tint = Color(0.14, 0.14, 0.158, 1)
 shader_parameter/day = Color(1, 1, 1, 1)
 
-[sub_resource type="ShaderMaterial" id="Far"]
+[sub_resource type="ShaderMaterial" id="Far1"]
 shader = ExtResource("silhouette")
-shader_parameter/tint = Color(0.175, 0.175, 0.19, 1)
-shader_parameter/day = Color(0.72, 0.74, 0.9, 1)
-shader_parameter/city = true
-shader_parameter/mist = 0.55
-shader_parameter/tint_haze = Color(0.105, 0.105, 0.116, 1)
-shader_parameter/day_haze = Color(0.81, 0.9, 0.975, 1)
-shader_parameter/music_strength = 0.22
-shader_parameter/music_scale = Vector2(0.7, 0.7)
+shader_parameter/tint = Color(0.115, 0.115, 0.126, 1)
+shader_parameter/day = Color(0.86, 0.85, 0.94, 1)
+shader_parameter/music_strength = 0.18
+shader_parameter/music_scale = Vector2(0.8, 0.8)
 shader_parameter/music_page = ExtResource("music")
 
-[sub_resource type="ShaderMaterial" id="Mid"]
+[sub_resource type="ShaderMaterial" id="Far2"]
 shader = ExtResource("silhouette")
-shader_parameter/tint = Color(0.235, 0.235, 0.253, 1)
-shader_parameter/day = Color(0.56, 0.53, 0.76, 1)
-shader_parameter/city = true
-shader_parameter/mist = 0.55
-shader_parameter/tint_haze = Color(0.18, 0.18, 0.195, 1)
-shader_parameter/day_haze = Color(0.72, 0.74, 0.91, 1)
-shader_parameter/music_strength = 0.3
+shader_parameter/tint = Color(0.142, 0.142, 0.155, 1)
+shader_parameter/day = Color(0.80, 0.76, 0.885, 1)
+shader_parameter/music_strength = 0.22
 shader_parameter/music_scale = Vector2(0.85, 0.85)
 shader_parameter/music_page = ExtResource("music")
 
-[sub_resource type="ShaderMaterial" id="Near"]
+[sub_resource type="ShaderMaterial" id="Mid1"]
 shader = ExtResource("silhouette")
-shader_parameter/tint = Color(0.29, 0.29, 0.31, 1)
-shader_parameter/day = Color(0.39, 0.35, 0.57, 1)
-shader_parameter/city = true
-shader_parameter/mist = 0.55
-shader_parameter/tint_haze = Color(0.235, 0.235, 0.253, 1)
-shader_parameter/day_haze = Color(0.57, 0.55, 0.78, 1)
+shader_parameter/tint = Color(0.168, 0.168, 0.183, 1)
+shader_parameter/day = Color(0.72, 0.67, 0.83, 1)
+shader_parameter/music_strength = 0.26
+shader_parameter/music_scale = Vector2(0.95, 0.95)
+shader_parameter/music_page = ExtResource("music")
+
+[sub_resource type="ShaderMaterial" id="Mid2"]
+shader = ExtResource("silhouette")
+shader_parameter/tint = Color(0.196, 0.196, 0.212, 1)
+shader_parameter/day = Color(0.63, 0.58, 0.755, 1)
+shader_parameter/music_strength = 0.3
+shader_parameter/music_scale = Vector2(1.0, 1.0)
+shader_parameter/music_page = ExtResource("music")
+
+[sub_resource type="ShaderMaterial" id="Near1"]
+shader = ExtResource("silhouette")
+shader_parameter/tint = Color(0.225, 0.225, 0.243, 1)
+shader_parameter/day = Color(0.54, 0.49, 0.67, 1)
+shader_parameter/music_strength = 0.33
+shader_parameter/music_scale = Vector2(1.1, 1.1)
+shader_parameter/music_page = ExtResource("music")
+
+[sub_resource type="ShaderMaterial" id="Near2"]
+shader = ExtResource("silhouette")
+shader_parameter/tint = Color(0.256, 0.256, 0.275, 1)
+shader_parameter/day = Color(0.45, 0.405, 0.57, 1)
 shader_parameter/music_strength = 0.36
-shader_parameter/music_scale = Vector2(1.05, 1.05)
+shader_parameter/music_scale = Vector2(1.2, 1.2)
 shader_parameter/music_page = ExtResource("music")
 
 [sub_resource type="ShaderMaterial" id="BankFar"]
@@ -200,57 +215,104 @@ texture = ExtResource("c34")
 [node name="SkylineFar" parent="." index="4"]
 scroll_scale = Vector2(0.2, 0.9)
 scroll_offset = Vector2(-300, 0)
-repeat_size = Vector2(3900, 0)
+repeat_size = Vector2(3300, 0)
 repeat_times = 3
 
 [node name="Sprite" parent="SkylineFar" index="0"]
-material = SubResource("Far")
-position = Vector2(0, 560)
-texture = ExtResource("far")
-offset = Vector2(0, 0)
+material = SubResource("Far1")
+position = Vector2(-500.0, 640)
+scale = Vector2(1.14903, 1.14903)
+texture = ExtResource("m8")
 centered = false
-flip_h = false
+offset = Vector2(0, 0)
 
-[node name="Bank1" type="Sprite2D" parent="SkylineFar" index="1"]
+[node name="Ridge2" type="Sprite2D" parent="SkylineFar" index="1"]
+material = SubResource("Far1")
+position = Vector2(1150.0, 640)
+scale = Vector2(1.14903, 1.14903)
+texture = ExtResource("m8")
+centered = false
+flip_h = true
+
+[node name="Ridge3" type="Sprite2D" parent="SkylineFar" index="2"]
+material = SubResource("Far2")
+position = Vector2(-1300.0, 760)
+scale = Vector2(0.92025, 0.92025)
+texture = ExtResource("m7")
+centered = false
+
+[node name="Ridge4" type="Sprite2D" parent="SkylineFar" index="3"]
+material = SubResource("Far2")
+position = Vector2(584.7, 760)
+scale = Vector2(0.92025, 0.92025)
+texture = ExtResource("m7")
+centered = false
+flip_h = true
+
+[node name="Bank1" type="Sprite2D" parent="SkylineFar" index="4"]
 material = SubResource("BankFar")
 position = Vector2(350, 910)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("c36")
 
-[node name="Bank3" type="Sprite2D" parent="SkylineFar" index="2"]
+[node name="Bank3" type="Sprite2D" parent="SkylineFar" index="5"]
 material = SubResource("BankFar")
 position = Vector2(1900, 930)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("c36")
 flip_h = true
 
-[node name="Bank5" type="Sprite2D" parent="SkylineFar" index="3"]
+[node name="Bank5" type="Sprite2D" parent="SkylineFar" index="6"]
 material = SubResource("BankFar")
 position = Vector2(3350, 910)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("c36")
 
-[node name="MountainsMid" type="Parallax2D" parent="." index="5"]
+[node name="SkylineMid" parent="." index="5"]
 scroll_scale = Vector2(0.32, 0.9)
 scroll_offset = Vector2(650, 0)
 repeat_size = Vector2(3500, 0)
 repeat_times = 3
 
-[node name="Sprite" type="Sprite2D" parent="MountainsMid" index="0"]
-material = SubResource("Mid")
-position = Vector2(0, 780)
-texture = ExtResource("mid")
+[node name="Sprite" parent="SkylineMid" index="0"]
+material = SubResource("Mid1")
+position = Vector2(-200.0, 850)
+scale = Vector2(0.83096, 0.83096)
+texture = ExtResource("m6")
 centered = false
-flip_h = false
+offset = Vector2(0, 0)
 
-[node name="Bank1" type="Sprite2D" parent="MountainsMid" index="1"]
+[node name="Ridge2" type="Sprite2D" parent="SkylineMid" index="1"]
+material = SubResource("Mid1")
+position = Vector2(1529.2, 850)
+scale = Vector2(0.83096, 0.83096)
+texture = ExtResource("m6")
+centered = false
+flip_h = true
+
+[node name="Ridge3" type="Sprite2D" parent="SkylineMid" index="2"]
+material = SubResource("Mid2")
+position = Vector2(-1500.0, 960)
+scale = Vector2(0.73591, 0.73591)
+texture = ExtResource("m5")
+centered = false
+
+[node name="Ridge4" type="Sprite2D" parent="SkylineMid" index="3"]
+material = SubResource("Mid2")
+position = Vector2(368.5, 960)
+scale = Vector2(0.73591, 0.73591)
+texture = ExtResource("m5")
+centered = false
+flip_h = true
+
+[node name="Bank1" type="Sprite2D" parent="SkylineMid" index="4"]
 material = SubResource("BankMid")
 position = Vector2(300, 1110)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("c36")
 flip_h = true
 
-[node name="Bank3" type="Sprite2D" parent="MountainsMid" index="2"]
+[node name="Bank3" type="Sprite2D" parent="SkylineMid" index="5"]
 material = SubResource("BankMid")
 position = Vector2(2350, 1130)
 scale = Vector2(1.5, 1.5)
@@ -263,9 +325,33 @@ repeat_size = Vector2(3100, 0)
 repeat_times = 3
 
 [node name="Sprite" parent="SkylineNear" index="0"]
-material = SubResource("Near")
-position = Vector2(0, 940)
-texture = ExtResource("near")
-offset = Vector2(0, 0)
+material = SubResource("Near1")
+position = Vector2(-900.0, 1060)
+scale = Vector2(0.68493, 0.68493)
+texture = ExtResource("m4")
 centered = false
-flip_h = false
+offset = Vector2(0, 0)
+
+[node name="Ridge2" type="Sprite2D" parent="SkylineNear" index="1"]
+material = SubResource("Near1")
+position = Vector2(728.1, 1060)
+scale = Vector2(0.68493, 0.68493)
+texture = ExtResource("m4")
+centered = false
+flip_h = true
+
+[node name="Ridge3" type="Sprite2D" parent="SkylineNear" index="2"]
+material = SubResource("Near2")
+position = Vector2(-300.0, 1180)
+scale = Vector2(0.5124, 0.5124)
+texture = ExtResource("m3")
+centered = false
+
+[node name="Ridge4" type="Sprite2D" parent="SkylineNear" index="3"]
+material = SubResource("Near2")
+position = Vector2(1250.0, 1180)
+scale = Vector2(0.5124, 0.5124)
+texture = ExtResource("m3")
+centered = false
+flip_h = true
+

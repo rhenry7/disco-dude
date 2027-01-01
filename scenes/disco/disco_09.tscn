@@ -19,7 +19,7 @@
 [node name="DiscoLevel09" instance=ExtResource("base")]
 level_number = 9
 level_width = 14140.0
-hint = "When the floor falls, trust the drums"
+hint = "The Fall Off"
 
 [node name="Fill" parent="Backdrop" index="0"]
 grow_horizontal = 2

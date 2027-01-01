@@ -11,16 +11,6 @@ uniform vec4 day : source_color = vec4(1.0, 0.608, 0.522, 1.0);
 uniform float music_strength : hint_range(0.0, 1.0) = 0.0;
 /// Size of the music, in skyline pixels per page pixel. The ground's is 1.8.
 uniform vec2 music_scale = vec2(0.7);
-/// For city_far.svg and city_near.svg: the art's greys shade the buildings (white = the full
-/// colour, darker = further off), and each grey gets its own piece of music, so neighbours read
-/// as separate buildings.
-uniform bool city = false;
-/// The colours the furthest buildings fade towards, before the ending and at it.
-uniform vec4 tint_haze : source_color = vec4(0.05, 0.05, 0.055, 1.0);
-uniform vec4 day_haze : source_color = vec4(1.0, 0.851, 0.72, 1.0);
-/// For the mountains_*.svg art: how much each ridge fades on its way down, so the one in front
-/// stands out against it. Their green says how far down a spot is.
-uniform float mist : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D music_page : filter_linear, repeat_disable;
 
 // Bar lines on the page (Untitled_Artwork-3 9.png); music runs from the first to the last.
@@ -29,9 +19,8 @@ const float ROW_HEIGHT = 300.0;
 
 varying float bloom;
 
-// `shift` slides the page along, in its own pixels.
-float music_at(vec2 pos, vec2 shift) {
-	vec2 at = pos / music_scale + shift;
+float music_at(vec2 pos) {
+	vec2 at = pos / music_scale;
 	float across = BARS[0] + mod(at.x + floor(at.y / ROW_HEIGHT) * 393.0, BARS[7] - BARS[0]);
 	return textureLod(music_page, vec2(across, mod(at.y, ROW_HEIGHT)) / vec2(textureSize(music_page, 0)), 0.0).a;
 }
@@ -46,23 +35,16 @@ void fragment() {
 		for (int i = 0; i < 4; i++) {
 			vec2 nudge = vec2(float(i % 2), float(i / 2)) * 0.5 - 0.25;
 			vec2 spot = pos + stride * nudge;
-			vec2 shift = vec2(0.0);
-			if (city) {
-				float grey = round(texelFetch(TEXTURE, ivec2(spot), 0).r * 255.0);
-				shift = fract(grey * vec2(0.618, 0.414)) * vec2(BARS[7] - BARS[0], ROW_HEIGHT * 3.0);
-			}
-			ink += 0.25 * music_at(spot, shift);
+			// On flipped art the page is turned back round, so notes never read backwards.
+			spot.x *= sign(stride.x);
+			ink += 0.25 * music_at(spot);
 		}
 		ink *= music_strength;
 	}
 	// The music is a slightly lighter shade of whatever colour the building is.
-	vec4 art = texture(TEXTURE, UV);
-	float shade = city ? art.r : 1.0;
-	vec3 night_color = mix(tint_haze.rgb, tint.rgb, shade) * (1.0 + ink);
-	vec3 day_color = mix(mix(day_haze.rgb, day.rgb, shade), vec3(1.0), 0.6 * ink);
-	night_color *= 1.0 - mist * art.g;
-	day_color = mix(day_color, day_haze.rgb, mist * art.g);
-	COLOR = vec4(mix(night_color, day_color * UNDARKEN, bloom), art.a * tint.a);
+	vec3 night_color = tint.rgb * (1.0 + ink);
+	vec3 day_color = mix(day.rgb, vec3(1.0), 0.6 * ink);
+	COLOR = vec4(mix(night_color, day_color * UNDARKEN, bloom), texture(TEXTURE, UV).a * tint.a);
 }
 
 void light() {

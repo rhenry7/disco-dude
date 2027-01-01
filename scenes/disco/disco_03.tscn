@@ -19,6 +19,7 @@
 [node name="DiscoLevel03" instance=ExtResource("1")]
 level_number = 3
 level_width = 7900.0
+hint = "Jump Around"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(0, 1040)

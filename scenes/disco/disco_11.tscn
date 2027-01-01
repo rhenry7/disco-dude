@@ -18,7 +18,7 @@
 level_number = 11
 level_width = 6040.0
 level_top = -3000.0
-hint = "Let the floor fall, but pick your spot"
+hint = "Out Of Touch"
 
 [node name="Clouds" parent="." index="3"]
 scroll_offset = Vector2(0, -1500)

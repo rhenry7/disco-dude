@@ -24,7 +24,7 @@ func start(origin: Vector2) -> void:
 	set_process(true)
 	var screen := get_viewport().get_visible_rect().size
 	var tween := create_tween()
-	tween.tween_property(self, "_radius", screen.length() + 200.0, DURATION) \
+	tween.tween_property(self, "_radius", screen.length() + 200.0 / _window_scale(), DURATION) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
@@ -49,8 +49,15 @@ func _can_bloom(shader: Shader) -> bool:
 	return shader.get_shader_uniform_list().any(func(u): return u.name == "bloom_radius")
 
 
+# The game is drawn larger or smaller to fit the window, and the shaders count real pixels.
+func _window_scale() -> float:
+	return get_viewport().get_stretch_transform().get_scale().x
+
+
 func _apply() -> void:
-	var center := get_viewport().get_canvas_transform() * _origin
+	if not is_inside_tree():
+		return # the level was left straight away
+	var center := get_viewport().get_canvas_transform() * _origin * _window_scale()
 	for material in _materials:
 		material.set_shader_parameter("bloom_center", center)
-		material.set_shader_parameter("bloom_radius", _radius)
+		material.set_shader_parameter("bloom_radius", _radius * _window_scale())

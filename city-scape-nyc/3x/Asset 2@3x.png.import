@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dembmxgmqxxds"
-path="res://.godot/imported/mountains_mid.svg-1e35f7383d8f60706f7378714476ac76.ctex"
+uid="uid://bcxl2urqa4v0s"
+path="res://.godot/imported/Asset 2@3x.png-189918bf24ace283c0efd7a7126ad9f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://background_clouds/3x/mountains_mid.svg"
-dest_files=["res://.godot/imported/mountains_mid.svg-1e35f7383d8f60706f7378714476ac76.ctex"]
+source_file="res://city-scape-nyc/3x/Asset 2@3x.png"
+dest_files=["res://.godot/imported/Asset 2@3x.png-189918bf24ace283c0efd7a7126ad9f1.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

@@ -14,7 +14,7 @@
 level_number = 19
 level_width = 13960.0
 level_top = -1100.0
-hint = "Ride across, then run while the gate is up"
+hint = "Run Run Run Run"
 
 [node name="Ground1" parent="Blocks" index="0" instance=ExtResource("sheet")]
 position = Vector2(-808, 1042)

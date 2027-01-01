@@ -47,7 +47,7 @@ position = Vector2(0, 2)
 level_number = 15
 level_width = 15960.0
 level_top = -700.0
-hint = "The floor won't wait. Look up before you bounce"
+hint = "Take On Me"
 
 [node name="CloudsMid" type="Parallax2D" parent="." index="4"]
 scroll_scale = Vector2(0.35, 0.8)
@@ -81,7 +81,7 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("cloud38")
 flip_h = true
 
-[node name="CloudsClose" type="Parallax2D" parent="." index="7"]
+[node name="CloudsClose" type="Parallax2D" parent="." index="8"]
 scroll_scale = Vector2(0.6, 0.8)
 repeat_size = Vector2(5600, 0)
 autoscroll = Vector2(-24, 0)
