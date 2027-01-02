@@ -12,6 +12,7 @@
 
 [node name="DiscoLevel01" instance=ExtResource("1")]
 level_width = 5750.0
+hint = "We're No Strangers To Love"
 melody = "Ab4 Bb4 Db5 Bb4 F5 F5 Eb5 Ab4 Bb4 Db5 Bb4 Eb5 Eb5 Db5 C5 Bb4"
 
 [node name="Staff1" parent="Blocks" index="0" instance=ExtResource("sheet")]

@@ -378,7 +378,7 @@ theme_override_colors/font_color = Color(0.94, 0.94, 0.93, 1)
 theme_override_fonts/font = ExtResource("etna")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("Box")
-text = "Underneath It All"
+text = "Hint"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -42,9 +42,8 @@ func setup(level_number: int, total_notes: int, hint_text := "") -> void:
 	set_notes(0)
 	# Only a reminder as the level starts; then it gets out of the way.
 	var hint: Label = $Root/Hint
-	hint.visible = level_number == 1 or hint_text != ""
-	if hint_text:
-		hint.text = hint_text
+	hint.visible = hint_text != ""
+	hint.text = hint_text # set on each level, as "Hint" in the Inspector
 	create_tween().tween_property(hint, "modulate:a", 0.0, 0.8).set_delay(5.0)
 
 
